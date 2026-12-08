@@ -1,6 +1,7 @@
 import Dexie, { type EntityTable } from 'dexie'
 import { migrateTrip } from '../lib/modes'
 import { withStops } from '../lib/stops'
+import { withGeometrySource } from '../providers/shapes/resolveShape'
 import type { SettingRow } from '../settings/settings'
 import type { Station, Trip } from '../types/transit'
 
@@ -53,6 +54,19 @@ db.version(5)
       .toCollection()
       .modify((trip) => {
         trip.legs = withStops(trip, stations).legs
+      })
+  })
+
+// v6: every leg records where its line comes from (timetable, road, stops, arc), so routes can be
+// improved later. All stored tracks so far came from Transitous; the rest is stops or arc.
+db.version(6)
+  .stores({})
+  .upgrade(async (tx) => {
+    await tx
+      .table<Trip>('trips')
+      .toCollection()
+      .modify((trip) => {
+        trip.legs = withGeometrySource(trip).legs
       })
   })
 

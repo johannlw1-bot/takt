@@ -75,8 +75,8 @@ describe('database upgrade v3 → current', () => {
     const trips = await db.trips.orderBy('id').toArray()
     expect(db.verno).toBeGreaterThanOrEqual(4)
     expect(trips).toHaveLength(2)
-    // Stops (v5) are tested in db.test.ts; here only the mode migration counts.
-    const withoutStops = { ...trips[0], legs: trips[0].legs.map(({ stops: _stops, ...leg }) => leg) }
+    // Stops (v5) and geometry sources (v6) are tested elsewhere; here only the mode migration counts.
+    const withoutStops = { ...trips[0], legs: trips[0].legs.map(({ stops: _stops, geometrySource: _source, ...leg }) => leg) }
     expect(withoutStops).toEqual({ ...legacyTrip, id: 1, mode: 'train', legs: [{ ...legacyTrip.legs[0], mode: 'train' }, legacyTrip.legs[1]] })
     expect(trips[1].mode).toBe('metro')
     expect(await db.stations.count()).toBe(1)

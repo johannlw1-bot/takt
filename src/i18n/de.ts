@@ -114,6 +114,8 @@ export const de: Record<TranslationKey, string> = {
   'unit.minutes': 'min',
   'detail.closeStop': 'Schließen',
   'detail.trackMissing': "Die Halte sind bekannt; die Linie führt von Halt zu Halt, bis der genaue Streckenverlauf geladen ist.",
+  'detail.roadOnly': 'Die Linie folgt dem Straßennetz. Halte und Zeiten aus dem Fahrplan fehlen noch.',
+  'detail.shape-only': 'Keine passende Verbindung im Fahrplan – die Strecke folgt jetzt dem Straßennetz.',
   'detail.back': 'Zurück',
   'detail.expand': 'Halte zeigen',
   'detail.collapse': 'Halte ausblenden',
@@ -198,6 +200,8 @@ export const de: Record<TranslationKey, string> = {
   'map.twoFingers': 'Mit zwei Fingern die Karte bewegen',
   'map.ctrlScroll': 'Strg + Scrollen zum Zoomen',
   'map.cmdScroll': '⌘ + Scrollen zum Zoomen',
+  'map.roadRouting': 'Straßenroute',
+  'map.fixTheMap': 'Karte verbessern',
   'map.zoomIn': 'Hineinzoomen',
   'map.zoomOut': 'Herauszoomen',
 }

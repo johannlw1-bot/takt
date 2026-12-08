@@ -60,6 +60,7 @@ export function mergeDetails(trip: Trip, it: MotisItinerary, stations: Map<strin
       departure: takeTimes ? l.startTime : leg.departure,
       arrival: takeTimes ? l.endTime : leg.arrival,
       geometry: hasRoute ? full : leg.geometry,
+      geometrySource: hasRoute ? ('timetable' as const) : leg.geometrySource,
       distanceKm: hasRoute ? Math.round(lineLengthKm(full) * 10) / 10 : leg.distanceKm,
       stops: legStops(l, stations.get(leg.fromId)!, stations.get(leg.toId)!),
       detailed: true,

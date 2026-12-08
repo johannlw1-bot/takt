@@ -4,6 +4,7 @@ import { useConnections } from '../../hooks/useConnections'
 import { useI18n } from '../../i18n/context'
 import { enrichTrip } from '../../lib/enrich'
 import { itineraryToTrip } from '../../lib/itinerary'
+import { resolveTripShapes } from '../../providers/shapes/resolveShape'
 import { nowLocal, zonedToUtcIso } from '../../lib/timezone'
 import type { Station, Trip } from '../../types/transit'
 import { TransitousAttribution } from '../Attribution/TransitousAttribution'
@@ -17,6 +18,8 @@ type Step = 'query' | 'connections' | 'manual'
 
 /** Saving a manual trip waits this long at most for its connection (then saves without it). */
 const ENRICH_TIMEOUT_MS = 8000
+/** Routing a line for a leg without one: at most this long, then it is saved with the fallback. */
+const SHAPE_TIMEOUT_MS = 8000
 
 /** 'now': the trip you're about to take; 'past': log one that already happened. */
 export type AddMode = 'now' | 'past'
@@ -46,8 +49,11 @@ export function AddTripPanel({ mode, onClose, onSaved }: AddTripPanelProps) {
 
   const [savingManual, setSavingManual] = useState(false)
 
+  /** Every trip gets its best line before it is stored (timetable → road routing → stops → arc). */
   const persist = async (trip: Trip, stations: Station[]) => {
-    onSaved(await saveTrip(trip, stations))
+    const index = new Map(stations.map((s) => [s.id, s]))
+    const shaped = await resolveTripShapes(trip, index, AbortSignal.timeout(SHAPE_TIMEOUT_MS))
+    onSaved(await saveTrip(shaped, stations))
   }
 
   /** Manual trips: look for the matching connection first, for its stops and real route. */
@@ -62,6 +68,7 @@ export function AddTripPanel({ mode, onClose, onSaved }: AddTripPanelProps) {
     if (!it) return
     const known = [query.from, query.to].filter((m) => m != null)
     const { trip, stations } = itineraryToTrip(it, known)
+    setSavingManual(true)
     void persist(trip, stations)
   }
 

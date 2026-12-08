@@ -9,6 +9,7 @@ import { Icon } from '../Icon/Icon'
 import { fitPoints, globeView } from './camera'
 import { createMapStyle, LABEL_LAYERS, labelText } from './mapStyle'
 import { addTripLayers, LINE_LAYERS, setFocus, setTripData, STOP_LAYERS } from './tripLayers'
+import { useAttribution } from './useAttribution'
 import './TripMap.css'
 
 export interface StopPick {
@@ -77,8 +78,6 @@ export function TripMap(props: TripMapProps) {
       },
     })
     map.touchZoomRotate.disableRotation()
-    // Attribution stays visible as one small line (never collapsed behind an "i").
-    map.addControl(new maplibregl.AttributionControl({ compact: false }), 'bottom-right')
     // Tile requests fail while offline — expected, so don't flood the console. Log everything else.
     map.on('error', (e) => {
       if (navigator.onLine) console.warn('Map error', e.error)
@@ -105,6 +104,8 @@ export function TripMap(props: TripMapProps) {
     // Theme, locale, trips and camera changes are applied to the existing map below.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  useAttribution(mapRef, styleVersion > 0, trips, focusTripId)
 
   // A new theme means a new style; the trip layers follow on 'style.load'.
   const styledTheme = useRef(theme)

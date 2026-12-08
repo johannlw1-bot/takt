@@ -47,5 +47,7 @@ describe('Dexie migration v5 (stops)', () => {
       { id: 'b', name: 'Spittal-Millstättersee Bahnhof', lat: 46.8, lon: 13.5, tz: 'Europe/Vienna', arrival: '2026-12-08T06:41:00Z' },
     ])
     expect(trip.legs[0].detailed).toBeUndefined()
+    // v6: the stored track came from the timetable.
+    expect(trip.legs[0].geometrySource).toBe('timetable')
   })
 })

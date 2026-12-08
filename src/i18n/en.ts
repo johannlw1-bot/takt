@@ -112,6 +112,8 @@ export const en = {
   'unit.minutes': 'min',
   'detail.closeStop': 'Close',
   'detail.trackMissing': "The stops are known; the line runs from stop to stop until the exact route is loaded.",
+  'detail.roadOnly': 'The line follows the road network. Stops and times from the timetable are still missing.',
+  'detail.shape-only': 'No matching connection in the timetable, so the route now follows the road network.',
   'detail.back': 'Back',
   'detail.expand': 'Show stops',
   'detail.collapse': 'Hide stops',
@@ -196,6 +198,8 @@ export const en = {
   'map.twoFingers': 'Use two fingers to move the map',
   'map.ctrlScroll': 'Use Ctrl + scroll to zoom the map',
   'map.cmdScroll': 'Use ⌘ + scroll to zoom the map',
+  'map.roadRouting': 'Road route',
+  'map.fixTheMap': 'Improve the map',
   'map.zoomIn': 'Zoom in',
   'map.zoomOut': 'Zoom out',
 } as const

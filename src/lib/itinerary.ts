@@ -81,6 +81,7 @@ export function itineraryToTrip(it: MotisItinerary, known: StopCandidate[]): { t
       geometry: full && full.length > 1 ? full : undefined,
       distanceKm: full && full.length > 1 ? Math.round(lineLengthKm(full) * 10) / 10 : undefined,
       stops: legStops(l, from, to),
+      geometrySource: full && full.length > 1 ? ('timetable' as const) : undefined,
       detailed: true,
       tripId: l.tripId,
     }

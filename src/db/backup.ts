@@ -2,6 +2,7 @@ import type { Station, Trip } from '../types/transit'
 import { earlierIso } from '../lib/memberSince'
 import { migrateTrip } from '../lib/modes'
 import { withStops } from '../lib/stops'
+import { withGeometrySource } from '../providers/shapes/resolveShape'
 import { db } from './db'
 
 /** File format of a takt export. Bump `version` on incompatible changes. */
@@ -62,7 +63,7 @@ export async function importData(text: string): Promise<number> {
       // Ids are local to each device: let Dexie assign new ones.
       // Older exports use the old modes: map them to the current categories.
       // Exports from before v5 have no stops: add the two ends of every leg.
-      .map(({ id: _id, ...trip }) => withStops(migrateTrip(trip as Trip), stationIndex))
+      .map(({ id: _id, ...trip }) => withGeometrySource(withStops(migrateTrip(trip as Trip), stationIndex)))
     await db.stations.bulkPut(stations)
     await db.trips.bulkAdd(fresh)
     return fresh.length
