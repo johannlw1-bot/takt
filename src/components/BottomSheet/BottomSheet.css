@@ -1,0 +1,83 @@
+.bottom-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  height: min(78dvh, 680px);
+  max-width: 560px;
+  margin: 0 auto;
+  border-radius: 20px 20px 0 0;
+  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    0 -1px 0 color-mix(in srgb, var(--color-text-muted) 25%, transparent),
+    0 -12px 32px rgb(0 0 0 / 0.35);
+  transition: transform 320ms var(--ease-out);
+  will-change: transform;
+}
+
+.bottom-sheet--dragging {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottom-sheet {
+    transition: none;
+  }
+}
+
+.bottom-sheet__grab {
+  flex: none;
+  padding: 0 var(--space-4) var(--space-3);
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+
+.bottom-sheet--dragging .bottom-sheet__grab {
+  cursor: grabbing;
+}
+
+/* 44px tall hit area, 36x5 visual bar. */
+.bottom-sheet__handle {
+  display: block;
+  width: 100%;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: inherit;
+}
+
+.bottom-sheet__handle::before {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 5px;
+  margin: 10px auto 0;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--color-text-muted) 60%, transparent);
+}
+
+.bottom-sheet__content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--space-4) calc(env(safe-area-inset-bottom) + var(--space-6));
+}
+
+.bottom-sheet__content--locked {
+  overflow: hidden;
+}
+
+/* Spacer so any item (even the last) can be scrolled to the top of the collapsed peek. */
+.bottom-sheet__content--locked::after {
+  content: '';
+  display: block;
+  height: 70dvh;
+}

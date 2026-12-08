@@ -22,7 +22,7 @@ export default defineConfig({
       },
       workbox: {
         // Precache the app shell (incl. bundled fonts) so the app starts offline.
-        globPatterns: ['**/*.{js,css,html,svg,woff,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,woff,woff2,pbf}'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
       },
     }),

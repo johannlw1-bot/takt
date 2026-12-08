@@ -30,5 +30,6 @@ body {
 .app {
   position: relative;
   height: 100%;
-  overflow: hidden;
+  /* clip (not hidden): focus/scrollIntoView must never scroll the app shell itself. */
+  overflow: clip;
 }

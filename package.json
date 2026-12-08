@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "glyphs": "node scripts/build-glyphs.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",
@@ -18,6 +19,9 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@fontsource/inter": "^5.3.1",
+    "@mapbox/tiny-sdf": "^2.3.0",
+    "@napi-rs/canvas": "^1.2.1",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",

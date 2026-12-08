@@ -35,3 +35,4 @@ cable car) and show them on a 3D globe. Think Flighty, but for the ground.
 - `npm run build` — type-check + production build
 - `npm run lint` — oxlint
 - `npm run preview` — serve the production build (test PWA/offline here)
+- `npm run glyphs` — regenerate the Inter map label glyphs in `public/fonts/` (bundled, so labels work offline; OpenFreeMap has no Inter)
