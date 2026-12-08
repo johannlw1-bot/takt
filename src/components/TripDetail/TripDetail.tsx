@@ -11,11 +11,13 @@ interface TripDetailProps {
   stations: Station[]
   tripId: number
   onBack: () => void
+  /** Where "back" leads (default: the globe). */
+  backLabel?: string
   bottomInset: number
 }
 
 /** Detail view: the flat map zoomed to one trip, with a way back to the globe. */
-export function TripDetail({ trips, stations, tripId, onBack, bottomInset }: TripDetailProps) {
+export function TripDetail({ trips, stations, tripId, onBack, backLabel, bottomInset }: TripDetailProps) {
   const { t } = useI18n()
   return (
     <div className="trip-detail">
@@ -23,7 +25,7 @@ export function TripDetail({ trips, stations, tripId, onBack, bottomInset }: Tri
         <RouteMap trips={trips} stations={stations} tripId={tripId} topInset={DETAIL_HEADER} bottomInset={bottomInset} />
       </Suspense>
       <button type="button" className="trip-detail__back" onClick={onBack}>
-        <span aria-hidden="true">‹</span> {t('detail.back')}
+        <span aria-hidden="true">‹</span> {backLabel ?? t('detail.back')}
       </button>
     </div>
   )

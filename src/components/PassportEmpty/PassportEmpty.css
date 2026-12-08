@@ -1,0 +1,52 @@
+.passport-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-4);
+  border: 1px dashed color-mix(in srgb, var(--color-accent) 45%, transparent);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+/* A passport stamp: double dashed ring, slightly rotated. */
+.passport-empty__stamp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 128px;
+  height: 128px;
+  margin-bottom: var(--space-2);
+  border: 2px dashed var(--color-accent);
+  border-radius: 50%;
+  outline: 1px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
+  outline-offset: 5px;
+  font-family: var(--font-board);
+  font-size: 0.9375rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  transform: rotate(-8deg);
+  opacity: 0.9;
+}
+
+.passport-empty__stamp-line {
+  font-size: 0.625rem;
+  color: color-mix(in srgb, var(--color-accent) 60%, transparent);
+}
+
+.passport-empty__title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.passport-empty__body {
+  max-width: 30ch;
+  margin: 0 0 var(--space-2);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}

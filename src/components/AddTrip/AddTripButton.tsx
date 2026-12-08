@@ -2,7 +2,7 @@ import { useI18n } from '../../i18n/context'
 import './AddTripButton.css'
 
 /** Primary action in the board look: platform-yellow plate with notched ticket edges. */
-export function AddTripButton({ onClick }: { onClick: () => void }) {
+export function AddTripButton({ onClick, label }: { onClick: () => void; label?: string }) {
   const { t } = useI18n()
   return (
     <button
@@ -16,7 +16,7 @@ export function AddTripButton({ onClick }: { onClick: () => void }) {
       onPointerDown={(e) => e.stopPropagation()}
     >
       <span aria-hidden="true" className="add-trip-button__plus">+</span>
-      {t('add.button')}
+      {label ?? t('add.button')}
     </button>
   )
 }

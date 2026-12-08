@@ -1,0 +1,74 @@
+.category-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.category-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  width: 100%;
+  min-height: 104px;
+  padding: var(--space-4) var(--space-3) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-md);
+  /* Mode color stripe on top, a faint tint of it below. */
+  background:
+    linear-gradient(var(--tile-mode), var(--tile-mode)) top / 100% 4px no-repeat,
+    linear-gradient(160deg, color-mix(in srgb, var(--tile-mode) 16%, transparent), transparent 70%),
+    var(--color-land);
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.category-tile:active {
+  transform: scale(0.98);
+}
+
+.category-tile__name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.category-tile__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tile-mode);
+  box-shadow: 0 0 8px var(--tile-mode);
+}
+
+.category-tile__km {
+  margin-top: auto;
+  font-family: var(--font-board);
+  font-size: 1.375rem;
+  line-height: 1.1;
+  color: var(--tile-mode);
+}
+
+.category-tile__trips {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.category-tile__chevron {
+  position: absolute;
+  right: var(--space-3);
+  top: var(--space-3);
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--color-text-muted);
+}

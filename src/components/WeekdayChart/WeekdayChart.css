@@ -1,0 +1,61 @@
+.weekday-chart {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-2);
+  height: 140px;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  list-style: none;
+  border-radius: var(--radius-md);
+  background: var(--color-land);
+}
+
+.weekday-chart__day {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  gap: var(--space-1);
+  min-height: 0;
+}
+
+/* Bars grow from the bottom; the count sits right on top of its bar. */
+.weekday-chart__column {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  min-height: 0;
+  padding-top: 1em;
+}
+
+.weekday-chart__count {
+  font-family: var(--font-board);
+  font-size: 0.6875rem;
+  line-height: 1;
+  color: var(--color-text-muted);
+}
+
+.weekday-chart__bar {
+  width: 100%;
+  max-width: 22px;
+  min-height: 2px;
+  border-radius: 3px 3px 1px 1px;
+  background: color-mix(in srgb, var(--color-accent) 35%, transparent);
+}
+
+.weekday-chart__label {
+  font-size: 0.6875rem;
+  color: var(--color-text-muted);
+}
+
+.weekday-chart__day--top .weekday-chart__bar {
+  background: var(--color-accent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--color-accent) 50%, transparent);
+}
+
+.weekday-chart__day--top .weekday-chart__count,
+.weekday-chart__day--top .weekday-chart__label {
+  color: var(--color-accent);
+}

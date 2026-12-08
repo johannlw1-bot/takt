@@ -1,0 +1,124 @@
+/* Passport card: ticket notches, tear line, board typography. See docs/DESIGN.md → Passport. */
+.passport-card {
+  --card-color: var(--color-accent);
+  --notch: 10px;
+  --tear-y: 150px;
+
+  position: relative;
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--card-color) 12%, transparent), transparent 60%),
+    var(--color-land);
+  overflow: hidden;
+  /* Semicircle notches on both sides where the tear line meets the edge. */
+  mask:
+    radial-gradient(circle at 0 var(--tear-y), transparent var(--notch), #000 calc(var(--notch) + 0.5px)) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% var(--tear-y), transparent var(--notch), #000 calc(var(--notch) + 0.5px)) right / 51% 100% no-repeat;
+}
+
+.passport-card__top {
+  height: var(--tear-y);
+  padding: var(--space-4) var(--space-4) 0;
+  /* Dashed tear line along the bottom edge. */
+  background: repeating-linear-gradient(90deg, var(--color-border) 0 6px, transparent 6px 11px)
+    calc(var(--notch) + 4px) 100% / calc(100% - 2 * var(--notch) - 8px) 1px no-repeat;
+}
+
+.passport-card__issuer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-family: var(--font-board);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--card-color);
+}
+
+.passport-card__period {
+  padding: 1px 6px;
+  border: 1px solid var(--card-color);
+  border-radius: 4px;
+  transform: rotate(-3deg);
+}
+
+.passport-card__distance {
+  margin: var(--space-4) 0 0;
+  font-family: var(--font-board);
+  font-size: 2.5rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+}
+
+.passport-card__laps {
+  margin: var(--space-2) 0 0;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+/* Progress of the current lap around the Earth. */
+.passport-card__lap-track {
+  height: 2px;
+  margin-top: var(--space-3);
+  border-radius: 1px;
+  background: color-mix(in srgb, var(--color-text-muted) 25%, transparent);
+}
+
+.passport-card__lap-track span {
+  position: relative;
+  display: block;
+  height: 100%;
+  border-radius: 1px;
+  background: var(--card-color);
+  box-shadow: 0 0 6px var(--card-color);
+}
+
+.passport-card__lap-track span::after {
+  content: '';
+  position: absolute;
+  right: -4px;
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-text);
+  box-shadow: 0 0 8px var(--card-color);
+}
+
+.passport-card__facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3) var(--space-2);
+  margin: 0;
+  padding: var(--space-4) var(--space-4) var(--space-3);
+}
+
+.passport-card__fact--wide {
+  grid-column: span 2;
+}
+
+.passport-card__facts dt {
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.passport-card__facts dd {
+  margin: 2px 0 0;
+  font-family: var(--font-board);
+  font-size: 1.125rem;
+  white-space: nowrap;
+}
+
+.passport-card__mrz {
+  margin: 0;
+  padding: 0 var(--space-4) var(--space-3);
+  overflow: hidden;
+  font-family: var(--font-board);
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--color-text-muted) 55%, transparent);
+}

@@ -46,3 +46,9 @@
 .app-header__settings:hover {
   color: var(--color-text);
 }
+
+.app-header--inline {
+  position: relative;
+  padding-bottom: var(--space-4);
+  background: none;
+}

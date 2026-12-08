@@ -38,6 +38,9 @@
   --radius-md: 12px;
   --touch-min: 44px;
 
+  /* Layout */
+  --tab-bar-height: 56px;
+
   /* Motion */
   --duration-fast: 150ms;
   --duration-base: 220ms;

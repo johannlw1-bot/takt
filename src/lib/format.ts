@@ -67,3 +67,23 @@ const KM_PER_MILE = 1.609344
 export function formatDistance(km: number, units: 'km' | 'mi', locale: Locale): string {
   return units === 'mi' ? `${formatNumber(km / KM_PER_MILE, locale)} mi` : `${formatNumber(km, locale)} km`
 }
+
+/** Number with up to `digits` decimals, e.g. "0.04" / "0,04". */
+export function formatDecimal(n: number, locale: Locale, digits: number): string {
+  return new Intl.NumberFormat(FORMAT_LOCALE[locale], { maximumFractionDigits: digits }).format(n)
+}
+
+/** Number rounded to one significant digit, e.g. "0.004". */
+export function formatSignificant(n: number, locale: Locale): string {
+  return new Intl.NumberFormat(FORMAT_LOCALE[locale], { maximumSignificantDigits: 1 }).format(n)
+}
+
+/** Total time on the move, board style: "45 min", "12 h 05 min", "5 d 03 h". */
+export function formatTravelTime(minutes: number, units: { days: string; hours: string; minutes: string }): string {
+  const total = Math.round(minutes)
+  const pad = (n: number) => String(n).padStart(2, '0')
+  if (total < 60) return `${total} ${units.minutes}`
+  const h = Math.floor(total / 60)
+  if (h < 48) return `${h} ${units.hours} ${pad(total % 60)} ${units.minutes}`
+  return `${Math.floor(h / 24)} ${units.days} ${pad(h % 24)} ${units.hours}`
+}

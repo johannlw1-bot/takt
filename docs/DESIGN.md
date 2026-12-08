@@ -151,6 +151,57 @@ separated by dashed rules: Language, Units, Globe, Data, About. Choices are **se
 (the selected segment tinted with the accent). Destructive actions are red links with a
 confirmation dialog.
 
+### Tab bar
+
+The app has two main areas, switched by a **slim tab bar** at the bottom
+(`src/components/TabBar/`): **Trips** (globe + trip sheet) and **Passport** (statistics). A third
+tab, **Friends**, is already defined but hidden until it exists.
+
+- Height `--tab-bar-height` (56 px) plus the bottom safe-area inset, on `--color-bg` with blur,
+  separated from the content by a **dashed tear line** (like a ticket).
+- Each tab: a 22 px line icon over a label in Departure Mono uppercase (0.625rem, wide tracking),
+  muted when inactive. The active tab is `--color-accent` with a short accent **platform light**
+  (16 × 3 px bar) on the tear line above it.
+- Hidden while a trip's detail map is open (that view has its own back button).
+
+### Passport
+
+The statistics page, modelled on a travel passport. Everything is computed offline from
+IndexedDB (`src/lib/stats.ts`); **demo trips never count**.
+
+- **Period filter** at the top: "All time" plus one chip per year that has trips (newest first),
+  in a horizontally scrolling row. Chips look like segmented-control options (accent tint when
+  selected).
+- **Passport card** (the hero): a `--color-land` card with ticket notches and a dashed tear line.
+  Top part: "TAKT · PASSPORT" and the period in Departure Mono `--color-accent`, the total distance
+  large in Departure Mono, "x times around the Earth" (40,075 km) with a thin progress track for
+  the current lap. Bottom part: trips, stations, countries, lines and time on the move as
+  label/value pairs (labels uppercase muted, values Departure Mono). A muted machine-readable
+  line (`P<TAKT<<…`) closes the card, like a real passport.
+- **Category tiles**, two per row, only for categories with trips: mode-color stripe on top, a
+  tint of the mode color on `--color-land`, distance in Departure Mono in the mode color, trip
+  count below. Tapping opens the category detail.
+- **Highlight cards**: longest trip, most ridden route (A ⇄ B, either direction; shown from two
+  rides on), most visited station. Small uppercase label, one line of content, one muted detail
+  line.
+- **Top 5 lines**: rank, line plate in the mode color, count and distance.
+- **Trips per weekday**: seven small bars (Monday first, station-local day), the busiest day in
+  `--color-accent`, the others accent at 35 %.
+- **Route globe**: a small, non-interactive globe with every route of the period, in a card.
+- **Empty state** (no real trips yet): a dashed passport stamp, a short text and the primary
+  action "Add first trip".
+
+### Category detail
+
+Tapping a category tile opens a page for that category (system back returns): back button,
+category name with its color dot, then the same passport card tinted in the **mode color** (instead
+of the accent), top lines, longest trip and the list of all its trips as tickets.
+
+### Line plate
+
+A line number on a small plate in its mode color with `--color-bg` text, Departure Mono
+(`src/components/LinePlate/`). Used wherever a line is named outside a ticket.
+
 ### General
 
 - Small, focused components. One component, one job.

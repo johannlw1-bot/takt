@@ -3,16 +3,20 @@ import './AppHeader.css'
 
 interface AppHeaderProps {
   onOpenSettings: () => void
+  title?: string
+  tagline?: string
+  /** Part of a scrolling page instead of floating over the globe. */
+  inline?: boolean
 }
 
-export function AppHeader({ onOpenSettings }: AppHeaderProps) {
+export function AppHeader({ onOpenSettings, title, tagline, inline }: AppHeaderProps) {
   const { t } = useI18n()
 
   return (
-    <header className="app-header">
+    <header className={`app-header${inline ? ' app-header--inline' : ''}`}>
       <div>
-        <h1 className="app-header__title">{t('app.name')}</h1>
-        <p className="app-header__tagline">{t('app.tagline')}</p>
+        <h1 className="app-header__title">{title ?? t('app.name')}</h1>
+        <p className="app-header__tagline">{tagline ?? t('app.tagline')}</p>
       </div>
       <button type="button" className="app-header__settings" onClick={onOpenSettings} aria-label={t('settings.open')}>
         <GearIcon />

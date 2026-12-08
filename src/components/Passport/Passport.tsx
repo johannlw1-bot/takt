@@ -1,0 +1,106 @@
+import { lazy, Suspense, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCategoryHistory } from '../../hooks/useCategoryHistory'
+import { useI18n } from '../../i18n/context'
+import { computeStats, filterByPeriod, realTrips, tripYears, type Period } from '../../lib/stats'
+import { useSettings } from '../../settings/context'
+import type { Station, Trip } from '../../types/transit'
+import { AppHeader } from '../AppHeader/AppHeader'
+import { CategoryDetail } from '../CategoryDetail/CategoryDetail'
+import { CategoryTiles } from '../CategoryTiles/CategoryTiles'
+import { PassportCard } from '../PassportCard/PassportCard'
+import { PassportEmpty } from '../PassportEmpty/PassportEmpty'
+import { PassportHighlights } from '../PassportHighlights/PassportHighlights'
+import { PassportSection } from '../PassportSection/PassportSection'
+import { PeriodFilter } from '../PeriodFilter/PeriodFilter'
+import { TopLines } from '../TopLines/TopLines'
+import { WeekdayChart } from '../WeekdayChart/WeekdayChart'
+import './Passport.css'
+
+// three.js stays out of the app shell; the small globe loads with the passport.
+const PassportGlobe = lazy(() => import('../PassportGlobe/PassportGlobe').then((m) => ({ default: m.PassportGlobe })))
+
+interface PassportProps {
+  /** Saved trips (demo trips are ignored); undefined while loading. */
+  trips: Trip[] | undefined
+  stations: Station[]
+  /** false while another view (a trip's detail) covers the page. */
+  visible: boolean
+  onOpenTrip: (tripId: number) => void
+  onAddTrip: () => void
+  onOpenSettings: () => void
+}
+
+/** Statistics page: all real trips of a period, as a travel passport. */
+export function Passport({ trips, stations, visible, onOpenTrip, onAddTrip, onOpenSettings }: PassportProps) {
+  const { t } = useI18n()
+  const { globeLighting } = useSettings().settings
+  const category = useCategoryHistory()
+  const [chosenPeriod, setPeriod] = useState<Period>('all')
+  const pageRef = useRef<HTMLDivElement>(null)
+  const overviewScroll = useRef(0)
+
+  const stationsById = useMemo(() => new Map(stations.map((s) => [s.id, s])), [stations])
+  const real = useMemo(() => realTrips(trips ?? []), [trips])
+  const years = useMemo(() => tripYears(real, stationsById), [real, stationsById])
+  // A year whose last trip was deleted falls back to "All time".
+  const period = chosenPeriod !== 'all' && !years.includes(chosenPeriod) ? 'all' : chosenPeriod
+  const periodTrips = useMemo(() => filterByPeriod(real, stationsById, period), [real, stationsById, period])
+  const stats = useMemo(() => computeStats(periodTrips, stationsById), [periodTrips, stationsById])
+  const periodLabel = period === 'all' ? t('passport.allTime') : String(period)
+
+  // The category page starts at the top; back on the overview, the old position returns.
+  useLayoutEffect(() => {
+    pageRef.current?.scrollTo({ top: category.mode ? 0 : overviewScroll.current })
+  }, [category.mode])
+
+  const openCategory = (mode: Parameters<typeof category.open>[0]) => {
+    overviewScroll.current = pageRef.current?.scrollTop ?? 0
+    category.open(mode)
+  }
+
+  const hasCategory = category.mode && stats.categories.some((c) => c.mode === category.mode)
+
+  return (
+    <div ref={pageRef} className={`passport${visible ? '' : ' passport--hidden'}`}>
+      <AppHeader inline title={t('passport.title')} tagline={t('passport.tagline')} onOpenSettings={onOpenSettings} />
+      <div className="passport__content">
+        {trips === undefined ? null : real.length === 0 ? (
+          <PassportEmpty onAddTrip={onAddTrip} />
+        ) : hasCategory && category.mode ? (
+          <CategoryDetail
+            mode={category.mode}
+            trips={periodTrips}
+            stations={stationsById}
+            periodLabel={periodLabel}
+            onBack={category.close}
+            onOpenTrip={onOpenTrip}
+          />
+        ) : (
+          <>
+            <PeriodFilter years={years} value={period} onChange={setPeriod} />
+            <PassportCard summary={stats.summary} periodLabel={periodLabel} />
+            <PassportSection title={t('passport.categories')}>
+              <CategoryTiles categories={stats.categories} onSelect={openCategory} />
+            </PassportSection>
+            <PassportSection title={t('passport.highlights')}>
+              <PassportHighlights stats={stats} stations={stationsById} onOpenTrip={onOpenTrip} />
+            </PassportSection>
+            {stats.topLines.length > 0 && (
+              <PassportSection title={t('passport.topLines')}>
+                <TopLines lines={stats.topLines} />
+              </PassportSection>
+            )}
+            <PassportSection title={t('passport.weekdays')}>
+              <WeekdayChart counts={stats.weekdays} />
+            </PassportSection>
+            <PassportSection title={t('passport.map')}>
+              <Suspense fallback={<div className="passport__globe-placeholder" />}>
+                <PassportGlobe trips={periodTrips} stations={stationsById} active={visible} lighting={globeLighting} />
+              </Suspense>
+            </PassportSection>
+          </>
+        )}
+      </div>
+    </div>
+  )
+}

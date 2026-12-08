@@ -34,3 +34,14 @@ body {
   /* clip (not hidden): focus/scrollIntoView must never scroll the app shell itself. */
   overflow: clip;
 }
+
+/* Everything above the tab bar. */
+.app__stage {
+  position: absolute;
+  inset: 0 0 calc(var(--tab-bar-height) + env(safe-area-inset-bottom));
+}
+
+/* A trip's detail map has its own back button: no tab bar. */
+.app--detail .app__stage {
+  bottom: 0;
+}
