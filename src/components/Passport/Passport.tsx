@@ -1,6 +1,8 @@
 import { lazy, Suspense, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useCategoryHistory } from '../../hooks/useCategoryHistory'
 import { useI18n } from '../../i18n/context'
+import { dayMonthYear } from '../../lib/format'
+import { firstTripStart } from '../../lib/memberSince'
 import { computeStats, filterByPeriod, realTrips, tripYears, type Period } from '../../lib/stats'
 import type { Station, Trip } from '../../types/transit'
 import { CategoryDetail } from '../CategoryDetail/CategoryDetail'
@@ -16,7 +18,7 @@ import { TopLines } from '../TopLines/TopLines'
 import { WeekdayChart } from '../WeekdayChart/WeekdayChart'
 import './Passport.css'
 
-// three.js stays out of the app shell; the small globe loads with the passport.
+// MapLibre stays out of the app shell; the map loads with the passport.
 const TripMap = lazy(() => import('../TripMap/TripMap').then((m) => ({ default: m.TripMap })))
 
 const MAP_PADDING = { top: 32, bottom: 32, left: 32, right: 32 }
@@ -34,7 +36,7 @@ interface PassportProps {
 
 /** Statistics page: all real trips of a period, as a travel passport. */
 export function Passport({ trips, stations, visible, onOpenTrip, onAddTrip, onOpenSettings }: PassportProps) {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const category = useCategoryHistory()
   const [chosenPeriod, setPeriod] = useState<Period>('all')
   const pageRef = useRef<HTMLDivElement>(null)
@@ -48,6 +50,9 @@ export function Passport({ trips, stations, visible, onOpenTrip, onAddTrip, onOp
   const periodTrips = useMemo(() => filterByPeriod(real, stationsById, period), [real, stationsById, period])
   const stats = useMemo(() => computeStats(periodTrips, stationsById), [periodTrips, stationsById])
   const periodLabel = period === 'all' ? t('passport.allTime') : String(period)
+  // "Gesamt" names its real span; the share view will use the same label.
+  const start = firstTripStart(real, stationsById)
+  const sinceLabel = start ? t('passport.since').replace('{date}', dayMonthYear(start.iso, locale, start.tz)) : undefined
 
   // The category page starts at the top; back on the overview, the old position returns.
   useLayoutEffect(() => {
@@ -85,7 +90,7 @@ export function Passport({ trips, stations, visible, onOpenTrip, onAddTrip, onOp
           />
         ) : (
           <>
-            <PeriodFilter years={years} value={period} onChange={setPeriod} />
+            <PeriodFilter years={years} value={period} onChange={setPeriod} caption={period === 'all' ? sinceLabel : undefined} />
             <PassportHero summary={stats.summary} />
             <PassportSection title={t('passport.categories')}>
               <ModeBreakdown categories={stats.categories} onSelect={openCategory} />

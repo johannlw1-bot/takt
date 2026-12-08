@@ -62,3 +62,10 @@
   outline: 2px solid var(--color-text);
   outline-offset: 2px;
 }
+
+.period-filter__caption {
+  margin: var(--space-2) 0 0;
+  padding: 0 var(--space-1);
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}

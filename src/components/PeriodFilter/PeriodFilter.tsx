@@ -7,10 +7,12 @@ interface PeriodFilterProps {
   years: number[]
   value: Period
   onChange: (period: Period) => void
+  /** Line under the chips, e.g. the real span of "All time" ("Seit 14. März 2026"). */
+  caption?: string
 }
 
 /** "All time" plus one chip per year, in a horizontally scrolling row. */
-export function PeriodFilter({ years, value, onChange }: PeriodFilterProps) {
+export function PeriodFilter({ years, value, onChange, caption }: PeriodFilterProps) {
   const { t } = useI18n()
   const options: Period[] = ['all', ...years]
   return (
@@ -29,6 +31,7 @@ export function PeriodFilter({ years, value, onChange }: PeriodFilterProps) {
           </label>
         ))}
       </div>
+      {caption && <p className="period-filter__caption">{caption}</p>}
     </fieldset>
   )
 }

@@ -170,11 +170,13 @@ turn (none with reduced motion).
 - **Trips (start):** small date, large "Servus, ‹name›", round settings button on the right. A card
   with the map. A stats row (km this year, trips, countries). The primary "I'm riding now" plus a
   round "+" (log a past trip). "Recent trips" as trip rows.
-- **Passport:** period segment pill (All / years). Hero card with a **progress ring** (kilometers in
+- **Passport:** period segment pill (All / years); under "All" a muted line with the real span
+  ("Seit 14. März 2026", also for the share view). Hero card with a **progress ring** (kilometers in
   the middle, the ring = progress to the next km badge) and four key figures. "By mode" as a list with
   thin bars in the mode color. Small distances are compared to a fitting route ("about Vienna →
   Venice") instead of "0.02 × around the Earth".
-- **Profile:** avatar (initials), name, home town, figures (km, badges x/total, CO₂ saved), badge grid
+- **Profile:** avatar (initials), name, home town, a muted line "Dabei seit Dezember 2026" (plus
+  "Fahrten seit …" when the oldest trip is from another month), figures (km, badges x/total, CO₂ saved), badge grid
   with three columns.
 - **Trip detail:** full-screen map zoomed to the trip; a bottom sheet with line pill, operator, title,
   date and time (always, in the departure stop's time zone), figures and the list of stops.

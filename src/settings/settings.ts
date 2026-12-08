@@ -11,6 +11,8 @@ export interface Settings {
   name: string
   /** Home town, shown on the profile. */
   home: string
+  /** ISO time of the first app start ("Dabei seit …"); set once by ensureMemberSince. */
+  memberSince: string
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -19,6 +21,7 @@ export const DEFAULT_SETTINGS: Settings = {
   appearance: 'system',
   name: '',
   home: '',
+  memberSince: '',
 }
 
 /** One row per setting in the Dexie `settings` table. */

@@ -1,4 +1,5 @@
 import type { Station, Trip } from '../types/transit'
+import { earlierIso } from '../lib/memberSince'
 import { migrateTrip } from '../lib/modes'
 import { withStops } from '../lib/stops'
 import { db } from './db'
@@ -10,12 +11,15 @@ interface TaktExport {
   exportedAt: string
   trips: Trip[]
   stations: Station[]
+  /** Since when this person uses takt (optional: older exports lack it). */
+  memberSince?: string
 }
 
-/** All trips and their stations as a downloadable JSON file. */
+/** All trips, their stations and the member-since date as a downloadable JSON file. */
 export async function exportData(): Promise<{ filename: string; blob: Blob }> {
-  const [trips, stations] = await Promise.all([db.trips.toArray(), db.stations.toArray()])
-  const data: TaktExport = { app: 'takt', version: 1, exportedAt: new Date().toISOString(), trips, stations }
+  const [trips, stations, member] = await Promise.all([db.trips.toArray(), db.stations.toArray(), db.settings.get('memberSince')])
+  const memberSince = typeof member?.value === 'string' && member.value ? member.value : undefined
+  const data: TaktExport = { app: 'takt', version: 1, exportedAt: new Date().toISOString(), trips, stations, memberSince }
   const date = data.exportedAt.slice(0, 10)
   return {
     filename: `takt-trips-${date}.json`,
@@ -45,7 +49,13 @@ export async function importData(text: string): Promise<number> {
   const stations = data.stations.filter((s) => s && typeof s.id === 'string' && Number.isFinite(s.lat))
   const stationIndex = new Map(stations.map((s) => [s.id, s]))
 
-  return db.transaction('rw', db.trips, db.stations, async () => {
+  return db.transaction('rw', db.trips, db.stations, db.settings, async () => {
+    // Merging two histories: the person has been a member since the earlier of both dates.
+    if (typeof data.memberSince === 'string') {
+      const local = (await db.settings.get('memberSince'))?.value
+      const merged = earlierIso(typeof local === 'string' ? local : undefined, data.memberSince)
+      if (merged && merged !== local) await db.settings.put({ key: 'memberSince', value: merged })
+    }
     const existing = new Set((await db.trips.toArray()).map(tripKey))
     const fresh = trips
       .filter((t) => t.source !== 'demo' && !existing.has(tripKey(t)))

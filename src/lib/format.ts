@@ -146,3 +146,13 @@ export function initials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean)
   return parts.slice(0, 2).map((p) => [...p][0].toUpperCase()).join('')
 }
+
+/** "Dezember 2026" / "December 2026". */
+export function monthYear(iso: string, locale: Locale, tz?: string): string {
+  return new Intl.DateTimeFormat(FORMAT_LOCALE[locale], { month: 'long', year: 'numeric', timeZone: tz }).format(new Date(iso))
+}
+
+/** "14. März 2026" / "March 14, 2026". */
+export function dayMonthYear(iso: string, locale: Locale, tz?: string): string {
+  return new Intl.DateTimeFormat(FORMAT_LOCALE[locale], { day: 'numeric', month: 'long', year: 'numeric', timeZone: tz }).format(new Date(iso))
+}

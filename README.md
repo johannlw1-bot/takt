@@ -23,7 +23,8 @@ calm map that zooms continuously from the whole globe down to street level, in l
 - **Badges**: enamel pins computed offline from your trips (first ride, 1,000 / 3,000 / 10,000 km,
   night train, cable car, 4 countries, all six modes, all 9 Austrian states, every Vienna U-Bahn
   line), each with the date it was earned or your progress.
-- **Settings**: name and home town, language, appearance (system/light/dark), km/mi, JSON export/import, delete all data.
+- **Settings**: name and home town, language, appearance (system/light/dark), km/mi, JSON export/import
+  (trips, stations and your "member since" date), delete all data.
 - **Offline-first**: the app starts and shows all saved trips without a network connection.
 
 ## Principles

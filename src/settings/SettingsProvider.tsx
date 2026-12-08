@@ -1,6 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useCallback, useEffect, useMemo, type ReactNode } from 'react'
 import { db } from '../db/db'
+import { ensureMemberSince } from '../db/memberSince'
 import { SettingsContext } from './context'
 import { DEFAULT_SETTINGS, type Appearance, type Settings } from './settings'
 import { APPEARANCE_STORAGE_KEY, useTheme } from './useTheme'
@@ -43,6 +44,12 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       // Storage unavailable — nothing to migrate.
     }
   }, [updateSettings])
+
+  // First start (or after deleting all data): remember since when this person uses takt.
+  const needsMemberSince = rows !== undefined && !settings.memberSince
+  useEffect(() => {
+    if (needsMemberSince) void ensureMemberSince()
+  }, [needsMemberSince])
 
   const theme = useTheme(settings.appearance)
   const value = useMemo(() => ({ settings, updateSettings, theme }), [settings, updateSettings, theme])
