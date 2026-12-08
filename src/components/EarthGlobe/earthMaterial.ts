@@ -25,17 +25,22 @@ const fragmentShader = /* glsl */ `
 
   void main() {
     vec3 day = texture2D(dayTexture, vUv).rgb;
-    // Slightly desaturated, so the glowing routes stay the most colorful thing.
+    // Bright and vivid like a sunny satellite photo: lift the dark Blue Marble tones a little
+    // (gamma), add some saturation and brightness.
+    day = pow(day, vec3(0.85));
     float luma = dot(day, vec3(0.299, 0.587, 0.114));
-    day = mix(vec3(luma), day, 0.8);
+    day = clamp(mix(vec3(luma), day, 1.18) * 1.12, 0.0, 1.0);
+    // Dark, blue-dominated pixels are ocean: give them a clearer blue instead of near-black navy.
+    float ocean = smoothstep(0.0, 0.08, day.b - day.r) * (1.0 - smoothstep(0.15, 0.35, luma));
+    day += vec3(0.01, 0.045, 0.1) * ocean;
 
     // Night: land faintly visible in cool moonlight, city lights in warm yellow.
     float lights = texture2D(nightTexture, vUv).r;
-    vec3 night = day * vec3(0.13, 0.16, 0.24) + lightsColor * pow(lights, 1.3) * 1.6;
+    vec3 night = day * vec3(0.09, 0.11, 0.17) + lightsColor * pow(lights, 1.3) * 1.6;
 
     float sun = dot(normalize(vNormal), sunDirection);
     // Gentle shading towards the terminator, like real low sunlight.
-    vec3 lit = day * mix(1.0, mix(0.78, 1.05, clamp(sun, 0.0, 1.0)), 1.0 - alwaysDay);
+    vec3 lit = day * mix(1.0, mix(0.86, 1.06, clamp(sun, 0.0, 1.0)), 1.0 - alwaysDay);
     // Soft twilight zone: a wide blend, with a warm tint on the land at dusk and dawn.
     float daylight = mix(smoothstep(-0.16, 0.22, sun), 1.0, alwaysDay);
     vec3 color = mix(night, lit, daylight);

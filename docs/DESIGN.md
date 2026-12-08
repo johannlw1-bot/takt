@@ -80,7 +80,8 @@ A **realistic, living Earth** (three.js via globe.gl, `src/components/EarthGlobe
 - **Real-time day and night:** a shader blends day and night by the **actual position of the sun**
   (solar-calculator), with a soft twilight zone and a faint warm tint on the land at dusk.
   Night: land barely visible in cool moonlight, city lights in `--color-night-lights`.
-  The day side is **slightly desaturated** so the routes stay the most colorful thing.
+  The day side is **bright and vivid** like a sunny satellite photo (Flighty-style: lifted shadows,
+  a little extra saturation, clear blue oceans); the night side stays dark with city lights.
   Setting "Always day" lights the whole globe.
 - **Atmosphere** glow at the rim (`--color-atmosphere`), a **subtle static starfield** behind.
 - **The globe fills the free area** between header and collapsed sheet, overflowing the screen
@@ -89,6 +90,8 @@ A **realistic, living Earth** (three.js via globe.gl, `src/components/EarthGlobe
 - **Routes glow** in their transport mode color: stacked lines from wide and faint to a sharp,
   lighter core (the stencil buffer keeps translucent layers from doubling up at bends). Line widths
   are in screen pixels, so even a short route reads as a glowing line from far away.
+  **Towards the horizon the glow fades out** (and so does the traveling light): seen edge-on, a
+  route would otherwise pile its glow into one bright blob at the rim.
 - **Real track geometry** where known; otherwise a **dashed great-circle arc**.
 - **The newest trip is brightest** and a **point of light travels along it**, again and again.
   Older trips are thinner and slightly dimmer.

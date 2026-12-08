@@ -22,5 +22,34 @@ export function applyLineBlending(scene: THREE.Scene) {
     m.stencilFunc = THREE.NotEqualStencilFunc
     m.stencilZPass = THREE.ReplaceStencilOp
     m.depthWrite = false
+    fadeAtHorizon(m)
   })
+}
+
+/**
+ * Near the globe's rim a route is seen edge-on: its whole length squeezes into a few pixels while
+ * the glow keeps its full screen-space width, so it piles up into a bright blob. Fade the glow
+ * layers out as the surface turns away from the camera.
+ */
+function fadeAtHorizon(m: THREE.Material) {
+  if (m.userData.horizonFade) return
+  m.userData.horizonFade = true
+  m.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader
+      .replace('void main() {', 'varying float vFacing;\nvoid main() {')
+      .replace(
+        'vec4 start = modelViewMatrix * vec4( instanceStart, 1.0 );',
+        `vec4 start = modelViewMatrix * vec4( instanceStart, 1.0 );
+        // The globe is centered at the origin, so the position is also the surface normal.
+        vFacing = dot( normalize( mat3( modelViewMatrix ) * instanceStart ), normalize( -start.xyz ) );`,
+      )
+    shader.fragmentShader = shader.fragmentShader
+      .replace('void main() {', 'varying float vFacing;\nvoid main() {')
+      .replace(
+        'gl_FragColor = vec4( diffuseColor.rgb, alpha );',
+        'gl_FragColor = vec4( diffuseColor.rgb, alpha * smoothstep( 0.08, 0.5, vFacing ) );',
+      )
+  }
+  m.customProgramCacheKey = () => 'takt-horizon-fade'
+  m.needsUpdate = true
 }

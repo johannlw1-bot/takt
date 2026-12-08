@@ -45,7 +45,8 @@ export function createTravelingLight(getCoords: GetCoords) {
   let cumulative: number[] = []
   let start = performance.now()
 
-  sprite.onBeforeRender = () => {
+  const toCamera = new THREE.Vector3()
+  sprite.onBeforeRender = (_renderer, _scene, camera) => {
     if (path.length < 2) return
     const t = (performance.now() - start) % (TRAVEL_MS + PAUSE_MS)
     const f = Math.min(t / TRAVEL_MS, 1)
@@ -54,8 +55,11 @@ export function createTravelingLight(getCoords: GetCoords) {
     const p = getCoords(lat, lng, ALTITUDE)
     sprite.position.set(p.x, p.y, p.z)
     sprite.updateMatrixWorld()
-    // Fade in at the start, out at the end of each run.
-    material.opacity = t > TRAVEL_MS ? 0 : Math.min(1, f * 8, (1 - f) * 8)
+    // Fade in at the start, out at the end of each run, and out towards the globe's rim.
+    toCamera.copy(camera.position).sub(sprite.position).normalize()
+    const facing = toCamera.dot(sprite.position.clone().normalize())
+    const horizon = Math.min(Math.max((facing - 0.1) / 0.4, 0), 1)
+    material.opacity = t > TRAVEL_MS ? 0 : Math.min(1, f * 8, (1 - f) * 8) * horizon
   }
 
   return {
