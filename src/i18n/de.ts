@@ -102,6 +102,7 @@ export const de: Record<TranslationKey, string> = {
   'unit.hours': 'h',
   'unit.minutes': 'min',
   'detail.closeStop': 'Schließen',
+  'detail.trackMissing': "Die Halte sind bekannt; die Linie führt von Halt zu Halt, bis der genaue Streckenverlauf geladen ist.",
   'detail.back': 'Zurück',
   'detail.expand': 'Halte zeigen',
   'detail.collapse': 'Halte ausblenden',

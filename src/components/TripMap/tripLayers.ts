@@ -28,6 +28,8 @@ export function addTripLayers(map: MapLibreMap, trips: Trip[], stations: Map<str
   map.addSource(LINES, {
     type: 'geojson',
     data: lineFeatures(trips, stations),
+    // Barely simplify per tile: the line should hug the real track (MapLibre's default is 0.375 px).
+    tolerance: 0.1,
     attribution: `Routing: <a href="${TRANSITOUS_SOURCES_URL}" target="_blank" rel="noopener">Transitous</a>`,
   })
   map.addSource(POINTS, { type: 'geojson', data: pointFeatures(trips, stations) })
@@ -109,6 +111,8 @@ export function addTripLayers(map: MapLibreMap, trips: Trip[], stations: Map<str
       'text-justify': 'auto',
       'text-optional': true,
       'text-max-width': 9,
+      // Start, end and changes win label collisions over the stops in between.
+      'symbol-sort-key': ['case', ['==', ['get', 'kind'], 'end'], 0, 1],
     },
     paint: { 'text-color': ink, 'text-halo-color': c['--map-land'], 'text-halo-width': 1.5 },
   })

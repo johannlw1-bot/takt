@@ -17,6 +17,9 @@ export function TripDetailsAction({ trip, stations }: { trip: Trip; stations: Ma
   const [state, setState] = useState<State>('idle')
   if (trip.id == null || !needsDetails(trip)) return null
   const manual = trip.source === 'manual'
+  // Stops known (e.g. from an older version) but not the track: say so, not "only start and end".
+  const hasStops = trip.legs.every((leg) => (leg.stops?.length ?? 0) > 2)
+  const text = hasStops ? 'detail.trackMissing' : manual ? 'detail.routeMissing' : 'detail.stopsMissing'
 
   const load = async () => {
     setState('loading')
@@ -27,7 +30,7 @@ export function TripDetailsAction({ trip, stations }: { trip: Trip; stations: Ma
 
   return (
     <div className="trip-details-action">
-      <p className="trip-details-action__text">{t(manual ? 'detail.routeMissing' : 'detail.stopsMissing')}</p>
+      <p className="trip-details-action__text">{t(text)}</p>
       <button type="button" className="btn btn--secondary" onClick={() => void load()} disabled={state === 'loading'}>
         {state === 'loading' ? t('detail.loading') : t(manual ? 'detail.addRoute' : 'detail.loadDetails')}
       </button>

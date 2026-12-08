@@ -100,6 +100,7 @@ export const en = {
   'unit.hours': 'h',
   'unit.minutes': 'min',
   'detail.closeStop': 'Close',
+  'detail.trackMissing': "The stops are known; the line runs from stop to stop until the exact route is loaded.",
   'detail.back': 'Back',
   'detail.expand': 'Show stops',
   'detail.collapse': 'Hide stops',

@@ -1,6 +1,6 @@
 import type { MotisItinerary, MotisPlace } from '../api/transitous'
 import type { Station, Trip } from '../types/transit'
-import { haversineKm, lineLengthKm, simplify } from './geo'
+import { haversineKm, lineLengthKm } from './geo'
 import { legLine, legStops, placeId, toTransportMode, transitLegs } from './itinerary'
 import { decodePolyline } from './polyline'
 
@@ -59,7 +59,7 @@ export function mergeDetails(trip: Trip, it: MotisItinerary, stations: Map<strin
       operator: leg.operator ?? l.agencyName,
       departure: takeTimes ? l.startTime : leg.departure,
       arrival: takeTimes ? l.endTime : leg.arrival,
-      geometry: hasRoute ? simplify(full) : leg.geometry,
+      geometry: hasRoute ? full : leg.geometry,
       distanceKm: hasRoute ? Math.round(lineLengthKm(full) * 10) / 10 : leg.distanceKm,
       stops: legStops(l, stations.get(leg.fromId)!, stations.get(leg.toId)!),
       detailed: true,

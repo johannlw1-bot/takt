@@ -16,50 +16,6 @@ export function lineLengthKm(line: LonLat[]): number {
   return km
 }
 
-/** Douglas–Peucker simplification (iterative). Tolerance in degrees; 1e-4 ≈ 10 m. */
-export function simplify(line: LonLat[], tolerance = 1e-4): LonLat[] {
-  if (line.length < 3) return line
-  const keep = new Uint8Array(line.length)
-  keep[0] = keep[line.length - 1] = 1
-  const stack: [number, number][] = [[0, line.length - 1]]
-  const sqTol = tolerance * tolerance
-
-  while (stack.length) {
-    const [first, last] = stack.pop()!
-    let maxDist = 0
-    let index = 0
-    for (let i = first + 1; i < last; i++) {
-      const d = sqSegmentDistance(line[i], line[first], line[last])
-      if (d > maxDist) {
-        maxDist = d
-        index = i
-      }
-    }
-    if (maxDist > sqTol) {
-      keep[index] = 1
-      stack.push([first, index], [index, last])
-    }
-  }
-  return line.filter((_, i) => keep[i])
-}
-
-function sqSegmentDistance(p: LonLat, a: LonLat, b: LonLat): number {
-  let [x, y] = a
-  let dx = b[0] - x
-  let dy = b[1] - y
-  if (dx !== 0 || dy !== 0) {
-    const t = ((p[0] - x) * dx + (p[1] - y) * dy) / (dx * dx + dy * dy)
-    if (t > 1) [x, y] = b
-    else if (t > 0) {
-      x += dx * t
-      y += dy * t
-    }
-  }
-  dx = p[0] - x
-  dy = p[1] - y
-  return dx * dx + dy * dy
-}
-
 /** Mean position of points on the sphere (handles the antimeridian). */
 export function sphericalCentroid(points: LonLat[]): LonLat {
   let x = 0

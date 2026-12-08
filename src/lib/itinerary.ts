@@ -1,7 +1,7 @@
 import type { GeocodeMatch, MotisItinerary, MotisLeg, MotisPlace } from '../api/transitous'
 import { matchCity } from '../api/transitous'
 import type { Leg, Station, Stop, Trip } from '../types/transit'
-import { lineLengthKm, simplify } from './geo'
+import { lineLengthKm } from './geo'
 import { fromMotisMode } from './modes'
 import { decodePolyline } from './polyline'
 
@@ -71,7 +71,8 @@ export function itineraryToTrip(it: MotisItinerary, known: GeocodeMatch[]): { tr
       toId: to.id,
       departure: l.startTime,
       arrival: l.endTime,
-      geometry: full && full.length > 1 ? simplify(full) : undefined,
+      // Full resolution: the line must follow the track, also at street level.
+      geometry: full && full.length > 1 ? full : undefined,
       distanceKm: full && full.length > 1 ? Math.round(lineLengthKm(full) * 10) / 10 : undefined,
       stops: legStops(l, from, to),
       detailed: true,
