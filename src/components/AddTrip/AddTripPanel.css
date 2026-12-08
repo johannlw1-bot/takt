@@ -36,7 +36,7 @@
   padding: 0 var(--space-2);
   border: 0;
   background: none;
-  color: var(--color-accent);
+  color: var(--color-text);
   font: inherit;
   font-size: 0.9375rem;
   cursor: pointer;
@@ -67,12 +67,10 @@
 
 .add-trip__subtitle {
   margin: 0;
-  font-family: var(--font-board);
+  font-family: var(--font-ui);
   font-size: 0.875rem;
   font-weight: 400;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-accent);
+  color: var(--color-text);
 }
 
 .add-trip__status {
@@ -88,7 +86,7 @@
   display: flex;
   flex-direction: column;
   padding: var(--space-3) 0 calc(env(safe-area-inset-bottom) + var(--space-4));
-  background: linear-gradient(transparent, var(--color-bg) 30%);
+  background: var(--color-bg);
 }
 
 .add-trip__attribution {

@@ -1,17 +1,18 @@
-/* Departure board: dark rows, yellow times, mode-colored line plates. */
+/* Connection list: hairline rows, bold times, small line pills. */
 .board {
   display: flex;
   flex-direction: column;
   margin: 0;
   padding: 0;
   list-style: none;
-  border-radius: var(--radius-md);
-  background: var(--color-land);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
   overflow: hidden;
 }
 
 .board li + li {
-  border-top: 1px dashed var(--color-border);
+  border-top: 1px solid var(--color-border);
 }
 
 .board__row {
@@ -36,20 +37,20 @@
 }
 
 .board__row--selected {
-  background: color-mix(in srgb, var(--color-accent) 10%, transparent);
-  box-shadow: inset 3px 0 0 var(--color-accent);
+  background: var(--color-surface-2);
 }
 
 .board__times {
   display: flex;
   flex-direction: column;
-  font-family: var(--font-board);
+  font-family: var(--font-ui);
   line-height: 1.25;
 }
 
 .board__dep {
   font-size: 1.125rem;
-  color: var(--color-accent);
+  font-weight: 600;
+  color: var(--color-text);
 }
 
 .board__arr {
@@ -66,13 +67,27 @@
 }
 
 .board__line {
-  padding: 2px 6px;
-  border-radius: 4px;
-  background: var(--line-mode);
-  color: var(--color-bg);
-  font-family: var(--font-board);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 3px 10px 3px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-2);
   font-size: 0.75rem;
+  font-weight: 600;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.board__line::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--line-mode);
 }
 
 .board__headsign {
@@ -92,7 +107,7 @@
 }
 
 .board__duration {
-  font-family: var(--font-board);
+  font-family: var(--font-ui);
   font-size: 0.875rem;
 }
 

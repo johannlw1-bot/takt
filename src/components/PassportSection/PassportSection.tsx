@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import './PassportSection.css'
 
-/** A titled block of the passport page (title in Departure Mono, like a board heading). */
+/** A titled block of the passport page. */
 export function PassportSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="passport-section">

@@ -2,17 +2,29 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useCallback, useEffect, useMemo, type ReactNode } from 'react'
 import { db } from '../db/db'
 import { SettingsContext } from './context'
-import { DEFAULT_SETTINGS, type Settings } from './settings'
+import { DEFAULT_SETTINGS, type Appearance, type Settings } from './settings'
+import { APPEARANCE_STORAGE_KEY, useTheme } from './useTheme'
 
 /** Language choice of earlier versions, kept in localStorage before settings moved to Dexie. */
 const LEGACY_LOCALE_KEY = 'takt.locale'
+
+function storedAppearance(): Appearance {
+  try {
+    const value = localStorage.getItem(APPEARANCE_STORAGE_KEY)
+    return value === 'light' || value === 'dark' ? value : 'system'
+  } catch {
+    return 'system'
+  }
+}
 
 /** Settings live in IndexedDB like all user data; defaults apply until something is changed. */
 export function SettingsProvider({ children }: { children: ReactNode }) {
   const rows = useLiveQuery(() => db.settings.toArray(), [])
 
   const settings = useMemo<Settings>(() => {
-    const stored = Object.fromEntries((rows ?? []).map((r) => [r.key, r.value]))
+    // Until IndexedDB answers, keep the theme the inline script in index.html already painted.
+    if (rows === undefined) return { ...DEFAULT_SETTINGS, appearance: storedAppearance() }
+    const stored = Object.fromEntries(rows.map((r) => [r.key, r.value]))
     return { ...DEFAULT_SETTINGS, ...stored }
   }, [rows])
 
@@ -32,6 +44,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     }
   }, [updateSettings])
 
-  const value = useMemo(() => ({ settings, updateSettings }), [settings, updateSettings])
+  const theme = useTheme(settings.appearance)
+  const value = useMemo(() => ({ settings, updateSettings, theme }), [settings, updateSettings, theme])
   return <SettingsContext.Provider value={value}>{children}</SettingsContext.Provider>
 }

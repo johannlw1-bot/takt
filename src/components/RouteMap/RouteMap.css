@@ -6,7 +6,7 @@
 
 /* Keep MapLibre's attribution readable but quiet on the dark globe. */
 .route-map .maplibregl-ctrl-attrib {
-  background: color-mix(in srgb, var(--color-land) 85%, transparent);
+  background: color-mix(in srgb, var(--color-surface) 85%, transparent);
   color: var(--color-text-muted);
   font-family: var(--font-ui);
 }

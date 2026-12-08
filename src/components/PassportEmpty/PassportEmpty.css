@@ -4,12 +4,13 @@
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-6) var(--space-4);
-  border: 1px dashed color-mix(in srgb, var(--color-accent) 45%, transparent);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
   text-align: center;
 }
 
-/* A passport stamp: double dashed ring, slightly rotated. */
+/* A quiet round seal. */
 .passport-empty__stamp {
   display: flex;
   flex-direction: column;
@@ -19,22 +20,16 @@
   width: 128px;
   height: 128px;
   margin-bottom: var(--space-2);
-  border: 2px dashed var(--color-accent);
+  border: 1.5px solid var(--color-border);
   border-radius: 50%;
-  outline: 1px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
-  outline-offset: 5px;
-  font-family: var(--font-board);
+  font-family: var(--font-ui);
   font-size: 0.9375rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-  transform: rotate(-8deg);
-  opacity: 0.9;
+  color: var(--color-text-muted);
 }
 
 .passport-empty__stamp-line {
   font-size: 0.625rem;
-  color: color-mix(in srgb, var(--color-accent) 60%, transparent);
+  color: color-mix(in srgb, var(--color-text) 60%, transparent);
 }
 
 .passport-empty__title {

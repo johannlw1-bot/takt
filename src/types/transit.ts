@@ -14,7 +14,7 @@ export type LonLat = [number, number]
 export interface Station {
   id: string
   name: string
-  /** Short code shown in Departure Mono, e.g. "NYP". Derived from the name when missing. */
+  /** Short station code, e.g. "NYP". Derived from the name when missing. */
   code?: string
   /** City / locality the station belongs to, used for map labels. */
   city?: string

@@ -3,7 +3,7 @@ import type { Locale } from '../i18n/context'
 /** BCP 47 tags used for formatting. German uses "." as thousands separator, English ",". */
 const FORMAT_LOCALE: Record<Locale, string> = { en: 'en-US', de: 'de-DE' }
 
-/** Whole number with a plain thousands separator (no narrow spaces, which look odd in Departure Mono). */
+/** Whole number with a plain thousands separator (no narrow spaces). */
 export function formatNumber(n: number, locale: Locale): string {
   return new Intl.NumberFormat(FORMAT_LOCALE[locale], { maximumFractionDigits: 0 }).format(n)
 }

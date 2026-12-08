@@ -31,7 +31,6 @@ export function PassportCard({ summary, periodLabel, color }: PassportCardProps)
 
   return (
     <section className="passport-card" style={color ? ({ '--card-color': color } as React.CSSProperties) : undefined}>
-      <div className="passport-card__top">
         <div className="passport-card__issuer">
           <span>{t('passport.card')}</span>
           <span className="passport-card__period">{periodLabel}</span>
@@ -41,7 +40,6 @@ export function PassportCard({ summary, periodLabel, color }: PassportCardProps)
         <div className="passport-card__lap-track" aria-hidden="true">
           <span style={{ width: `${Math.max(lapProgress * 100, 1.5)}%` }} />
         </div>
-      </div>
       <dl className="passport-card__facts">
         {facts.map((f) => (
           <div key={f.label} className={f.wide ? 'passport-card__fact--wide' : undefined}>
@@ -50,16 +48,6 @@ export function PassportCard({ summary, periodLabel, color }: PassportCardProps)
           </div>
         ))}
       </dl>
-      <p className="passport-card__mrz" aria-hidden="true">
-        {machineLine(summary, periodLabel)}
-      </p>
     </section>
   )
-}
-
-/** Passport-style machine-readable line, e.g. "P<TAKT<<2026<<<24<<<12345<<<<<<<". Pure decoration. */
-function machineLine(summary: Summary, period: string): string {
-  const clean = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]+/g, '<')
-  const line = `P<TAKT<<${clean(period)}<<<${summary.trips}<<<${Math.round(summary.km)}<<<${summary.countries}`
-  return line.padEnd(44, '<').slice(0, 44)
 }

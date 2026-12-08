@@ -39,7 +39,7 @@
 .category-detail__back span {
   font-size: 1.375rem;
   line-height: 1;
-  color: var(--color-accent);
+  color: var(--color-text);
 }
 
 .category-detail__title {
@@ -56,7 +56,6 @@
   height: 12px;
   border-radius: 50%;
   background: var(--detail-mode);
-  box-shadow: 0 0 10px var(--detail-mode);
 }
 
 .category-detail__trips {

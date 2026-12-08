@@ -5,8 +5,8 @@
   width: 100%;
   padding: var(--space-3) var(--space-4);
   border: 0;
-  border-radius: var(--radius-md);
-  background: var(--color-land);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
   color: var(--color-text);
   font: inherit;
   text-align: left;
@@ -23,8 +23,6 @@
 
 .highlight-card__label {
   font-size: 0.625rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--color-text-muted);
 }
 
@@ -45,7 +43,7 @@
 }
 
 .highlight-card__detail {
-  font-family: var(--font-board);
+  font-family: var(--font-ui);
   font-size: 0.8125rem;
   color: var(--color-text-muted);
 }

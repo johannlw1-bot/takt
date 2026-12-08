@@ -1,42 +1,27 @@
-/* Ticket with perforated tear line between main part and stub. See docs/DESIGN.md → Trip card. */
+/* A trip as a plain card. See docs/DESIGN.md → Trip row. */
 .ticket {
-  --stub: 104px;
-  --notch: 9px;
-  --tear-x: calc(100% - var(--stub));
-
   display: flex;
   width: 100%;
-  min-height: 132px;
+  min-height: 120px;
   padding: 0;
-  border: 0;
-  border-radius: var(--radius-md);
-  background: var(--color-land);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
   color: var(--color-text);
   font: inherit;
   text-align: left;
   cursor: pointer;
-  /* Two half-masks, each with a semicircle notch where the tear line meets the edge. */
-  mask:
-    radial-gradient(circle at var(--tear-x) 0, transparent var(--notch), #000 calc(var(--notch) + 0.5px))
-      top / 100% 51% no-repeat,
-    radial-gradient(circle at var(--tear-x) 100%, transparent var(--notch), #000 calc(var(--notch) + 0.5px))
-      bottom / 100% 51% no-repeat;
-  transition:
-    transform var(--duration-fast) var(--ease-out),
-    box-shadow var(--duration-fast) var(--ease-out);
+  transition: transform var(--duration-fast) var(--ease-out);
 }
 
 .ticket:active {
   transform: scale(0.985);
 }
 
-.ticket--selected {
-  box-shadow: inset 0 0 0 1.5px var(--color-accent);
-}
-
+.ticket--selected,
 .ticket:focus-visible {
   outline: none;
-  box-shadow: inset 0 0 0 2px var(--color-accent);
+  border-color: var(--color-text);
 }
 
 .ticket__main {
@@ -45,7 +30,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-4);
 }
 
 .ticket__mode {
@@ -59,15 +44,11 @@
 
 .ticket__stamp {
   margin-left: auto;
-  padding: 1px 6px;
-  border: 1px solid var(--color-accent);
-  border-radius: 4px;
-  font-family: var(--font-board);
-  font-size: 0.625rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-  transform: rotate(-3deg);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-2);
+  font-size: 0.6875rem;
+  color: var(--color-text-muted);
 }
 
 .ticket__mode-dot {
@@ -75,7 +56,6 @@
   height: 8px;
   border-radius: 50%;
   background: var(--ticket-mode);
-  box-shadow: 0 0 8px var(--ticket-mode);
 }
 
 .ticket__route {
@@ -85,27 +65,22 @@
 }
 
 .ticket__code {
-  font-family: var(--font-board);
-  font-size: 1.625rem;
+  font-size: 1.375rem;
+  font-weight: 600;
   line-height: 1;
-  letter-spacing: 0.04em;
 }
 
-/* Line between the two stops, in the mode color. */
 .ticket__track {
   flex: 1;
-  height: 2px;
+  height: 1px;
   min-width: 16px;
-  border-radius: 1px;
-  background: var(--ticket-mode);
-  box-shadow: 0 0 6px var(--ticket-mode);
+  background: var(--color-border);
 }
 
 .ticket__row {
   display: flex;
   justify-content: space-between;
   gap: var(--space-3);
-  margin-top: calc(var(--space-2) * -0.5);
 }
 
 .ticket__row > span {
@@ -120,52 +95,36 @@
 }
 
 .ticket__times {
-  font-family: var(--font-board);
   font-size: 0.9375rem;
-  color: var(--color-accent);
+  font-weight: 500;
 }
 
-.ticket__names {
+.ticket__names,
+.ticket__date {
   font-size: 0.75rem;
   color: var(--color-text-muted);
 }
 
 .ticket__date {
   margin-top: auto;
-  font-size: 0.75rem;
-  color: var(--color-text-muted);
 }
 
 .ticket__stub {
-  position: relative;
   flex: none;
-  width: var(--stub);
+  width: 104px;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
-  /* Mode color stripe along the top of the stub. */
-  background: linear-gradient(var(--ticket-mode), var(--ticket-mode)) top / 100% 4px no-repeat;
-}
-
-/* Perforation: a column of small holes along the tear line. */
-.ticket__stub::before {
-  content: '';
-  position: absolute;
-  left: -2px;
-  top: calc(var(--notch) + 4px);
-  bottom: calc(var(--notch) + 4px);
-  width: 4px;
-  background: radial-gradient(circle, var(--color-bg) 1.6px, transparent 2px) center top / 4px 9px repeat-y;
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-3);
+  border-left: 1px solid var(--color-border);
 }
 
 .ticket__line {
-  margin-top: 2px;
-  font-family: var(--font-board);
+  overflow: hidden;
   font-size: 0.8125rem;
-  line-height: 1.2;
-  color: var(--color-text);
-  overflow-wrap: anywhere;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .ticket__facts {
@@ -176,14 +135,12 @@
 }
 
 .ticket__facts dt {
-  font-size: 0.625rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: 0.6875rem;
   color: var(--color-text-muted);
 }
 
 .ticket__facts dd {
   margin: 0;
-  font-family: var(--font-board);
   font-size: 0.875rem;
+  font-weight: 500;
 }

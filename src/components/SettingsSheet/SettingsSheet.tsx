@@ -1,7 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { useI18n } from '../../i18n/context'
 import { useSettings } from '../../settings/context'
-import type { GlobeLighting, LanguageSetting, Units } from '../../settings/settings'
+import type { Appearance, GlobeLighting, LanguageSetting, Units } from '../../settings/settings'
 import { SegmentedControl } from '../SegmentedControl/SegmentedControl'
 import { AboutSection } from './AboutSection'
 import { DataSection } from './DataSection'
@@ -51,6 +51,18 @@ export function SettingsSheet({ onClose, onDataCleared }: SettingsSheetProps) {
               { value: 'system', label: t('settings.language.system') },
               { value: 'de', label: t('settings.language.de') },
               { value: 'en', label: t('settings.language.en') },
+            ]}
+          />
+        </Section>
+        <Section title={t('settings.appearance')}>
+          <SegmentedControl<Appearance>
+            label={t('settings.appearance')}
+            value={settings.appearance}
+            onChange={(appearance) => updateSettings({ appearance })}
+            options={[
+              { value: 'system', label: t('settings.appearance.system') },
+              { value: 'light', label: t('settings.appearance.light') },
+              { value: 'dark', label: t('settings.appearance.dark') },
             ]}
           />
         </Section>

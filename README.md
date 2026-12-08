@@ -18,7 +18,7 @@ glowing route on a realistic 3D Earth — with real-time day and night — in th
   lights, atmosphere, stars. Glowing routes in transport-mode colors, a light travelling along your
   newest trip, stations sized by visits.
 - **Trip detail**: tap a route or ticket for a flat map zoomed to it.
-- **Settings**: language, km/mi, real-time or always-day globe, JSON export/import, delete all data.
+- **Settings**: language, appearance (system/light/dark), km/mi, real-time or always-day globe, JSON export/import, delete all data.
 - **Offline-first**: the app starts and shows all saved trips without a network connection.
 
 ## Principles
@@ -26,7 +26,7 @@ glowing route on a realistic 3D Earth — with real-time day and night — in th
 - **Mobile-first** — built for your phone, works on desktop.
 - **Offline-first** — trips are stored locally (IndexedDB); the app shows them without a network.
 - **Private by default** — no account, no tracking, your data stays on your device.
-- **Design system "Nachtzug"** — departure board meets transit map. See [docs/DESIGN.md](docs/DESIGN.md).
+- **Design system "Stein"** — neutral, minimal, calm; light and dark. See [docs/DESIGN.md](docs/DESIGN.md).
 
 ## Tech stack
 
@@ -36,7 +36,7 @@ glowing route on a realistic 3D Earth — with real-time day and night — in th
 - [MapLibre GL JS](https://maplibre.org/) v5 (trip detail map)
 - [Dexie](https://dexie.org/) (IndexedDB)
 - [vite-plugin-pwa](https://vite-pwa-org.netlify.app/)
-- Fonts: [Inter](https://rsms.me/inter/), [Departure Mono](https://departuremono.com/) (bundled via Fontsource)
+- Font: [Geist](https://vercel.com/font) (bundled via Fontsource, SIL Open Font License)
 
 ## Setup
 

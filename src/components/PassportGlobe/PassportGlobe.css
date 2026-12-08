@@ -1,7 +1,7 @@
 .passport-globe {
   position: relative;
   height: 300px;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   background: var(--color-space);
   overflow: hidden;
 }
@@ -33,6 +33,6 @@
   right: 0;
   bottom: 0;
   height: 40px;
-  background: linear-gradient(transparent, color-mix(in srgb, var(--color-space) 80%, transparent));
+  background: none;
   pointer-events: none;
 }

@@ -1,50 +1,119 @@
-/* Design tokens — design system "Nachtzug". Source of truth: docs/DESIGN.md */
+/* Design tokens — design system "Stein". Source of truth: docs/DESIGN.md
+ *
+ * Light is the default. Dark applies automatically (prefers-color-scheme) unless the user picked
+ * an appearance in the settings, which sets <html data-theme="light|dark">.
+ */
 :root {
+  color-scheme: light;
+
   /* Base */
-  --color-bg: #0b1020;
-  --color-land: #151b2e;
-  --color-text: #f2f4f8;
-  --color-text-muted: #8a93a8;
-  --color-accent: #ffc93c;
-  /* Derived */
-  --color-border: color-mix(in srgb, var(--color-text-muted) 30%, transparent);
-  --color-danger: var(--mode-train);
+  --color-bg: #f3f2ef;
+  --color-surface: #ffffff;
+  --color-surface-2: #e9e7e2;
+  --color-border: #e6e4df;
+  --color-text: #1b1b19;
+  --color-text-muted: #6e6c66;
+  /* Text on a surface filled with --color-text (primary button, active tab). */
+  --color-on-text: #ffffff;
 
-  /* Overview globe (realistic Earth). Hex only: these are passed to WebGL shaders. */
-  --color-space: #04060d;
-  --color-atmosphere: #5d9bff;
-  --color-night-lights: #ffc46b;
-  --color-twilight: #ff8a4c;
-  --color-star: #dfe6ff;
+  /* The only accent: live states (checked in, next stop, current progress). Nothing else. */
+  --color-live: #e0663f;
+  /* Destructive actions. A dark red, not the live accent. */
+  --color-danger: #b3402a;
 
-  /* Transport categories (mapping: src/lib/modes.ts) */
-  --mode-train: #ff5a5f;
-  --mode-metro: #4da3ff;
-  --mode-tram: #2ed3a6;
-  --mode-bus: #b57bff;
-  --mode-ferry: #3dd9eb;
-  --mode-cable-car: #f368e0;
+  /* Transport categories, muted (mapping: src/lib/modes.ts). Small dots and bars only. */
+  --mode-train: #3f5a73;
+  --mode-bus: #8c6e4e;
+  --mode-metro: #5e7f6b;
+  --mode-tram: #a0605a;
+  --mode-cable-car: #7a6a8f;
+  --mode-ferry: #4f8a8b;
+
+  /* Map "Stein" (MapLibre). Hex only: read by the map style at runtime. */
+  --map-land: #efeeea;
+  --map-water: #cfd8dc;
+  --map-road: #ffffff;
+  --map-road-casing: #dcdad4;
+  --map-rail: #b5b2ab;
+  --map-boundary: #c4c1ba;
+  --map-label: #8a8880;
+  --map-space: #f3f2ef;
+
+  /* Shadow: only for things that float (tab bar, map controls). */
+  --shadow-float: 0 6px 24px rgb(27 27 25 / 0.08), 0 1px 3px rgb(27 27 25 / 0.06);
+  --backdrop: rgb(27 27 25 / 0.32);
 
   /* Typography */
-  --font-ui: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-board: 'Departure Mono', ui-monospace, 'SFMono-Regular', monospace;
+  --font-ui: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  /* Spacing & shape */
+  /* Spacing */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
+  --space-5: 20px;
   --space-6: 24px;
-  --radius-md: 12px;
-  --touch-min: 44px;
+  --space-8: 32px;
 
-  /* Layout */
-  --tab-bar-height: 56px;
+  /* Shape */
+  --radius-card: 28px;
+  --radius-sheet: 32px;
+  --radius-sm: 22px;
+  --radius-pill: 999px;
+  --size-icon-button: 44px;
+  --touch-min: 44px;
+  --icon-stroke: 1.7;
+
+  /* Layout: floating tab bar (pill height + gap to the screen edge). */
+  --tab-bar-height: 64px;
+  --tab-bar-gap: 12px;
+  --content-max: 560px;
 
   /* Motion */
   --duration-fast: 150ms;
   --duration-base: 220ms;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Legacy three.js globe (removed with the single MapLibre map, redesign phase 3). */
+  --color-space: #04060d;
+  --color-atmosphere: #5d9bff;
+  --color-night-lights: #ffc46b;
+  --color-twilight: #ff8a4c;
+  --color-star: #dfe6ff;
+}
+
+/* Dark: the same roles on a warm near-black. data-theme is always resolved ('system' follows
+ * prefers-color-scheme) by the inline script in index.html and by src/settings/useTheme.ts. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: #121211;
+  --color-surface: #1c1c1a;
+  --color-surface-2: #262624;
+  --color-border: #2a2a27;
+  --color-text: #f1f0ec;
+  --color-text-muted: #9c9a93;
+  --color-on-text: #121211;
+  --color-danger: #e08470;
+
+  --mode-train: #7593b0;
+  --mode-bus: #b5967a;
+  --mode-metro: #88a994;
+  --mode-tram: #c88a83;
+  --mode-cable-car: #a495b8;
+  --mode-ferry: #79b3b3;
+
+  --map-land: #1f1f1d;
+  --map-water: #2b3336;
+  --map-road: #2f2f2c;
+  --map-road-casing: #191917;
+  --map-rail: #4b4a45;
+  --map-boundary: #3d3c38;
+  --map-label: #85837c;
+  --map-space: #121211;
+
+  --shadow-float: 0 6px 24px rgb(0 0 0 / 0.4), 0 1px 3px rgb(0 0 0 / 0.3);
+  --backdrop: rgb(0 0 0 / 0.55);
 }
 
 @media (prefers-reduced-motion: reduce) {

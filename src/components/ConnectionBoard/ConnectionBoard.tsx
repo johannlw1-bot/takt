@@ -11,7 +11,7 @@ interface ConnectionBoardProps {
   onSelect: (index: number) => void
 }
 
-/** Connections as rows of a station departure board. */
+/** Connections as a calm list: times, line pills, duration. */
 export function ConnectionBoard({ itineraries, selected, onSelect }: ConnectionBoardProps) {
   const { t } = useI18n()
 

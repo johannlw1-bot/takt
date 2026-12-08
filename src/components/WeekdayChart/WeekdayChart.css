@@ -6,8 +6,8 @@
   margin: 0;
   padding: var(--space-3) var(--space-4);
   list-style: none;
-  border-radius: var(--radius-md);
-  background: var(--color-land);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
 }
 
 .weekday-chart__day {
@@ -31,7 +31,7 @@
 }
 
 .weekday-chart__count {
-  font-family: var(--font-board);
+  font-family: var(--font-ui);
   font-size: 0.6875rem;
   line-height: 1;
   color: var(--color-text-muted);
@@ -42,7 +42,7 @@
   max-width: 22px;
   min-height: 2px;
   border-radius: 3px 3px 1px 1px;
-  background: color-mix(in srgb, var(--color-accent) 35%, transparent);
+  background: color-mix(in srgb, var(--color-text) 35%, transparent);
 }
 
 .weekday-chart__label {
@@ -51,11 +51,10 @@
 }
 
 .weekday-chart__day--top .weekday-chart__bar {
-  background: var(--color-accent);
-  box-shadow: 0 0 10px color-mix(in srgb, var(--color-accent) 50%, transparent);
+  background: var(--color-text);
 }
 
 .weekday-chart__day--top .weekday-chart__count,
 .weekday-chart__day--top .weekday-chart__label {
-  color: var(--color-accent);
+  color: var(--color-text);
 }

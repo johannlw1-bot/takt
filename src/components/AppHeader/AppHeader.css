@@ -9,17 +9,15 @@
   justify-content: space-between;
   gap: var(--space-4);
   padding: calc(env(safe-area-inset-top) + var(--space-4)) var(--space-4) var(--space-6);
-  background: linear-gradient(color-mix(in srgb, var(--color-space) 85%, transparent), transparent);
   pointer-events: none;
 }
 
 .app-header__title {
   margin: 0;
-  font-family: var(--font-board);
+  font-family: var(--font-ui);
   font-size: 1.5rem;
   font-weight: 400;
-  letter-spacing: 0.08em;
-  color: var(--color-accent);
+  color: var(--color-text);
 }
 
 .app-header__tagline {

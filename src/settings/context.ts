@@ -1,9 +1,12 @@
 import { createContext, useContext } from 'react'
 import type { Settings } from './settings'
+import type { Theme } from './useTheme'
 
 export interface SettingsValue {
   settings: Settings
   updateSettings: (patch: Partial<Settings>) => void
+  /** The resolved light/dark theme (appearance 'system' follows the device). */
+  theme: Theme
 }
 
 export const SettingsContext = createContext<SettingsValue | null>(null)

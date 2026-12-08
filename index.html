@@ -4,8 +4,18 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#0B1020" />
-    <meta name="description" content="Log your public transport trips and see them on a 3D globe." />
+    <meta name="theme-color" content="#F3F2EF" />
+    <script>
+      // Paint in the right theme at once (see src/settings/useTheme.ts, which takes over after load).
+      try {
+        var a = localStorage.getItem('takt.appearance')
+        var dark = a === 'dark' || (a !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light'
+      }
+    </script>
+    <meta name="description" content="Log your public transport trips and see them on a map of the world." />
     <title>takt</title>
   </head>
   <body>

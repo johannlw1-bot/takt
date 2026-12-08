@@ -1,10 +1,10 @@
-/* Ranked lines in the departure board look: rows separated by dashed rules. */
+/* Ranked lines as a list: rows separated by hairlines. */
 .top-lines {
   margin: 0;
   padding: 0 var(--space-4);
   list-style: none;
-  border-radius: var(--radius-md);
-  background: var(--color-land);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
 }
 
 .top-lines__row {
@@ -16,18 +16,18 @@
 }
 
 .top-lines__row + .top-lines__row {
-  border-top: 1px dashed var(--color-border);
+  border-top: 1px solid var(--color-border);
 }
 
 .top-lines__rank,
 .top-lines__count,
 .top-lines__km {
-  font-family: var(--font-board);
+  font-family: var(--font-ui);
   font-size: 0.875rem;
 }
 
 .top-lines__rank {
-  color: var(--color-accent);
+  color: var(--color-text);
 }
 
 .top-lines__line {

@@ -29,6 +29,6 @@
 
 .passport__globe-placeholder {
   height: 300px;
-  border-radius: var(--radius-md);
-  background: var(--color-space);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
 }

@@ -1,7 +1,7 @@
 import { useI18n } from '../../i18n/context'
 import './AddTripButton.css'
 
-/** Primary action in the board look: platform-yellow plate with notched ticket edges. */
+/** Primary action: a pill filled in the text color. */
 export function AddTripButton({ onClick, label }: { onClick: () => void; label?: string }) {
   const { t } = useI18n()
   return (
