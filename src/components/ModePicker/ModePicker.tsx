@@ -7,7 +7,7 @@ interface ModePickerProps {
   onChange: (mode: TransportMode) => void
 }
 
-/** Radio group of transport modes, each with its color dot. */
+/** Radio group of the six transport categories, each with its color dot. */
 export function ModePicker({ value, onChange }: ModePickerProps) {
   const { t } = useI18n()
   return (

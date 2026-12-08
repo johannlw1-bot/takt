@@ -20,7 +20,7 @@ export const demoStations: Station[] = [
 const demoTripData: Omit<Trip, 'legs' | 'source'>[] = [
   {
     id: -1,
-    mode: 'regional',
+    mode: 'train',
     line: 'REX',
     originId: 'wien-hbf',
     destinationId: 'villach-hbf',
@@ -31,7 +31,7 @@ const demoTripData: Omit<Trip, 'legs' | 'source'>[] = [
   },
   {
     id: -2,
-    mode: 'long-distance',
+    mode: 'train',
     line: 'AP 131',
     originId: 'lisboa-sta',
     destinationId: 'porto-cpa',
@@ -42,7 +42,7 @@ const demoTripData: Omit<Trip, 'legs' | 'source'>[] = [
   },
   {
     id: -3,
-    mode: 'long-distance',
+    mode: 'train',
     line: 'Nozomi 21',
     originId: 'tokyo',
     destinationId: 'kyoto',
@@ -53,7 +53,7 @@ const demoTripData: Omit<Trip, 'legs' | 'source'>[] = [
   },
   {
     id: -4,
-    mode: 'long-distance',
+    mode: 'train',
     line: 'Acela 2121',
     originId: 'nyp',
     destinationId: 'was',

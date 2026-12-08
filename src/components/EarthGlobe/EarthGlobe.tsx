@@ -105,7 +105,7 @@ export function EarthGlobe({ trips, stations, active, lighting, focus, onSelectT
     const newest = newestTrip(trips)
     w.light.setPath(
       newest && !reducedMotion() ? tripPoints(newest, stationsById) : null,
-      readToken(`--mode-${newest?.mode ?? 'regional'}`),
+      readToken(`--mode-${newest?.mode ?? 'train'}`),
     )
     relayoutLabels.current()
   }, [trips, stationsById])

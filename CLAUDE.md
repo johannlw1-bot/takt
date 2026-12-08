@@ -23,8 +23,8 @@ cable car) and show them on a 3D globe. Think Flighty, but for the ground.
    tokens. If something new is needed, update DESIGN.md and the tokens first.
 4. **Small components.** One component, one job, one folder (`Component.tsx` + `Component.css`).
    Split anything that grows past ~150 lines.
-5. **Commit after every feature.** Small, focused commits with a clear message. Run `npm run build`
-   and `npm run lint` before committing.
+5. **Commit after every feature.** Small, focused commits with a clear message. Run `npm run build`,
+   `npm run lint` and `npm test` before committing.
 6. **Language:** code, comments, commit messages and docs in English. Every user-facing string goes
    through i18n with both `en` and `de` translations — never inline UI text.
 7. **Attribution:** keep map/data attribution visible (OpenStreetMap contributors, OpenFreeMap,
@@ -35,5 +35,6 @@ cable car) and show them on a 3D globe. Think Flighty, but for the ground.
 - `npm run dev` — dev server
 - `npm run build` — type-check + production build
 - `npm run lint` — oxlint
+- `npm test` — unit tests (Vitest; pure logic in `src/lib/`, Dexie migrations via fake-indexeddb)
 - `npm run preview` — serve the production build (test PWA/offline here)
 - `npm run glyphs` — regenerate the Inter map label glyphs in `public/fonts/` (bundled, so labels work offline; OpenFreeMap has no Inter)

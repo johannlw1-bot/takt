@@ -8,7 +8,7 @@
   --color-accent: #ffc93c;
   /* Derived */
   --color-border: color-mix(in srgb, var(--color-text-muted) 30%, transparent);
-  --color-danger: var(--mode-long-distance);
+  --color-danger: var(--mode-train);
 
   /* Overview globe (realistic Earth). Hex only: these are passed to WebGL shaders. */
   --color-space: #04060d;
@@ -17,9 +17,8 @@
   --color-twilight: #ff8a4c;
   --color-star: #dfe6ff;
 
-  /* Transport modes */
-  --mode-long-distance: #ff5a5f;
-  --mode-regional: #ff9f43;
+  /* Transport categories (mapping: src/lib/modes.ts) */
+  --mode-train: #ff5a5f;
   --mode-metro: #4da3ff;
   --mode-tram: #2ed3a6;
   --mode-bus: #b57bff;

@@ -1,40 +1,12 @@
 import type { GeocodeMatch, MotisItinerary, MotisLeg, MotisPlace } from '../api/transitous'
 import { matchCity } from '../api/transitous'
-import type { Leg, Station, TransportMode, Trip } from '../types/transit'
+import type { Leg, Station, Trip } from '../types/transit'
 import { lineLengthKm, simplify } from './geo'
+import { fromMotisMode } from './modes'
 import { decodePolyline } from './polyline'
 
-/** Map MOTIS modes to takt modes. Walking, cars, planes etc. return null (not a transit leg). */
-export function toTransportMode(motisMode: string): TransportMode | null {
-  switch (motisMode) {
-    case 'HIGHSPEED_RAIL':
-    case 'LONG_DISTANCE':
-    case 'NIGHT_RAIL':
-      return 'long-distance'
-    case 'REGIONAL_RAIL':
-    case 'REGIONAL_FAST_RAIL':
-    case 'RAIL':
-      return 'regional'
-    case 'SUBURBAN':
-    case 'SUBWAY':
-    case 'METRO':
-      return 'metro'
-    case 'TRAM':
-      return 'tram'
-    case 'BUS':
-    case 'COACH':
-      return 'bus'
-    case 'FERRY':
-      return 'ferry'
-    case 'CABLE_CAR':
-    case 'FUNICULAR':
-    case 'AERIAL_LIFT':
-    case 'GONDOLA':
-      return 'cable-car'
-    default:
-      return null
-  }
-}
+/** MOTIS mode → takt category (null: not a transit leg). The mapping lives in lib/modes.ts. */
+export const toTransportMode = fromMotisMode
 
 export const legLine = (leg: MotisLeg) => leg.displayName ?? leg.routeShortName ?? leg.tripShortName
 

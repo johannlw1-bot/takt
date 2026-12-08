@@ -1,13 +1,8 @@
-/** Transport modes supported by takt. Each maps to a color token in tokens.css. */
-export const TRANSPORT_MODES = [
-  'long-distance',
-  'regional',
-  'metro',
-  'tram',
-  'bus',
-  'ferry',
-  'cable-car',
-] as const
+/**
+ * The six transport categories. Each maps to a color token in tokens.css.
+ * Which vehicle belongs where is decided in src/lib/modes.ts.
+ */
+export const TRANSPORT_MODES = ['train', 'metro', 'tram', 'bus', 'ferry', 'cable-car'] as const
 
 export type TransportMode = (typeof TRANSPORT_MODES)[number]
 

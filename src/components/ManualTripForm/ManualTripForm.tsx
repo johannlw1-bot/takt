@@ -16,7 +16,7 @@ export function ManualTripForm({ initial, onSave }: ManualTripFormProps) {
   const { t } = useI18n()
   const [from, setFrom] = useState(initial.from)
   const [to, setTo] = useState(initial.to)
-  const [mode, setMode] = useState<TransportMode>('regional')
+  const [mode, setMode] = useState<TransportMode>('train')
   const [date, setDate] = useState(initial.date)
   const [departureTime, setDepartureTime] = useState(initial.time)
   const [arrivalTime, setArrivalTime] = useState('')

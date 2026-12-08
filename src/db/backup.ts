@@ -1,4 +1,5 @@
 import type { Station, Trip } from '../types/transit'
+import { migrateTrip } from '../lib/modes'
 import { db } from './db'
 
 /** File format of a takt export. Bump `version` on incompatible changes. */
@@ -47,7 +48,8 @@ export async function importData(text: string): Promise<number> {
     const fresh = trips
       .filter((t) => t.source !== 'demo' && !existing.has(tripKey(t)))
       // Ids are local to each device: let Dexie assign new ones.
-      .map(({ id: _id, ...trip }) => trip as Trip)
+      // Older exports use the old modes: map them to the current categories.
+      .map(({ id: _id, ...trip }) => migrateTrip(trip as Trip))
     await db.stations.bulkPut(stations)
     await db.trips.bulkAdd(fresh)
     return fresh.length

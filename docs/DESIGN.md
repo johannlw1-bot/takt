@@ -44,17 +44,19 @@ Passed to WebGL shaders, so these must stay plain hex values.
 | `--color-twilight`     | `#FF8A4C` | Warm tint on the land at dusk and dawn                |
 | `--color-star`         | `#DFE6FF` | Stars                                                 |
 
-### Transport modes
+### Transport categories
 
-| Mode                       | Token                  | Value     |
-| -------------------------- | ---------------------- | --------- |
-| Long-distance train        | `--mode-long-distance` | `#FF5A5F` |
-| Regional train             | `--mode-regional`      | `#FF9F43` |
-| S-Bahn / U-Bahn (metro)    | `--mode-metro`         | `#4DA3FF` |
-| Tram                       | `--mode-tram`          | `#2ED3A6` |
-| Bus                        | `--mode-bus`           | `#B57BFF` |
-| Ferry                      | `--mode-ferry`         | `#3DD9EB` |
-| Cable car / gondola        | `--mode-cable-car`     | `#F368E0` |
+takt knows exactly **six categories**. Which vehicle belongs where is decided in one place,
+`src/lib/modes.ts` (Transitous/MOTIS modes and modes of older takt versions → category).
+
+| Category  | Includes                                              | Token              | Value     |
+| --------- | ----------------------------------------------------- | ------------------ | --------- |
+| Train     | Long-distance, high-speed, regional, S-Bahn, night    | `--mode-train`     | `#FF5A5F` |
+| Metro     | U-Bahn, subway                                        | `--mode-metro`     | `#4DA3FF` |
+| Tram      | Tram, streetcar, light rail                           | `--mode-tram`      | `#2ED3A6` |
+| Bus       | City bus, coach                                       | `--mode-bus`       | `#B57BFF` |
+| Ferry     | Ferry, boat                                           | `--mode-ferry`     | `#3DD9EB` |
+| Cable car | Aerial cable car, gondola, funicular, rack railway    | `--mode-cable-car` | `#F368E0` |
 
 Mode colors are for **identity**, not for decoration. Don't use them for buttons or general
 highlights — that is what the accent is for.

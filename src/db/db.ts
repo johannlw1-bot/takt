@@ -1,4 +1,5 @@
 import Dexie, { type EntityTable } from 'dexie'
+import { migrateTrip } from '../lib/modes'
 import type { SettingRow } from '../settings/settings'
 import type { Station, Trip } from '../types/transit'
 
@@ -24,6 +25,21 @@ db.version(2).stores({
 db.version(3).stores({
   settings: 'key',
 })
+
+// v4: six transport categories. Old modes (long-distance, regional, …) are mapped in place,
+// on the trip and on every leg; nothing else is touched.
+db.version(4)
+  .stores({})
+  .upgrade((tx) =>
+    tx
+      .table<Trip>('trips')
+      .toCollection()
+      .modify((trip) => {
+        const migrated = migrateTrip(trip)
+        trip.mode = migrated.mode
+        trip.legs = migrated.legs
+      }),
+  )
 
 /** Save a trip and the stations it references in one transaction. Returns the new trip id. */
 export function saveTrip(trip: Trip, stations: Station[]): Promise<number> {
