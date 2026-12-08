@@ -16,8 +16,13 @@ calm map that zooms continuously from the whole globe down to street level, in l
   offline. Distances are measured along the track.
 - **One map**: MapLibre in the globe projection with the own "Stein" style — zoom from the whole
   Earth down to the street. Your routes are the only strong lines on it.
-- **Trip detail**: tap a trip (in the list, the passport or on the map) for a full-screen map zoomed to it.
+- **Trip detail**: tap a trip (in the list, the passport or on the map) for a full-screen map zoomed
+  to it, with every stop named and a sheet with date, times, distance, CO₂ saved and the stop list.
+  Manual trips are matched to their Transitous connection to get stops and the real route.
 - **Passport & profile**: kilometers, countries, stations, time on the move, CO₂ saved, by mode.
+- **Badges**: enamel pins computed offline from your trips (first ride, 1,000 / 3,000 / 10,000 km,
+  night train, cable car, 4 countries, all six modes, all 9 Austrian states, every Vienna U-Bahn
+  line), each with the date it was earned or your progress.
 - **Settings**: name and home town, language, appearance (system/light/dark), km/mi, JSON export/import, delete all data.
 - **Offline-first**: the app starts and shows all saved trips without a network connection.
 
@@ -68,6 +73,8 @@ The UI is available in English and German (follows the system language, or pick 
   feed publishers. takt follows the [Transitous usage policy](https://transitous.org/api/): requests
   only on user action (debounced, cached), non-commercial, open source.
   Consider [donating to Transitous](https://transitous.org/donate/).
+- **Austrian state boundaries** (`src/data/austria-states.geojson`, for the "Bundesländer" badge) from
+  [Natural Earth](https://www.naturalearthdata.com/) (Admin 1 – States, Provinces), public domain.
 
 ## License
 

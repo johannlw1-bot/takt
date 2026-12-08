@@ -157,9 +157,13 @@ dashed hairline with "Umstieg in …"; with several legs each section starts wit
 
 Enamel-pin look (`src/components/Badge/`): a metallic rim, a cream or black face, a line
 illustration and one small `--color-live` detail. Each badge has its own shape (circle, hexagon,
-octagon, shield, rounded square). Locked badges are grey with progress ("5 of 9"). They look the
-same in light and dark (a pin is a physical object), only the drop shadow adapts. Badge colors are
-the only hex values outside tokens.css, kept in one place (`src/components/Badge/palette.ts`).
+octagon, shield, rounded square) and a cream or black face. Earned badges look the same in light
+and dark (a pin is a physical object), only the drop shadow (`--badge-shadow`) adapts. Locked
+badges are flat grey in the theme's tone, the illustration still visible, with progress below
+("5 von 9") or the goal. Badge colors are the only hex values outside tokens.css, kept in one
+place (`src/components/Badge/palette.ts`). Words on a pin go through i18n; numbers are formatted
+per locale. A new badge: a notice above the tab bar, the pin settling in with one short, calm
+turn (none with reduced motion).
 
 ## Screens
 

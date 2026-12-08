@@ -43,6 +43,8 @@
 
   /* Shadow: only for things that float (tab bar, map controls). */
   --shadow-float: 0 6px 24px rgb(27 27 25 / 0.08), 0 1px 3px rgb(27 27 25 / 0.06);
+  /* Earned badges cast a small shadow, like a pin on paper. */
+  --badge-shadow: 0 2px 3px rgb(27 27 25 / 0.16);
   --backdrop: rgb(27 27 25 / 0.32);
 
   /* Typography */
@@ -108,6 +110,7 @@
   --map-space: #121211;
 
   --shadow-float: 0 6px 24px rgb(0 0 0 / 0.4), 0 1px 3px rgb(0 0 0 / 0.3);
+  --badge-shadow: 0 3px 6px rgb(0 0 0 / 0.5);
   --backdrop: rgb(0 0 0 / 0.55);
 }
 

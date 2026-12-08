@@ -1,0 +1,10 @@
+.badge {
+  display: block;
+  flex: none;
+  overflow: visible;
+  filter: drop-shadow(var(--badge-shadow));
+}
+
+.badge--locked {
+  filter: none;
+}

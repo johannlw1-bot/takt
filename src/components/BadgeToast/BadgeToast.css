@@ -1,0 +1,100 @@
+/* Floats above the tab bar; the pin settles in with a short, calm turn. */
+.badge-toast {
+  position: fixed;
+  left: var(--space-4);
+  right: var(--space-4);
+  bottom: calc(env(safe-area-inset-bottom) + var(--tab-bar-height) + var(--tab-bar-gap) * 2);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-2);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-float);
+  animation: badge-toast-in var(--duration-base) var(--ease-out);
+}
+
+.badge-toast__body {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.badge-toast__pin {
+  animation: badge-pin-in 700ms var(--ease-out) both;
+}
+
+.badge-toast__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.badge-toast__eyebrow {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.badge-toast__name {
+  overflow: hidden;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.badge-toast__show {
+  flex: none;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.badge-toast__close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-text-muted);
+}
+
+@keyframes badge-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes badge-pin-in {
+  from {
+    opacity: 0;
+    transform: scale(0.7) rotate(-14deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.04) rotate(2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge-toast,
+  .badge-toast__pin {
+    animation: none;
+  }
+}

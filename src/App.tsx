@@ -1,6 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { lazy, Suspense, useMemo, useState } from 'react'
 import { AddTripPanel, type AddMode } from './components/AddTrip/AddTripPanel'
+import { BadgeToast } from './components/BadgeToast/BadgeToast'
 import { Passport } from './components/Passport/Passport'
 import { ProfilePage } from './components/ProfilePage/ProfilePage'
 import { SettingsSheet } from './components/SettingsSheet/SettingsSheet'
@@ -9,6 +10,7 @@ import { TripDetail } from './components/TripDetail/TripDetail'
 import { TripsHome } from './components/TripsHome/TripsHome'
 import { demoStations, demoTrips } from './data/demoTrips'
 import { db, deleteTrip } from './db/db'
+import { useBadgeNotice } from './hooks/useBadgeNotice'
 import { useDetailHistory } from './hooks/useDetailHistory'
 import { useI18n } from './i18n/context'
 
@@ -25,6 +27,7 @@ function App() {
   const [focus, setFocus] = useState<{ tripId: number; nonce: number } | null>(null)
   const [tab, setTab] = useState<Tab>('trips')
   const detail = useDetailHistory()
+  const badgeNotice = useBadgeNotice()
 
   // Offline-first: everything shown comes from IndexedDB.
   const savedTrips = useLiveQuery(() => db.trips.toArray(), [])
@@ -94,6 +97,16 @@ function App() {
         )}
       </div>
       {!detailTrip && <TabBar active={tab} onChange={setTab} />}
+      {badgeNotice.fresh.length > 0 && !detailTrip && (
+        <BadgeToast
+          badges={badgeNotice.fresh}
+          onClose={badgeNotice.dismiss}
+          onShow={() => {
+            badgeNotice.dismiss()
+            setTab('profile')
+          }}
+        />
+      )}
       {adding && (
         <AddTripPanel
           mode={adding}
@@ -104,6 +117,7 @@ function App() {
             // Back on the start screen (also when added from the passport), turn to the new trip.
             setTab('trips')
             setFocus({ tripId: id, nonce: Date.now() })
+            void badgeNotice.checkSaved(id)
           }}
         />
       )}

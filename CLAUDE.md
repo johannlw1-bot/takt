@@ -9,7 +9,10 @@ cable car) and show them on a map that zooms from the globe down to the street. 
 - One map: MapLibre GL JS v5+ in the globe projection, zooming from the whole Earth to street level,
   own style "Stein" (light/dark) on OpenFreeMap tiles (`src/components/TripMap/`). Used for the
   overview card, the passport and the full-screen trip detail. No three.js.
-- Dexie / IndexedDB for all user data (`src/db/`)
+- Dexie / IndexedDB for all user data (`src/db/`). Every leg stores its stops and the full-resolution
+  track; the map draws the track, else stop by stop, and only with nothing known a dashed arc.
+- Bundled reference data in `src/data/` (Austrian state boundaries from Natural Earth, Vienna U-Bahn
+  lines); badges are computed offline from the trips (`src/lib/badges.ts`)
 - CSS custom properties for design tokens (`src/styles/tokens.css`, light + dark via `<html data-theme>`), plain CSS per component
 - PWA via `vite-plugin-pwa` (service worker precaches the app shell)
 - Simple i18n: English (default) + German (`src/i18n/`); language, units etc. are settings in Dexie (`src/settings/`)
@@ -21,7 +24,8 @@ cable car) and show them on a map that zooms from the globe down to the street. 
    trips without a network connection. Network is only for enhancements (map tiles, routing,
    station search) and every network call must fail gracefully.
 3. **Design always follows `docs/DESIGN.md`.** No hard-coded colors or fonts in components — use the
-   tokens. If something new is needed, update DESIGN.md and the tokens first.
+   tokens. If something new is needed, update DESIGN.md and the tokens first. Only exception: the
+   badge enamel colors, kept in `src/components/Badge/palette.ts`.
 4. **Small components.** One component, one job, one folder (`Component.tsx` + `Component.css`).
    Split anything that grows past ~150 lines.
 5. **Commit after every feature.** Small, focused commits with a clear message. Run `npm run build`,
