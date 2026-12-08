@@ -1,5 +1,6 @@
 import { useI18n } from '../../i18n/context'
-import { duration, formatNumber, localDate, localTime, stationCode } from '../../lib/format'
+import { duration, formatDistance, localDate, localTime, stationCode } from '../../lib/format'
+import { useSettings } from '../../settings/context'
 import { modeColorVar, type Station, type Trip } from '../../types/transit'
 import './TripTicket.css'
 
@@ -14,6 +15,7 @@ interface TripTicketProps {
 /** A trip rendered as a perforated train ticket. */
 export function TripTicket({ trip, origin, destination, selected, onSelect }: TripTicketProps) {
   const { t, locale } = useI18n()
+  const { units } = useSettings().settings
   const firstLine = trip.legs[0]?.line ?? trip.line
 
   return (
@@ -56,7 +58,7 @@ export function TripTicket({ trip, origin, destination, selected, onSelect }: Tr
           {trip.distanceKm != null && (
             <div>
               <dt>{t('ticket.distance')}</dt>
-              <dd>{formatNumber(trip.distanceKm, locale)} km</dd>
+              <dd>{formatDistance(trip.distanceKm, units, locale)}</dd>
             </div>
           )}
           {trip.arrival && (

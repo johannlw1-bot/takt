@@ -60,3 +60,10 @@ export function stationPlace(station: { name: string; city?: string }): string {
   const words = station.name.split(/\s+/).filter((w) => !GENERIC_WORDS.test(w))
   return words.join(' ') || station.name
 }
+
+const KM_PER_MILE = 1.609344
+
+/** Distance in the user's units, e.g. "1,234 km" or "767 mi". */
+export function formatDistance(km: number, units: 'km' | 'mi', locale: Locale): string {
+  return units === 'mi' ? `${formatNumber(km / KM_PER_MILE, locale)} mi` : `${formatNumber(km, locale)} km`
+}

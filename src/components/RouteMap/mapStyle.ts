@@ -13,10 +13,10 @@ export const labelText = (locale: string): ExpressionSpecification => [
 ]
 
 /**
- * Dark "Nachtzug" globe on OpenFreeMap vector tiles (OpenMapTiles schema).
+ * Dark, flat "Nachtzug" detail map on OpenFreeMap vector tiles (OpenMapTiles schema).
  * Clear land/sea contrast, faint borders, sparse Inter labels from mid zoom. See docs/DESIGN.md.
  */
-export function createGlobeStyle(locale: string): StyleSpecification {
+export function createMapStyle(locale: string): StyleSpecification {
   const bg = readToken('--color-bg')
   const land = readToken('--color-land')
   const muted = readToken('--color-text-muted')
@@ -30,19 +30,8 @@ export function createGlobeStyle(locale: string): StyleSpecification {
 
   return {
     version: 8,
-    projection: { type: 'globe' },
+    projection: { type: 'mercator' },
     glyphs: `${import.meta.env.BASE_URL}fonts/{fontstack}/{range}.pbf`,
-    // Sun mostly behind the globe, slightly above: dark globe with a soft blue rim at the top.
-    light: { anchor: 'viewport', position: [1.5, 165, 35] },
-    sky: {
-      'sky-color': '#16244a',
-      'horizon-color': '#2b4d8f',
-      'fog-color': bg,
-      'sky-horizon-blend': 0.5,
-      'horizon-fog-blend': 0.6,
-      'fog-ground-blend': 0.9,
-      'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 0.6, 4, 0.4, 7, 0],
-    },
     sources: {
       openfreemap: {
         type: 'vector',

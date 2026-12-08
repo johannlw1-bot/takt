@@ -6,11 +6,12 @@ cable car) and show them on a 3D globe. Think Flighty, but for the ground.
 ## Stack
 
 - Vite + React + TypeScript
-- MapLibre GL JS v5+ with globe projection (`src/components/Globe/`)
+- Overview globe: three.js via globe.gl, NASA textures, real-time day/night (`src/components/EarthGlobe/`)
+- Trip detail map: MapLibre GL JS v5+, flat (`src/components/RouteMap/`)
 - Dexie / IndexedDB for all user data (`src/db/`)
 - CSS custom properties for design tokens (`src/styles/tokens.css`), plain CSS per component
 - PWA via `vite-plugin-pwa` (service worker precaches the app shell)
-- Simple i18n: English (default) + German (`src/i18n/`)
+- Simple i18n: English (default) + German (`src/i18n/`); language, units etc. are settings in Dexie (`src/settings/`)
 
 ## Rules
 
@@ -27,7 +28,7 @@ cable car) and show them on a 3D globe. Think Flighty, but for the ground.
 6. **Language:** code, comments, commit messages and docs in English. Every user-facing string goes
    through i18n with both `en` and `de` translations — never inline UI text.
 7. **Attribution:** keep map/data attribution visible (OpenStreetMap contributors, OpenFreeMap,
-   Transitous) wherever their data is shown.
+   Transitous, NASA imagery) wherever their data is shown.
 
 ## Commands
 

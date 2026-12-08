@@ -9,7 +9,7 @@
   justify-content: space-between;
   gap: var(--space-4);
   padding: calc(env(safe-area-inset-top) + var(--space-4)) var(--space-4) var(--space-6);
-  background: linear-gradient(var(--color-bg), transparent);
+  background: linear-gradient(color-mix(in srgb, var(--color-space) 85%, transparent), transparent);
   pointer-events: none;
 }
 
@@ -28,20 +28,21 @@
   color: var(--color-text-muted);
 }
 
-.app-header__lang {
+.app-header__settings {
   pointer-events: auto;
-  min-height: var(--touch-min);
-  padding: 0 var(--space-3);
-  border: 1px solid color-mix(in srgb, var(--color-text-muted) 40%, transparent);
-  border-radius: var(--radius-md);
-  background: var(--color-land);
-  color: var(--color-text);
-  font: inherit;
-  font-size: 0.875rem;
+  display: grid;
+  place-items: center;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  margin: calc(-1 * var(--space-2)) calc(-1 * var(--space-2)) 0 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-text-muted);
   cursor: pointer;
-  transition: border-color var(--duration-fast) var(--ease-out);
+  transition: color var(--duration-fast) var(--ease-out);
 }
 
-.app-header__lang:hover {
-  border-color: var(--color-accent);
+.app-header__settings:hover {
+  color: var(--color-text);
 }

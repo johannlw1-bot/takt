@@ -1,0 +1,62 @@
+import type { Station, Trip } from '../types/transit'
+import { db } from './db'
+
+/** File format of a takt export. Bump `version` on incompatible changes. */
+interface TaktExport {
+  app: 'takt'
+  version: 1
+  exportedAt: string
+  trips: Trip[]
+  stations: Station[]
+}
+
+/** All trips and their stations as a downloadable JSON file. */
+export async function exportData(): Promise<{ filename: string; blob: Blob }> {
+  const [trips, stations] = await Promise.all([db.trips.toArray(), db.stations.toArray()])
+  const data: TaktExport = { app: 'takt', version: 1, exportedAt: new Date().toISOString(), trips, stations }
+  const date = data.exportedAt.slice(0, 10)
+  return {
+    filename: `takt-trips-${date}.json`,
+    blob: new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }),
+  }
+}
+
+export class ImportError extends Error {}
+
+const tripKey = (t: Trip) => `${t.departure}|${t.originId}|${t.destinationId}`
+
+/**
+ * Merge an export file into the local database. Trips that already exist (same departure, origin
+ * and destination) are skipped. Returns the number of trips added.
+ */
+export async function importData(text: string): Promise<number> {
+  let data: Partial<TaktExport>
+  try {
+    data = JSON.parse(text)
+  } catch {
+    throw new ImportError('not json')
+  }
+  if (data?.app !== 'takt' || !Array.isArray(data.trips) || !Array.isArray(data.stations)) {
+    throw new ImportError('not a takt export')
+  }
+  const trips = data.trips.filter((t) => t && typeof t.departure === 'string' && Array.isArray(t.legs))
+  const stations = data.stations.filter((s) => s && typeof s.id === 'string' && Number.isFinite(s.lat))
+
+  return db.transaction('rw', db.trips, db.stations, async () => {
+    const existing = new Set((await db.trips.toArray()).map(tripKey))
+    const fresh = trips
+      .filter((t) => t.source !== 'demo' && !existing.has(tripKey(t)))
+      // Ids are local to each device: let Dexie assign new ones.
+      .map(({ id: _id, ...trip }) => trip as Trip)
+    await db.stations.bulkPut(stations)
+    await db.trips.bulkAdd(fresh)
+    return fresh.length
+  })
+}
+
+/** Remove every trip, station and setting from this device. */
+export function clearAllData(): Promise<void> {
+  return db.transaction('rw', db.trips, db.stations, db.settings, async () => {
+    await Promise.all([db.trips.clear(), db.stations.clear(), db.settings.clear()])
+  })
+}

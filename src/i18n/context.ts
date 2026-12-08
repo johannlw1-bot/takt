@@ -7,7 +7,6 @@ export type Locale = keyof typeof LOCALES
 
 export interface I18nValue {
   locale: Locale
-  setLocale: (locale: Locale) => void
   t: (key: TranslationKey) => string
 }
 

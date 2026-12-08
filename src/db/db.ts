@@ -1,10 +1,12 @@
 import Dexie, { type EntityTable } from 'dexie'
+import type { SettingRow } from '../settings/settings'
 import type { Station, Trip } from '../types/transit'
 
 /** Local-first database. All user data lives here; nothing is sent to a server. */
 export const db = new Dexie('takt') as Dexie & {
   trips: EntityTable<Trip, 'id'>
   stations: EntityTable<Station, 'id'>
+  settings: EntityTable<SettingRow, 'key'>
 }
 
 db.version(1).stores({
@@ -16,6 +18,11 @@ db.version(1).stores({
 db.version(2).stores({
   trips: '++id, mode, departure, originId, destinationId, createdAt',
   stations: 'id, name, country',
+})
+
+// v3: app settings (language, units, globe lighting), one row per key.
+db.version(3).stores({
+  settings: 'key',
 })
 
 /** Save a trip and the stations it references in one transaction. Returns the new trip id. */

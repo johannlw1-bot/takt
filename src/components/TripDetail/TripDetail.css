@@ -1,0 +1,40 @@
+.trip-detail {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--color-bg);
+  animation: trip-detail-in var(--duration-base) var(--ease-out);
+}
+
+@keyframes trip-detail-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.trip-detail__back {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + var(--space-3));
+  left: var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--touch-min);
+  padding: 0 var(--space-4) 0 var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.trip-detail__back span {
+  font-size: 1.375rem;
+  line-height: 1;
+  color: var(--color-accent);
+}

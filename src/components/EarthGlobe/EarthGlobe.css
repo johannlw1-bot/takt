@@ -1,0 +1,76 @@
+.earth-globe {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--color-space);
+  opacity: 0;
+  transition: opacity 600ms var(--ease-out);
+  /* The globe owns every touch gesture (rotate, pinch). */
+  touch-action: none;
+  /* Keep globe.gl's label layer inside the globe's own stacking context. */
+  isolation: isolate;
+}
+
+/* Fade in once the Earth textures are decoded, so it never flashes black. */
+.earth-globe--ready {
+  opacity: 1;
+}
+
+/* Another view covers the globe: hide it, including its HTML labels. */
+.earth-globe--covered {
+  visibility: hidden;
+}
+
+/* Station dot (centered on the station) with the city label to its right. */
+.earth-marker {
+  position: relative;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.earth-marker--behind {
+  opacity: 0;
+}
+
+.earth-marker__dot {
+  position: absolute;
+  left: calc(var(--dot-size) / -2);
+  top: calc(var(--dot-size) / -2);
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border-radius: 50%;
+  background: var(--color-text);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-bg) 70%, transparent),
+    0 0 6px 2px color-mix(in srgb, var(--color-text) 45%, transparent);
+}
+
+.earth-marker__label {
+  position: absolute;
+  left: calc(var(--dot-size) / 2 + 5px);
+  top: 0;
+  transform: translateY(-50%);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--color-text);
+  text-shadow:
+    0 0 3px var(--color-space),
+    0 0 6px var(--color-space);
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.earth-marker__label:empty,
+.earth-marker--collided .earth-marker__label {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .earth-globe {
+    transition: none;
+  }
+}

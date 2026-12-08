@@ -1,4 +1,3 @@
-import type { FeatureCollection } from 'geojson'
 import type { ExpressionSpecification, GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
 import { TRANSITOUS_SOURCES_URL } from '../../api/transitous'
 import { readToken } from '../../lib/tokens'
@@ -6,7 +5,6 @@ import type { Station, Trip } from '../../types/transit'
 import { legFeatures, stationFeatures } from './tripFeatures'
 
 export const TRIPS = 'trips'
-export const DRAWING = 'trip-drawing'
 const STATIONS = 'stations'
 const STATION_ICON = 'station-hitbox'
 
@@ -54,22 +52,19 @@ function addLineLayers(map: MapLibreMap, source: string, prefix: string) {
   })
 }
 
-/** Add route, station and drawing-animation layers to a loaded map. */
+/** Add route and station layers to a loaded map. */
 export function addTripLayers(map: MapLibreMap, trips: Trip[], stations: Map<string, Station>) {
   const text = readToken('--color-text')
   const bg = readToken('--color-bg')
-  const empty: FeatureCollection = { type: 'FeatureCollection', features: [] }
 
   map.addSource(TRIPS, {
     type: 'geojson',
     data: legFeatures(trips, stations),
     attribution: `Routing: <a href="${TRANSITOUS_SOURCES_URL}" target="_blank" rel="noopener">Transitous</a>`,
   })
-  map.addSource(DRAWING, { type: 'geojson', data: empty })
   map.addSource(STATIONS, { type: 'geojson', data: stationFeatures(trips, stations) })
 
   addLineLayers(map, TRIPS, 'trip')
-  addLineLayers(map, DRAWING, 'drawing')
 
   // Dots: small when zoomed far out so short routes stay visible as lines.
   const radius = (z0: number, z6: number): ExpressionSpecification => [

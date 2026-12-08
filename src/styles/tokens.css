@@ -10,6 +10,13 @@
   --color-border: color-mix(in srgb, var(--color-text-muted) 30%, transparent);
   --color-danger: var(--mode-long-distance);
 
+  /* Overview globe (realistic Earth). Hex only: these are passed to WebGL shaders. */
+  --color-space: #04060d;
+  --color-atmosphere: #5d9bff;
+  --color-night-lights: #ffc46b;
+  --color-twilight: #ff8a4c;
+  --color-star: #dfe6ff;
+
   /* Transport modes */
   --mode-long-distance: #ff5a5f;
   --mode-regional: #ff9f43;

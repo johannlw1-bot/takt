@@ -5,7 +5,10 @@ document first, then build.
 
 ## Guiding idea
 
-**Station departure board + transit network map.**
+**Station departure board + transit network map — over a real Earth at night.**
+
+The overview is a **realistic Earth** (NASA imagery, real-time day and night). Everything around
+it — header, sheet, tickets, dialogs — stays in the dark **"Nachtzug"** UI.
 
 - **Package data, don't dump it.** Never show raw numbers or lists when a card, a line or a badge
   can tell the story. "3 h 12 min · 287 km" beats `duration: 11520`.
@@ -28,6 +31,18 @@ component.
 | `--color-text`       | `#F2F4F8` | Primary text                        |
 | `--color-text-muted` | `#8A93A8` | Secondary text, captions, borders   |
 | `--color-accent`     | `#FFC93C` | Platform yellow: primary action, focus, highlights |
+
+### Overview globe
+
+Passed to WebGL shaders, so these must stay plain hex values.
+
+| Token                  | Value     | Use                                                   |
+| ---------------------- | --------- | ----------------------------------------------------- |
+| `--color-space`        | `#04060D` | Space behind the globe, header fade                   |
+| `--color-atmosphere`   | `#5D9BFF` | Atmosphere glow at the globe's rim                    |
+| `--color-night-lights` | `#FFC46B` | City lights on the night side (warm yellow)           |
+| `--color-twilight`     | `#FF8A4C` | Warm tint on the land at dusk and dawn                |
+| `--color-star`         | `#DFE6FF` | Stars                                                 |
 
 ### Transport modes
 
@@ -56,25 +71,44 @@ Rule of thumb: if it would appear on a departure board, it's Departure Mono. Use
 
 Both fonts are bundled locally (via Fontsource) so the app renders correctly offline.
 
-## Map / globe
+## Overview globe (start screen)
 
-- **Dark globe** (MapLibre globe projection) with a **subtle atmosphere** — a soft blue rim light,
-  not a glowing sci-fi sphere.
-- **The globe fills the free area** between header and collapsed sheet, overflowing it slightly
-  (Flighty-style). The start view frames all trips: a fitted close-up when they are close together,
-  otherwise the filling globe centered on them (never on a pole).
-- **Hardly any labels.** No street names, no POIs. At most country/city names at low contrast,
-  only when zoomed in.
-- **Routes glow** in their transport mode color (a wide, blurred, low-opacity line under a thin
-  sharp line). Each leg of a trip has its own mode color. Glow and line keep a minimum width, so even
-  a short route reads as a glowing line from far away.
-- **Real track geometry** where known (Transitous `legGeometry`). Without it the route is a
-  **dashed great-circle arc** — honest about being approximate.
-- **Older trips are thinner** (and slightly less opaque); recent trips stand out.
-- **Stations are dots**, **larger the more often visited**. Dots use `--color-text` with a thin
-  `--color-bg` outline, and stay small when zoomed far out.
-- **Every city in a trip is labeled** (Inter Medium, `--color-text`, once per city, next to the dot).
-  These labels win collisions: basemap names never cover a station dot.
+A **realistic, living Earth** (three.js via globe.gl, `src/components/EarthGlobe/`) — think Flighty.
+
+- **Textures:** NASA Blue Marble (day) and Black Marble (night lights), bundled as 4096×2048 WebP
+  in `public/textures/` so the globe works offline.
+- **Real-time day and night:** a shader blends day and night by the **actual position of the sun**
+  (solar-calculator), with a soft twilight zone and a faint warm tint on the land at dusk.
+  Night: land barely visible in cool moonlight, city lights in `--color-night-lights`.
+  The day side is **slightly desaturated** so the routes stay the most colorful thing.
+  Setting "Always day" lights the whole globe.
+- **Atmosphere** glow at the rim (`--color-atmosphere`), a **subtle static starfield** behind.
+- **The globe fills the free area** between header and collapsed sheet, overflowing the screen
+  sides slightly, centered on all trips (never on a pole).
+- **Slow rotation on start** until the first touch; then the globe stays where the user puts it.
+- **Routes glow** in their transport mode color: stacked lines from wide and faint to a sharp,
+  lighter core (the stencil buffer keeps translucent layers from doubling up at bends). Line widths
+  are in screen pixels, so even a short route reads as a glowing line from far away.
+- **Real track geometry** where known; otherwise a **dashed great-circle arc**.
+- **The newest trip is brightest** and a **point of light travels along it**, again and again.
+  Older trips are thinner and slightly dimmer.
+- **Stations are small glowing dots** (larger the more often visited), **every city in a trip is
+  labeled** (Inter Medium, once per city). Overlapping labels are hidden, most visited first.
+- **Tap a route** (or a ticket) to open the detail view. Hit-testing is finger-sized (24 px).
+- **Performance:** device pixel ratio capped at 2, rendering pauses while the tab is hidden or
+  another view covers the globe. Target: smooth 60 fps on phones.
+
+## Detail map (one trip)
+
+The flat **MapLibre** map (`src/components/RouteMap/`), opened by tapping a trip, zoomed to its
+route. Back button (top left) and the system back gesture return to the globe.
+
+- **Dark, flat map** on OpenFreeMap vector tiles: land `--color-land`, water `--color-bg`.
+- **Hardly any labels.** No street names, no POIs. Country/city names at low contrast, only when
+  zoomed in.
+- Routes, dashed arcs, station dots and city labels follow the same rules as on the globe; the
+  selected trip is highlighted, all others dimmed.
+- Attribution sits above the collapsed sheet, always visible.
 
 ## Components
 
@@ -104,6 +138,14 @@ uppercase. Only one per screen.
 Demo data carries a rotated "Example" stamp in `--color-accent` and a dashed hint box, and disappears
 as soon as real data exists.
 
+### Settings sheet
+
+Opened from the small **gear icon** in the header (no large buttons in the header). A bottom sheet
+dialog on `--color-bg` with sections, each titled in Departure Mono uppercase `--color-accent`,
+separated by dashed rules: Language, Units, Globe, Data, About. Choices are **segmented controls**
+(the selected segment tinted with the accent). Destructive actions are red links with a
+confirmation dialog.
+
 ### General
 
 - Small, focused components. One component, one job.
@@ -114,7 +156,8 @@ as soon as real data exists.
 
 Subtle and purposeful. Always honor `prefers-reduced-motion: reduce` (disable all of the below).
 
-- **Globe turns into place on start**: it begins rotated ~70° and eases to the start view (3 s).
-- **New route draws itself** along its path when a trip is added, leg after leg, after the camera
-  has flown there.
+- **Globe settles into place on start**: it fades in once the textures are ready, eases from a
+  slightly turned, farther view to the start view (2.4 s), then rotates slowly until touched.
+- **New route draws itself** when a trip is added, while the globe turns to it.
+- **A light travels along the newest trip.**
 - UI transitions: 150–250 ms, ease-out. No bouncing, no parallax.
