@@ -1,5 +1,6 @@
 import Dexie, { type EntityTable } from 'dexie'
 import { migrateTrip } from '../lib/modes'
+import { withStops } from '../lib/stops'
 import type { SettingRow } from '../settings/settings'
 import type { Station, Trip } from '../types/transit'
 
@@ -41,11 +42,33 @@ db.version(4)
       }),
   )
 
+// v5: every leg stores its stops (incl. both ends). Older trips get their two ends from the stations
+// table; the stops in between can be reloaded from Transitous later. Nothing else changes.
+db.version(5)
+  .stores({})
+  .upgrade(async (tx) => {
+    const stations = new Map((await tx.table<Station>('stations').toArray()).map((s) => [s.id, s]))
+    await tx
+      .table<Trip>('trips')
+      .toCollection()
+      .modify((trip) => {
+        trip.legs = withStops(trip, stations).legs
+      })
+  })
+
 /** Save a trip and the stations it references in one transaction. Returns the new trip id. */
 export function saveTrip(trip: Trip, stations: Station[]): Promise<number> {
   return db.transaction('rw', db.trips, db.stations, async () => {
     await db.stations.bulkPut(stations)
     return (await db.trips.add(trip)) as number
+  })
+}
+
+/** Replace a saved trip (e.g. after its stops were loaded), adding any new stations. */
+export function updateTrip(id: number, trip: Trip, stations: Station[]): Promise<void> {
+  return db.transaction('rw', db.trips, db.stations, async () => {
+    await db.stations.bulkPut(stations)
+    await db.trips.put({ ...trip, id })
   })
 }
 

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { saveTrip } from '../../db/db'
 import { useConnections } from '../../hooks/useConnections'
 import { useI18n } from '../../i18n/context'
+import { enrichTrip } from '../../lib/enrich'
 import { itineraryToTrip } from '../../lib/itinerary'
 import { nowLocal, zonedToUtcIso } from '../../lib/timezone'
 import type { Station, Trip } from '../../types/transit'
@@ -13,6 +14,9 @@ import { RouteQueryForm, type RouteQuery } from './RouteQueryForm'
 import './AddTripPanel.css'
 
 type Step = 'query' | 'connections' | 'manual'
+
+/** Saving a manual trip waits this long at most for its connection (then saves without it). */
+const ENRICH_TIMEOUT_MS = 8000
 
 /** 'now': the trip you're about to take; 'past': log one that already happened. */
 export type AddMode = 'now' | 'past'
@@ -42,8 +46,17 @@ export function AddTripPanel({ mode, onClose, onSaved }: AddTripPanelProps) {
     })
   }
 
+  const [savingManual, setSavingManual] = useState(false)
+
   const persist = async (trip: Trip, stations: Station[]) => {
     onSaved(await saveTrip(trip, stations))
+  }
+
+  /** Manual trips: look for the matching connection first, for its stops and real route. */
+  const persistManual = async (trip: Trip, stations: Station[]) => {
+    setSavingManual(true)
+    const result = await enrichTrip(trip, new Map(stations.map((s) => [s.id, s])), AbortSignal.timeout(ENRICH_TIMEOUT_MS))
+    await persist(result.status === 'ok' ? result.trip : trip, stations)
   }
 
   const saveConnection = () => {
@@ -92,7 +105,9 @@ export function AddTripPanel({ mode, onClose, onSaved }: AddTripPanelProps) {
             onManual={() => setStep('manual')}
           />
         )}
-        {step === 'manual' && <ManualTripForm initial={query} onSave={(trip, stations) => void persist(trip, stations)} />}
+        {step === 'manual' && (
+          <ManualTripForm initial={query} busy={savingManual} onSave={(trip, stations) => void persistManual(trip, stations)} />
+        )}
         {step !== 'manual' && (
           <p className="add-trip__attribution">
             <TransitousAttribution />

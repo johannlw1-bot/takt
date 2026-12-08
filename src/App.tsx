@@ -17,7 +17,6 @@ const TripMap = lazy(() => import('./components/TripMap/TripMap').then((m) => ({
 
 const CARD_PADDING = { top: 40, bottom: 40, left: 40, right: 40 }
 /** Space at the bottom of the full-screen trip map (sheet peek). */
-const DETAIL_BOTTOM = 96
 
 function App() {
   const { t } = useI18n()
@@ -83,7 +82,6 @@ function App() {
             tripId={detailTrip.id}
             onBack={detail.close}
             backLabel={tab === 'passport' ? t('passport.back') : undefined}
-            bottomInset={DETAIL_BOTTOM}
             onDelete={
               detailTrip.source === 'demo'
                 ? undefined

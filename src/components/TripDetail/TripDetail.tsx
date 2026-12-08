@@ -3,6 +3,9 @@ import { useI18n } from '../../i18n/context'
 import type { Station, Trip } from '../../types/transit'
 import { ConfirmDialog } from '../ConfirmDialog/ConfirmDialog'
 import { Icon } from '../Icon/Icon'
+import type { StopPick } from '../TripMap/TripMap'
+import { TripSheet } from '../TripSheet/TripSheet'
+import { StopCallout } from './StopCallout'
 import './TripDetail.css'
 
 // MapLibre is only needed here, so it loads on first use instead of with the app shell.
@@ -15,15 +18,17 @@ interface TripDetailProps {
   onBack: () => void
   /** Where "back" leads (default: the start screen). */
   backLabel?: string
-  bottomInset: number
   /** Missing for demo trips. */
   onDelete?: () => void
 }
 
-/** Detail view: the full-screen map zoomed to one trip, with a way back. */
-export function TripDetail({ trips, stations, tripId, onBack, backLabel, bottomInset, onDelete }: TripDetailProps) {
+/** Detail view: the full-screen map zoomed to one trip, its sheet with the stops, a way back. */
+export function TripDetail({ trips, stations, tripId, onBack, backLabel, onDelete }: TripDetailProps) {
   const { t } = useI18n()
   const [confirming, setConfirming] = useState(false)
+  const [picked, setPicked] = useState<StopPick | null>(null)
+  const trip = trips.find((tr) => tr.id === tripId)
+  const pickedStop = picked && trip?.legs[picked.leg]?.stops?.[picked.stop]
   return (
     <div className="trip-detail">
       <Suspense fallback={null}>
@@ -31,8 +36,9 @@ export function TripDetail({ trips, stations, tripId, onBack, backLabel, bottomI
           trips={trips}
           stations={stations}
           focusTripId={tripId}
-          padding={{ top: DETAIL_HEADER, bottom: bottomInset, left: 64, right: 80 }}
+          padding={{ top: DETAIL_HEADER, bottom: SHEET_PEEK + 16, left: 64, right: 80 }}
           zoomButtons
+          onSelectStop={setPicked}
         />
       </Suspense>
       <div className="trip-detail__bar">
@@ -45,6 +51,8 @@ export function TripDetail({ trips, stations, tripId, onBack, backLabel, bottomI
           </button>
         )}
       </div>
+      {pickedStop && <StopCallout stop={pickedStop} tz={stations.get(trip.originId)?.tz} onClose={() => setPicked(null)} />}
+      {trip && <TripSheet trip={trip} stations={stations} peekHeight={SHEET_PEEK} />}
       <ConfirmDialog
         open={confirming}
         title={t('delete.title')}
@@ -63,3 +71,5 @@ export function TripDetail({ trips, stations, tripId, onBack, backLabel, bottomI
 
 /** Space reserved at the top for the round buttons. */
 const DETAIL_HEADER = 76
+/** Visible height of the collapsed sheet (handle + summary). */
+const SHEET_PEEK = 248

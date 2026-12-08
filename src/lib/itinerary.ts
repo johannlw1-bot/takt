@@ -1,6 +1,6 @@
 import type { GeocodeMatch, MotisItinerary, MotisLeg, MotisPlace } from '../api/transitous'
 import { matchCity } from '../api/transitous'
-import type { Leg, Station, Trip } from '../types/transit'
+import type { Leg, Station, Stop, Trip } from '../types/transit'
 import { lineLengthKm, simplify } from './geo'
 import { fromMotisMode } from './modes'
 import { decodePolyline } from './polyline'
@@ -12,7 +12,29 @@ export const legLine = (leg: MotisLeg) => leg.displayName ?? leg.routeShortName 
 
 export const transitLegs = (it: MotisItinerary) => it.legs.filter((l) => toTransportMode(l.mode) !== null)
 
-const placeId = (p: MotisPlace) => p.parentId ?? p.stopId ?? `${p.lat.toFixed(5)},${p.lon.toFixed(5)}`
+export const placeId = (p: MotisPlace) => p.parentId ?? p.stopId ?? `${p.lat.toFixed(5)},${p.lon.toFixed(5)}`
+
+const toStop = (p: MotisPlace, id = p.stopId ?? placeId(p)): Stop => ({
+  id,
+  name: p.name,
+  lat: p.lat,
+  lon: p.lon,
+  arrival: p.arrival,
+  departure: p.departure,
+  tz: p.tz,
+})
+
+/**
+ * Every stop of a leg in travel order: where you get on, the stops in between, where you get off.
+ * The ends carry the station ids (and names) the trip uses, so they line up with its stations.
+ */
+export function legStops(l: MotisLeg, from: Station, to: Station): Stop[] {
+  return [
+    { ...toStop(l.from, from.id), name: from.name, arrival: undefined, departure: l.startTime },
+    ...(l.intermediateStops ?? []).map((p) => toStop(p)),
+    { ...toStop(l.to, to.id), name: to.name, arrival: l.endTime, departure: undefined },
+  ]
+}
 
 function toStation(place: MotisPlace, known: GeocodeMatch[]): Station {
   const id = placeId(place)
@@ -51,6 +73,9 @@ export function itineraryToTrip(it: MotisItinerary, known: GeocodeMatch[]): { tr
       arrival: l.endTime,
       geometry: full && full.length > 1 ? simplify(full) : undefined,
       distanceKm: full && full.length > 1 ? Math.round(lineLengthKm(full) * 10) / 10 : undefined,
+      stops: legStops(l, from, to),
+      detailed: true,
+      tripId: l.tripId,
     }
   })
 

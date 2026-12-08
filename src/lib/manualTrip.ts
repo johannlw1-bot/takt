@@ -37,7 +37,22 @@ export function buildManualTrip(input: ManualTripInput): { trip: Trip; stations:
     arrival,
     distanceKm,
     transfers: 0,
-    legs: [{ mode: input.mode, line, fromId: from.id, toId: to.id, departure, arrival, distanceKm }],
+    legs: [
+      {
+        mode: input.mode,
+        line,
+        fromId: from.id,
+        toId: to.id,
+        departure,
+        arrival,
+        distanceKm,
+        // Only the ends are known; the stops in between come from a matching Transitous connection.
+        stops: [
+          { id: from.id, name: from.name, lat: from.lat, lon: from.lon, tz: from.tz, departure },
+          { id: to.id, name: to.name, lat: to.lat, lon: to.lon, tz: to.tz, arrival },
+        ],
+      },
+    ],
     source: 'manual',
     createdAt: new Date().toISOString(),
   }

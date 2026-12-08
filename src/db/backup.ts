@@ -1,5 +1,6 @@
 import type { Station, Trip } from '../types/transit'
 import { migrateTrip } from '../lib/modes'
+import { withStops } from '../lib/stops'
 import { db } from './db'
 
 /** File format of a takt export. Bump `version` on incompatible changes. */
@@ -42,6 +43,7 @@ export async function importData(text: string): Promise<number> {
   }
   const trips = data.trips.filter((t) => t && typeof t.departure === 'string' && Array.isArray(t.legs))
   const stations = data.stations.filter((s) => s && typeof s.id === 'string' && Number.isFinite(s.lat))
+  const stationIndex = new Map(stations.map((s) => [s.id, s]))
 
   return db.transaction('rw', db.trips, db.stations, async () => {
     const existing = new Set((await db.trips.toArray()).map(tripKey))
@@ -49,7 +51,8 @@ export async function importData(text: string): Promise<number> {
       .filter((t) => t.source !== 'demo' && !existing.has(tripKey(t)))
       // Ids are local to each device: let Dexie assign new ones.
       // Older exports use the old modes: map them to the current categories.
-      .map(({ id: _id, ...trip }) => migrateTrip(trip as Trip))
+      // Exports from before v5 have no stops: add the two ends of every leg.
+      .map(({ id: _id, ...trip }) => withStops(migrateTrip(trip as Trip), stationIndex))
     await db.stations.bulkPut(stations)
     await db.trips.bulkAdd(fresh)
     return fresh.length

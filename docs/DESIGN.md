@@ -146,6 +146,13 @@ Bottom sheets: `--color-surface`, top radius `--radius-sheet`, a small grab hand
 with `--radius-card` on a `--backdrop`. Settings is a sheet with titled sections separated by
 hairlines.
 
+### Stop list
+
+The stops of a leg on a vertical line in the text color, with the same dots as the map: start and
+end bold with a dark ring and light core, stops in between small and light with a thin ring. Time
+(muted, tabular) on the left, name on the right, one line, ellipsis. A change between legs is a
+dashed hairline with "Umstieg in …"; with several legs each section starts with its line pill.
+
 ### Badges
 
 Enamel-pin look (`src/components/Badge/`): a metallic rim, a cream or black face, a line

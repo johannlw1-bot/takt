@@ -9,10 +9,12 @@ import { StationSearch } from '../StationSearch/StationSearch'
 interface ManualTripFormProps {
   initial: { from: GeocodeMatch | null; to: GeocodeMatch | null; date: string; time: string }
   onSave: (trip: Trip, stations: Station[]) => void
+  /** Saving: looking for the matching connection. */
+  busy?: boolean
 }
 
 /** Fallback when no connection is found: stations, mode and times entered by hand. */
-export function ManualTripForm({ initial, onSave }: ManualTripFormProps) {
+export function ManualTripForm({ initial, onSave, busy }: ManualTripFormProps) {
   const { t } = useI18n()
   const [from, setFrom] = useState(initial.from)
   const [to, setTo] = useState(initial.to)
@@ -54,8 +56,8 @@ export function ManualTripForm({ initial, onSave }: ManualTripFormProps) {
         <input className="field-input" type="text" value={line} onChange={(e) => setLine(e.target.value)} />
       </label>
       <div className="add-trip__footer">
-        <button type="submit" className="btn btn--primary" disabled={!ready}>
-          {t('add.save')}
+        <button type="submit" className="btn btn--primary" disabled={!ready || busy}>
+          {busy ? t('add.findingRoute') : t('add.save')}
         </button>
       </div>
     </form>

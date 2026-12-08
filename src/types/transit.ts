@@ -36,6 +36,8 @@ export interface Stop {
   /** ISO 8601. Missing at the first stop (arrival) and the last (departure), or when unknown. */
   arrival?: string
   departure?: string
+  /** IANA time zone of the stop. */
+  tz?: string
 }
 
 /** One vehicle ride within a trip. */
@@ -52,8 +54,12 @@ export interface Leg {
   /** Real track geometry as [lon, lat] pairs. Missing → drawn as a dashed great-circle arc. */
   geometry?: LonLat[]
   distanceKm?: number
-  /** Every stop of the ride incl. both ends (DB v5+). Missing on older trips until reloaded. */
+  /** Every stop of the ride incl. both ends, in travel order (DB v5+). */
   stops?: Stop[]
+  /** true when stops and geometry came from a Transitous connection; else only the ends are known. */
+  detailed?: boolean
+  /** Transitous/MOTIS trip id of the vehicle run (for check-in and reloading). */
+  tripId?: string
 }
 
 export interface Trip {

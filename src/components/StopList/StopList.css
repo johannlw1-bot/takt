@@ -1,0 +1,71 @@
+/* Stops on a line: the same dots as on the map (ends dark with a light core, stops light with a ring). */
+.stop-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stop-list__stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3rem 18px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 36px;
+}
+
+/* The line between the dots. */
+.stop-list__stop::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(3rem + var(--space-3) + 8px);
+  width: 2px;
+  background: var(--color-text);
+}
+
+.stop-list__stop:first-child::before {
+  top: 50%;
+}
+
+.stop-list__stop:last-child::before {
+  bottom: 50%;
+}
+
+.stop-list__time {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  text-align: right;
+}
+
+.stop-list__dot {
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+  width: 9px;
+  height: 9px;
+  border: 1.6px solid var(--color-text);
+  border-radius: 50%;
+  background: var(--color-surface);
+}
+
+.stop-list__stop--end .stop-list__dot {
+  width: 14px;
+  height: 14px;
+  border: 4px solid var(--color-text);
+  background: var(--color-surface);
+}
+
+.stop-list__name {
+  overflow: hidden;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.stop-list__stop--end .stop-list__name,
+.stop-list__stop--end .stop-list__time {
+  font-weight: 600;
+  color: var(--color-text);
+}

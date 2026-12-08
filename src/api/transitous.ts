@@ -13,6 +13,8 @@ export interface MotisPlace {
   lat: number
   lon: number
   tz?: string
+  arrival?: string
+  departure?: string
 }
 
 export interface MotisLeg {
@@ -26,7 +28,10 @@ export interface MotisLeg {
   tripShortName?: string
   headsign?: string
   agencyName?: string
+  tripId?: string
   legGeometry?: { points: string; precision: number }
+  /** Stops between `from` and `to` (both excluded), with times. */
+  intermediateStops?: MotisPlace[]
 }
 
 export interface MotisItinerary {
@@ -84,10 +89,14 @@ export interface PlanQuery {
   /** UTC ISO time to depart around. */
   time: string
   pageCursor?: string
+  /** Only connections with at most this many changes. */
+  maxTransfers?: number
+  /** Seconds after `time` to search in (MOTIS default: 2 h). */
+  searchWindow?: number
 }
 
 /** Public transport connections between two stops, departing around `time`. */
-export function planTrip({ fromId, toId, time, pageCursor }: PlanQuery, signal?: AbortSignal) {
+export function planTrip({ fromId, toId, time, pageCursor, maxTransfers, searchWindow }: PlanQuery, signal?: AbortSignal) {
   const params = new URLSearchParams({
     fromPlace: fromId,
     toPlace: toId,
@@ -97,6 +106,8 @@ export function planTrip({ fromId, toId, time, pageCursor }: PlanQuery, signal?:
     joinInterlinedLegs: 'true',
   })
   if (pageCursor) params.set('pageCursor', pageCursor)
+  if (maxTransfers != null) params.set('maxTransfers', String(maxTransfers))
+  if (searchWindow != null) params.set('searchWindow', String(searchWindow))
   return cachedGet<MotisPlan>(`${BASE}/v5/plan?${params}`, signal)
 }
 

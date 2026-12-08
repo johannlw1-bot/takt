@@ -58,7 +58,7 @@ describe('migrateTrip', () => {
   })
 })
 
-describe('database upgrade v3 → v4', () => {
+describe('database upgrade v3 → current', () => {
   it('migrates stored trips without losing data', async () => {
     // A database as an older takt version left it.
     const old = new Dexie('takt')
@@ -73,9 +73,11 @@ describe('database upgrade v3 → v4', () => {
 
     const { db } = await import('../db/db')
     const trips = await db.trips.orderBy('id').toArray()
-    expect(db.verno).toBe(4)
+    expect(db.verno).toBeGreaterThanOrEqual(4)
     expect(trips).toHaveLength(2)
-    expect(trips[0]).toEqual({ ...legacyTrip, id: 1, mode: 'train', legs: [{ ...legacyTrip.legs[0], mode: 'train' }, legacyTrip.legs[1]] })
+    // Stops (v5) are tested in db.test.ts; here only the mode migration counts.
+    const withoutStops = { ...trips[0], legs: trips[0].legs.map(({ stops: _stops, ...leg }) => leg) }
+    expect(withoutStops).toEqual({ ...legacyTrip, id: 1, mode: 'train', legs: [{ ...legacyTrip.legs[0], mode: 'train' }, legacyTrip.legs[1]] })
     expect(trips[1].mode).toBe('metro')
     expect(await db.stations.count()).toBe(1)
     expect(await db.settings.get('units')).toEqual({ key: 'units', value: 'mi' })
