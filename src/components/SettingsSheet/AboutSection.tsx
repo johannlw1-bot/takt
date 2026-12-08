@@ -5,11 +5,6 @@ const SOURCES = [
   { key: 'settings.about.mapData', name: '© OpenStreetMap contributors (ODbL)', url: 'https://www.openstreetmap.org/copyright' },
   { key: 'settings.about.tiles', name: 'OpenFreeMap', url: 'https://openfreemap.org' },
   { key: 'settings.about.routing', name: 'Transitous', url: TRANSITOUS_SOURCES_URL },
-  {
-    key: 'settings.about.imagery',
-    name: 'NASA Blue Marble & Black Marble',
-    url: 'https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/',
-  },
   { key: 'settings.about.source', name: 'GitHub', url: 'https://github.com/johannlw1-bot/takt' },
 ] as const
 

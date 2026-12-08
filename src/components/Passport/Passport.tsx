@@ -2,10 +2,10 @@ import { lazy, Suspense, useLayoutEffect, useMemo, useRef, useState } from 'reac
 import { useCategoryHistory } from '../../hooks/useCategoryHistory'
 import { useI18n } from '../../i18n/context'
 import { computeStats, filterByPeriod, realTrips, tripYears, type Period } from '../../lib/stats'
-import { useSettings } from '../../settings/context'
 import type { Station, Trip } from '../../types/transit'
 import { CategoryDetail } from '../CategoryDetail/CategoryDetail'
 import { Icon } from '../Icon/Icon'
+import { MapCard } from '../MapCard/MapCard'
 import { ModeBreakdown } from '../ModeBreakdown/ModeBreakdown'
 import { Page, PageHeader, PageSection as PassportSection } from '../Page/Page'
 import { PassportEmpty } from '../PassportEmpty/PassportEmpty'
@@ -17,7 +17,9 @@ import { WeekdayChart } from '../WeekdayChart/WeekdayChart'
 import './Passport.css'
 
 // three.js stays out of the app shell; the small globe loads with the passport.
-const PassportGlobe = lazy(() => import('../PassportGlobe/PassportGlobe').then((m) => ({ default: m.PassportGlobe })))
+const TripMap = lazy(() => import('../TripMap/TripMap').then((m) => ({ default: m.TripMap })))
+
+const MAP_PADDING = { top: 32, bottom: 32, left: 32, right: 32 }
 
 interface PassportProps {
   /** Saved trips (demo trips are ignored); undefined while loading. */
@@ -33,7 +35,6 @@ interface PassportProps {
 /** Statistics page: all real trips of a period, as a travel passport. */
 export function Passport({ trips, stations, visible, onOpenTrip, onAddTrip, onOpenSettings }: PassportProps) {
   const { t } = useI18n()
-  const { globeLighting } = useSettings().settings
   const category = useCategoryHistory()
   const [chosenPeriod, setPeriod] = useState<Period>('all')
   const pageRef = useRef<HTMLDivElement>(null)
@@ -101,8 +102,10 @@ export function Passport({ trips, stations, visible, onOpenTrip, onAddTrip, onOp
               <WeekdayChart counts={stats.weekdays} />
             </PassportSection>
             <PassportSection title={t('passport.map')}>
-              <Suspense fallback={<div className="passport__globe-placeholder" />}>
-                <PassportGlobe trips={periodTrips} stations={stationsById} active={visible} lighting={globeLighting} />
+              <Suspense fallback={<div className="passport__map-placeholder" />}>
+                <MapCard>
+                  <TripMap trips={periodTrips} stations={stationsById} padding={MAP_PADDING} cooperative onSelectTrip={onOpenTrip} />
+                </MapCard>
               </Suspense>
             </PassportSection>
           </>

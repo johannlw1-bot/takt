@@ -14,7 +14,7 @@ export default defineConfig({
       manifest: {
         name: 'takt',
         short_name: 'takt',
-        description: 'Log your public transport trips and see them on a 3D globe.',
+        description: 'Log your public transport trips and see them on a map of the world.',
         theme_color: '#F3F2EF',
         background_color: '#F3F2EF',
         display: 'standalone',
@@ -23,8 +23,8 @@ export default defineConfig({
         icons: [{ src: 'favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
       },
       workbox: {
-        // Precache the app shell (incl. bundled fonts and Earth textures) so the app starts offline.
-        globPatterns: ['**/*.{js,css,html,svg,woff,woff2,pbf,webp}'],
+        // Precache the app shell (incl. bundled fonts and map glyphs) so the app starts offline.
+        globPatterns: ['**/*.{js,css,html,svg,woff,woff2,pbf}'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
       },
     }),

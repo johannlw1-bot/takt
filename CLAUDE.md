@@ -1,15 +1,16 @@
 # takt — project rules
 
 takt is a mobile-first PWA to log public transport trips worldwide (train, bus, tram, metro, ferry,
-cable car) and show them on a 3D globe. Think Flighty, but for the ground.
+cable car) and show them on a map that zooms from the globe down to the street. Think Flighty, but for the ground.
 
 ## Stack
 
 - Vite + React + TypeScript
-- Overview globe: three.js via globe.gl, NASA textures, real-time day/night (`src/components/EarthGlobe/`)
-- Trip detail map: MapLibre GL JS v5+, flat (`src/components/RouteMap/`)
+- One map: MapLibre GL JS v5+ in the globe projection, zooming from the whole Earth to street level,
+  own style "Stein" (light/dark) on OpenFreeMap tiles (`src/components/TripMap/`). Used for the
+  overview card, the passport and the full-screen trip detail. No three.js.
 - Dexie / IndexedDB for all user data (`src/db/`)
-- CSS custom properties for design tokens (`src/styles/tokens.css`), plain CSS per component
+- CSS custom properties for design tokens (`src/styles/tokens.css`, light + dark via `<html data-theme>`), plain CSS per component
 - PWA via `vite-plugin-pwa` (service worker precaches the app shell)
 - Simple i18n: English (default) + German (`src/i18n/`); language, units etc. are settings in Dexie (`src/settings/`)
 
@@ -28,7 +29,10 @@ cable car) and show them on a 3D globe. Think Flighty, but for the ground.
 6. **Language:** code, comments, commit messages and docs in English. Every user-facing string goes
    through i18n with both `en` and `de` translations — never inline UI text.
 7. **Attribution:** keep map/data attribution visible (OpenStreetMap contributors, OpenFreeMap,
-   Transitous, NASA imagery) wherever their data is shown.
+   Transitous) wherever their data is shown. The map's attribution is one visible line, never
+   collapsed behind an "i".
+8. **Light and dark.** Every screen must work in both themes. Read colors from tokens only (in TS:
+   `readTokens(names, theme)` from `src/lib/tokens.ts`, never hard-coded).
 
 ## Commands
 
@@ -37,4 +41,4 @@ cable car) and show them on a 3D globe. Think Flighty, but for the ground.
 - `npm run lint` — oxlint
 - `npm test` — unit tests (Vitest; pure logic in `src/lib/`, Dexie migrations via fake-indexeddb)
 - `npm run preview` — serve the production build (test PWA/offline here)
-- `npm run glyphs` — regenerate the Inter map label glyphs in `public/fonts/` (bundled, so labels work offline; OpenFreeMap has no Inter)
+- `npm run glyphs` — regenerate the Geist map label glyphs in `public/fonts/` (bundled, so labels work offline; OpenFreeMap has no Geist)

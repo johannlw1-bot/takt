@@ -1,12 +1,12 @@
 # takt
 
-**Log your public transport trips worldwide and see them on a 3D globe.**
+**Log your public transport trips worldwide and see them on a map — from the globe down to the street.**
 
 takt is a mobile-first, offline-first Progressive Web App — inspired by Flighty, but for trains,
-buses, trams, metros, ferries and cable cars. Every trip you log lives on your device and is drawn as a
-glowing route on a realistic 3D Earth — with real-time day and night — in the color of its transport mode.
+buses, trams, metros, ferries and cable cars. Every trip you log lives on your device and is drawn on one
+calm map that zooms continuously from the whole globe down to street level, in light and dark.
 
-> Status: early. You can search connections worldwide, log trips and see them on the globe.
+> Status: early. You can search connections worldwide, log trips and see them on the map.
 
 ## Features
 
@@ -14,11 +14,11 @@ glowing route on a realistic 3D Earth — with real-time day and night — in th
   (via Transitous), or enter a trip manually.
 - **Real routes**: the actual track geometry of every leg is stored locally, so routes stay visible
   offline. Distances are measured along the track.
-- **Living globe**: NASA day and night imagery blended by the real position of the sun, city
-  lights, atmosphere, stars. Glowing routes in transport-mode colors, a light travelling along your
-  newest trip, stations sized by visits.
-- **Trip detail**: tap a route or ticket for a flat map zoomed to it.
-- **Settings**: language, appearance (system/light/dark), km/mi, real-time or always-day globe, JSON export/import, delete all data.
+- **One map**: MapLibre in the globe projection with the own "Stein" style — zoom from the whole
+  Earth down to the street. Your routes are the only strong lines on it.
+- **Trip detail**: tap a trip (in the list, the passport or on the map) for a full-screen map zoomed to it.
+- **Passport & profile**: kilometers, countries, stations, time on the move, CO₂ saved, by mode.
+- **Settings**: name and home town, language, appearance (system/light/dark), km/mi, JSON export/import, delete all data.
 - **Offline-first**: the app starts and shows all saved trips without a network connection.
 
 ## Principles
@@ -31,9 +31,7 @@ glowing route on a realistic 3D Earth — with real-time day and night — in th
 ## Tech stack
 
 - [Vite](https://vite.dev/) + [React](https://react.dev/) + TypeScript
-- [globe.gl](https://globe.gl/) / [three.js](https://threejs.org/) (overview globe),
-  [solar-calculator](https://github.com/vasturiano/solar-calculator) (sun position)
-- [MapLibre GL JS](https://maplibre.org/) v5 (trip detail map)
+- [MapLibre GL JS](https://maplibre.org/) v5 (the map, globe projection)
 - [Dexie](https://dexie.org/) (IndexedDB)
 - [vite-plugin-pwa](https://vite-pwa-org.netlify.app/)
 - Font: [Geist](https://vercel.com/font) (bundled via Fontsource, SIL Open Font License)
@@ -55,6 +53,8 @@ npm run dev
 | `npm run build`   | Type-check and build for production       |
 | `npm run preview` | Serve the production build (test offline) |
 | `npm run lint`    | Lint with oxlint                          |
+| `npm test`        | Unit tests (Vitest)                       |
+| `npm run glyphs`  | Rebuild the Geist map label glyphs        |
 
 The UI is available in English and German (follows the system language, or pick one in Settings).
 
@@ -63,17 +63,6 @@ The UI is available in English and German (follows the system language, or pick 
 - **Map data** © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available
   under the Open Database License (ODbL).
 - **Map tiles** by [OpenFreeMap](https://openfreemap.org/) (OpenMapTiles schema).
-- **Earth imagery** by NASA, bundled in `public/textures/` (resized to 4096×2048, WebP):
-  - Day: [Blue Marble Next Generation](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/),
-    July 2004 (`world.200407.3x5400x2700.jpg`). Credit: NASA Earth Observatory.
-  - Night: [Black Marble 2016](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/),
-    grayscale 3 km (`BlackMarble_2016_3km_gray.jpg`, Suomi NPP VIIRS). Credit: NASA Earth Observatory.
-
-  **License:** per the [NASA Images and Media Usage Guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/),
-  NASA imagery (including texture maps) is generally not subject to copyright in the United States
-  and may be used for educational or informational purposes, explicitly including computer
-  graphical simulations and web pages. NASA should be acknowledged as the source, and the imagery must
-  not imply NASA endorsement. takt credits NASA on the globe and under Settings → About.
 - **Transit data / routing** via [Transitous](https://transitous.org/) ([sources](https://transitous.org/sources/)),
   a community-run public transport routing service built on open data from many transit agencies and
   feed publishers. takt follows the [Transitous usage policy](https://transitous.org/api/): requests

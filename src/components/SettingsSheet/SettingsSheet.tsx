@@ -1,7 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { useI18n } from '../../i18n/context'
 import { useSettings } from '../../settings/context'
-import type { Appearance, GlobeLighting, LanguageSetting, Units } from '../../settings/settings'
+import type { Appearance, LanguageSetting, Units } from '../../settings/settings'
 import { Icon } from '../Icon/Icon'
 import { SegmentedControl } from '../SegmentedControl/SegmentedControl'
 import { AboutSection } from './AboutSection'
@@ -79,17 +79,6 @@ export function SettingsSheet({ onClose, onDataCleared }: SettingsSheetProps) {
             options={[
               { value: 'km', label: t('settings.units.km') },
               { value: 'mi', label: t('settings.units.mi') },
-            ]}
-          />
-        </Section>
-        <Section title={t('settings.globe')} hint={t('settings.globe.hint')}>
-          <SegmentedControl<GlobeLighting>
-            label={t('settings.globe')}
-            value={settings.globeLighting}
-            onChange={(globeLighting) => updateSettings({ globeLighting })}
-            options={[
-              { value: 'realtime', label: t('settings.globe.realtime') },
-              { value: 'day', label: t('settings.globe.day') },
             ]}
           />
         </Section>

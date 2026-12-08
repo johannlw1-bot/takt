@@ -1,8 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { lazy, Suspense, useMemo, useState } from 'react'
 import { AddTripPanel, type AddMode } from './components/AddTrip/AddTripPanel'
-import type { GlobeFocus } from './components/EarthGlobe/EarthGlobe'
-import { GlobeAttribution } from './components/GlobeAttribution/GlobeAttribution'
 import { Passport } from './components/Passport/Passport'
 import { ProfilePage } from './components/ProfilePage/ProfilePage'
 import { SettingsSheet } from './components/SettingsSheet/SettingsSheet'
@@ -13,20 +11,19 @@ import { demoStations, demoTrips } from './data/demoTrips'
 import { db, deleteTrip } from './db/db'
 import { useDetailHistory } from './hooks/useDetailHistory'
 import { useI18n } from './i18n/context'
-import { useSettings } from './settings/context'
 
-// three.js is big: the page shows right away, the globe follows.
-const EarthGlobe = lazy(() => import('./components/EarthGlobe/EarthGlobe').then((m) => ({ default: m.EarthGlobe })))
+// MapLibre is big: the page shows right away, the map follows.
+const TripMap = lazy(() => import('./components/TripMap/TripMap').then((m) => ({ default: m.TripMap })))
 
+const CARD_PADDING = { top: 40, bottom: 40, left: 40, right: 40 }
 /** Space at the bottom of the full-screen trip map (sheet peek). */
 const DETAIL_BOTTOM = 96
 
 function App() {
-  const { settings } = useSettings()
   const { t } = useI18n()
   const [adding, setAdding] = useState<AddMode | null>(null)
   const [settingsOpen, setSettingsOpen] = useState(false)
-  const [focus, setFocus] = useState<GlobeFocus | null>(null)
+  const [focus, setFocus] = useState<{ tripId: number; nonce: number } | null>(null)
   const [tab, setTab] = useState<Tab>('trips')
   const detail = useDetailHistory()
 
@@ -61,21 +58,9 @@ function App() {
           onLogPast={() => setAdding('past')}
           onOpenSettings={openSettings}
           map={
-            <>
-              <Suspense fallback={null}>
-                <EarthGlobe
-                  trips={trips}
-                  stations={stations}
-                  active={tab === 'trips' && !detailTrip && !adding}
-                  lighting={settings.globeLighting}
-                  focus={focus}
-                  onSelectTrip={openTrip}
-                  topInset={0}
-                  bottomInset={0}
-                />
-              </Suspense>
-              <GlobeAttribution bottom={0} />
-            </>
+            <Suspense fallback={null}>
+              <TripMap trips={trips ?? []} stations={stationsById} flyTo={focus} padding={CARD_PADDING} cooperative onSelectTrip={openTrip} />
+            </Suspense>
           }
         />
         {tab === 'passport' && (
@@ -94,7 +79,7 @@ function App() {
         {detailTrip?.id != null && trips && (
           <TripDetail
             trips={trips}
-            stations={stations}
+            stations={stationsById}
             tripId={detailTrip.id}
             onBack={detail.close}
             backLabel={tab === 'passport' ? t('passport.back') : undefined}

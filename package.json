@@ -15,22 +15,17 @@
     "@fontsource-variable/geist": "^5.3.1",
     "dexie": "^4.4.7",
     "dexie-react-hooks": "^4.4.0",
-    "globe.gl": "^2.46.2",
     "maplibre-gl": "^5.24.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "solar-calculator": "^0.3.0",
-    "three": "^0.187.0"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@fontsource/geist": "^5.3.1",
-    "@fontsource/inter": "^5.3.1",
     "@mapbox/tiny-sdf": "^2.3.0",
     "@napi-rs/canvas": "^1.2.1",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.3.0",
     "fake-indexeddb": "^6.2.9",
     "oxlint": "^1.94.0",

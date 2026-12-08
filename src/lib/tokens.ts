@@ -1,14 +1,26 @@
-/** Read a design token (CSS custom property) from :root, e.g. readToken('--color-bg'). */
-export function readToken(name: string): string {
-  return getComputedStyle(document.documentElement).getPropertyValue(name).trim()
+import type { Theme } from '../settings/useTheme'
+
+/**
+ * Read design tokens (CSS custom properties). With a theme, the values come from a hidden probe
+ * element carrying that theme, so they are right even before <html data-theme> has switched.
+ */
+export function readTokens<K extends string>(names: readonly K[], theme?: Theme): Record<K, string> {
+  let el: HTMLElement = document.documentElement
+  let probe: HTMLElement | null = null
+  if (theme) {
+    probe = document.createElement('div')
+    probe.dataset.theme = theme
+    probe.hidden = true
+    document.body.append(probe)
+    el = probe
+  }
+  const style = getComputedStyle(el)
+  const out = Object.fromEntries(names.map((n) => [n, style.getPropertyValue(n).trim()])) as Record<K, string>
+  probe?.remove()
+  return out
 }
 
-/** Mix a hex color with white. `amount` 0 = unchanged, 1 = white. */
-export function lighten(hex: string, amount: number): string {
-  const n = parseInt(hex.replace('#', ''), 16)
-  const channel = (shift: number) => {
-    const c = (n >> shift) & 255
-    return Math.round(c + (255 - c) * amount)
-  }
-  return `rgb(${channel(16)}, ${channel(8)}, ${channel(0)})`
+/** One token from :root, e.g. readToken('--color-bg'). */
+export function readToken(name: string): string {
+  return readTokens([name])[name]
 }

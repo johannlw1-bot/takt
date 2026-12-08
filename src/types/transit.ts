@@ -26,6 +26,18 @@ export interface Station {
   lon: number
 }
 
+/** A stop of a leg, in travel order (the first is where you got on, the last where you got off). */
+export interface Stop {
+  /** Stop id from Transitous; for unknown stops a "lat,lon" key. */
+  id: string
+  name: string
+  lat: number
+  lon: number
+  /** ISO 8601. Missing at the first stop (arrival) and the last (departure), or when unknown. */
+  arrival?: string
+  departure?: string
+}
+
 /** One vehicle ride within a trip. */
 export interface Leg {
   mode: TransportMode
@@ -40,6 +52,8 @@ export interface Leg {
   /** Real track geometry as [lon, lat] pairs. Missing → drawn as a dashed great-circle arc. */
   geometry?: LonLat[]
   distanceKm?: number
+  /** Every stop of the ride incl. both ends (DB v5+). Missing on older trips until reloaded. */
+  stops?: Stop[]
 }
 
 export interface Trip {

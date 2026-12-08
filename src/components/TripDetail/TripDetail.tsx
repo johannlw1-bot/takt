@@ -6,11 +6,11 @@ import { Icon } from '../Icon/Icon'
 import './TripDetail.css'
 
 // MapLibre is only needed here, so it loads on first use instead of with the app shell.
-const RouteMap = lazy(() => import('../RouteMap/RouteMap').then((m) => ({ default: m.RouteMap })))
+const TripMap = lazy(() => import('../TripMap/TripMap').then((m) => ({ default: m.TripMap })))
 
 interface TripDetailProps {
   trips: Trip[]
-  stations: Station[]
+  stations: Map<string, Station>
   tripId: number
   onBack: () => void
   /** Where "back" leads (default: the start screen). */
@@ -20,14 +20,20 @@ interface TripDetailProps {
   onDelete?: () => void
 }
 
-/** Detail view: the map zoomed to one trip, with a way back. */
+/** Detail view: the full-screen map zoomed to one trip, with a way back. */
 export function TripDetail({ trips, stations, tripId, onBack, backLabel, bottomInset, onDelete }: TripDetailProps) {
   const { t } = useI18n()
   const [confirming, setConfirming] = useState(false)
   return (
     <div className="trip-detail">
       <Suspense fallback={null}>
-        <RouteMap trips={trips} stations={stations} tripId={tripId} topInset={DETAIL_HEADER} bottomInset={bottomInset} />
+        <TripMap
+          trips={trips}
+          stations={stations}
+          focusTripId={tripId}
+          padding={{ top: DETAIL_HEADER, bottom: bottomInset, left: 64, right: 80 }}
+          zoomButtons
+        />
       </Suspense>
       <div className="trip-detail__bar">
         <button type="button" className="icon-btn trip-detail__button" onClick={onBack} aria-label={backLabel ?? t('detail.back')} title={backLabel ?? t('detail.back')}>
@@ -56,4 +62,4 @@ export function TripDetail({ trips, stations, tripId, onBack, backLabel, bottomI
 }
 
 /** Space reserved at the top for the round buttons. */
-const DETAIL_HEADER = 72
+const DETAIL_HEADER = 76

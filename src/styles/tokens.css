@@ -1,9 +1,11 @@
 /* Design tokens — design system "Stein". Source of truth: docs/DESIGN.md
  *
  * Light is the default. Dark applies automatically (prefers-color-scheme) unless the user picked
- * an appearance in the settings, which sets <html data-theme="light|dark">.
+ * an appearance in the settings, which sets <html data-theme="light|dark">. The theme selectors work
+ * on any element, so code can read one theme's values from a probe (src/lib/tokens.ts).
  */
-:root {
+:root,
+[data-theme='light'] {
   color-scheme: light;
 
   /* Base */
@@ -73,18 +75,11 @@
   --duration-fast: 150ms;
   --duration-base: 220ms;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
-
-  /* Legacy three.js globe (removed with the single MapLibre map, redesign phase 3). */
-  --color-space: #04060d;
-  --color-atmosphere: #5d9bff;
-  --color-night-lights: #ffc46b;
-  --color-twilight: #ff8a4c;
-  --color-star: #dfe6ff;
 }
 
 /* Dark: the same roles on a warm near-black. data-theme is always resolved ('system' follows
  * prefers-color-scheme) by the inline script in index.html and by src/settings/useTheme.ts. */
-:root[data-theme='dark'] {
+[data-theme='dark'] {
   color-scheme: dark;
 
   --color-bg: #121211;

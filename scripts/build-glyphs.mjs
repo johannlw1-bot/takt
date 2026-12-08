@@ -1,5 +1,5 @@
-// Generates MapLibre SDF glyph PBFs for Inter into public/fonts/{fontstack}/{range}.pbf.
-// OpenFreeMap's glyph server has no Inter, and bundling glyphs locally keeps labels working offline.
+// Generates MapLibre SDF glyph PBFs for Geist into public/fonts/{fontstack}/{range}.pbf.
+// OpenFreeMap's glyph server has no Geist, and bundling glyphs locally keeps labels working offline.
 // Parameters mirror MapLibre's own local TinySDF rendering (fontSize 24, buffer 3, radius 8).
 //
 // Usage: npm run glyphs
@@ -8,11 +8,11 @@ import { join } from 'node:path'
 import TinySDF from '@mapbox/tiny-sdf'
 import { createCanvas, GlobalFonts } from '@napi-rs/canvas'
 
-const FONT_DIR = 'node_modules/@fontsource/inter/files'
+const FONT_DIR = 'node_modules/@fontsource/geist/files'
 const OUT_DIR = 'public/fonts'
 const STACKS = [
-  { name: 'Inter Regular', weight: 400 },
-  { name: 'Inter Medium', weight: 500 },
+  { name: 'Geist Regular', weight: 400 },
+  { name: 'Geist Medium', weight: 500 },
 ]
 // Latin, Latin-1, Latin Extended A/B, Latin Extended Additional, general punctuation.
 const RANGES = [0, 256, 512, 7680, 8192]
@@ -20,9 +20,9 @@ const BUFFER = 3
 
 for (const { weight } of STACKS) {
   for (const subset of ['latin', 'latin-ext']) {
-    const file = `inter-${subset}-${weight}-normal.woff2`
+    const file = `geist-${subset}-${weight}-normal.woff2`
     if (readdirSync(FONT_DIR).includes(file)) {
-      GlobalFonts.registerFromPath(join(FONT_DIR, file), `InterGlyphs${weight}`)
+      GlobalFonts.registerFromPath(join(FONT_DIR, file), `GeistGlyphs${weight}`)
     }
   }
 }
@@ -68,7 +68,7 @@ for (const { name, weight } of STACKS) {
     buffer: BUFFER,
     radius: 8,
     cutoff: 0.25,
-    fontFamily: `InterGlyphs${weight}`,
+    fontFamily: `GeistGlyphs${weight}`,
     fontWeight: String(weight),
   })
   const dir = join(OUT_DIR, name)

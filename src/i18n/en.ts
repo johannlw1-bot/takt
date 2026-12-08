@@ -51,10 +51,6 @@ export const en = {
   'settings.appearance.system': 'System',
   'settings.appearance.light': 'Light',
   'settings.appearance.dark': 'Dark',
-  'settings.globe': 'Globe',
-  'settings.globe.realtime': 'Real-time day & night',
-  'settings.globe.day': 'Always day',
-  'settings.globe.hint': 'Real-time shows the actual sunlight and city lights at night.',
   'settings.data': 'Data',
   'settings.data.export': 'Export trips (JSON)',
   'settings.data.import': 'Import trips (JSON)',
@@ -70,9 +66,7 @@ export const en = {
   'settings.about.mapData': 'Map data',
   'settings.about.tiles': 'Map tiles',
   'settings.about.routing': 'Routing & transit data',
-  'settings.about.imagery': 'Earth imagery',
   'settings.about.source': 'Source code',
-  'globe.imagery': 'Imagery',
   'tabs.label': 'Main navigation',
   'tabs.trips': 'Trips',
   'tabs.passport': 'Passport',
@@ -141,6 +135,11 @@ export const en = {
   'settings.profile': 'Profile',
   'settings.profile.name': 'Name',
   'settings.profile.home': 'Home town',
+  'map.twoFingers': 'Use two fingers to move the map',
+  'map.ctrlScroll': 'Use Ctrl + scroll to zoom the map',
+  'map.cmdScroll': 'Use ⌘ + scroll to zoom the map',
+  'map.zoomIn': 'Zoom in',
+  'map.zoomOut': 'Zoom out',
 } as const
 
 export type TranslationKey = keyof typeof en
