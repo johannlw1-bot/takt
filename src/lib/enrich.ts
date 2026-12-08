@@ -1,4 +1,4 @@
-import { planTrip } from '../api/transitous'
+import { placeParam, planTrip } from '../api/transitous'
 import type { Station, Trip } from '../types/transit'
 import { matchItinerary, mergeDetails } from './matchItinerary'
 
@@ -18,8 +18,8 @@ export async function enrichTrip(trip: Trip, stations: Map<string, Station>, sig
   try {
     const plan = await planTrip(
       {
-        fromId: trip.originId,
-        toId: trip.destinationId,
+        fromId: placeParam(stations.get(trip.originId) ?? { id: trip.originId, lat: 0, lon: 0 }),
+        toId: placeParam(stations.get(trip.destinationId) ?? { id: trip.destinationId, lat: 0, lon: 0 }),
         time: new Date(Date.parse(trip.departure) - tolerance * 60_000).toISOString(),
         maxTransfers: trip.legs.length - 1,
         searchWindow: tolerance * 2 * 60 + 60,

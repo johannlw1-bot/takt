@@ -156,3 +156,18 @@ export function monthYear(iso: string, locale: Locale, tz?: string): string {
 export function dayMonthYear(iso: string, locale: Locale, tz?: string): string {
   return new Intl.DateTimeFormat(FORMAT_LOCALE[locale], { day: 'numeric', month: 'long', year: 'numeric', timeZone: tz }).format(new Date(iso))
 }
+
+const regionNames = new Map<Locale, Intl.DisplayNames>()
+/** "AT" → "Österreich" / "Austria"; the code itself when unknown. */
+export function countryName(code: string, locale: Locale): string {
+  let names = regionNames.get(locale)
+  if (!names) {
+    names = new Intl.DisplayNames([FORMAT_LOCALE[locale]], { type: 'region' })
+    regionNames.set(locale, names)
+  }
+  try {
+    return names.of(code.toUpperCase()) ?? code
+  } catch {
+    return code
+  }
+}

@@ -20,6 +20,7 @@ export const de: Record<TranslationKey, string> = {
   'add.search': 'Verbindungen suchen',
   'add.manual': 'Manuell eintragen',
   'add.stationPlaceholder': 'Bahnhof oder Haltestelle suchen',
+  'add.searchSources': 'Vorschläge:',
   'add.searching': 'Suche…',
   'add.noStations': 'Keine Haltestelle gefunden',
   'add.offline': 'Keine Verbindung. Die Stationssuche braucht Internet.',

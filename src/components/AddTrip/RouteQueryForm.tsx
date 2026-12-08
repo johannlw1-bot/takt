@@ -1,11 +1,11 @@
 import type { FormEvent } from 'react'
-import type { GeocodeMatch } from '../../api/transitous'
+import type { StopCandidate } from '../../providers/types'
 import { useI18n } from '../../i18n/context'
 import { StationSearch } from '../StationSearch/StationSearch'
 
 export interface RouteQuery {
-  from: GeocodeMatch | null
-  to: GeocodeMatch | null
+  from: StopCandidate | null
+  to: StopCandidate | null
   date: string
   time: string
 }

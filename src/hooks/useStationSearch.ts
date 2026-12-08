@@ -1,21 +1,25 @@
 import { useEffect, useState } from 'react'
-import { geocodeStops, type GeocodeMatch } from '../api/transitous'
+import { searchStops } from '../providers/stops/searchStops'
+import type { StopCandidate } from '../providers/types'
+import { useKnownPosition } from './useKnownPosition'
 
 export type SearchStatus = 'idle' | 'loading' | 'done' | 'offline' | 'error'
 
-const DEBOUNCE_MS = 300
+/** Fair use of the public instances: wait for a pause in typing, and at least 2 characters. */
+const DEBOUNCE_MS = 350
 const MIN_CHARS = 2
 
 interface SearchState {
   text: string
-  results: GeocodeMatch[]
+  results: StopCandidate[]
   status: SearchStatus
 }
 
-/** Debounced stop search against Transitous. Cancels outdated requests; results are cached by the client. */
+/** Debounced stop search over all stop sources (Transitous + OpenStreetMap). Cancels outdated requests. */
 export function useStationSearch(query: string, language: string) {
   const text = query.trim()
   const active = text.length >= MIN_CHARS
+  const near = useKnownPosition()
   const [state, setState] = useState<SearchState>({ text: '', results: [], status: 'idle' })
 
   useEffect(() => {
@@ -24,11 +28,8 @@ export function useStationSearch(query: string, language: string) {
     const timer = setTimeout(() => {
       if (!navigator.onLine) return setState({ text, results: [], status: 'offline' })
       setState((prev) => ({ ...prev, text, status: 'loading' }))
-      geocodeStops(text, language, controller.signal)
-        .then((matches) => {
-          const results = matches.filter((m) => m.type === 'STOP').slice(0, 6)
-          setState({ text, results, status: 'done' })
-        })
+      searchStops(text, { language, near }, controller.signal)
+        .then(({ stops }) => setState({ text, results: stops, status: 'done' }))
         .catch((err: unknown) => {
           if (controller.signal.aborted) return
           setState({ text, results: [], status: navigator.onLine ? 'error' : 'offline' })
@@ -40,7 +41,7 @@ export function useStationSearch(query: string, language: string) {
       clearTimeout(timer)
       controller.abort()
     }
-  }, [active, text, language])
+  }, [active, text, language, near])
 
   // Too short a query → nothing to show; keep previous results visible while typing on.
   if (!active) return { results: [], status: 'idle' as const }

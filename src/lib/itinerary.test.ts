@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { MotisItinerary, MotisLeg } from '../api/transitous'
+import type { StopCandidate } from '../providers/types'
 import type { Station, Trip } from '../types/transit'
 import { itineraryToTrip } from './itinerary'
 import { buildManualTrip } from './manualTrip'
@@ -65,7 +66,7 @@ describe('withStops', () => {
 })
 
 describe('matching a manual trip to a connection', () => {
-  const geo = (id: string, name: string, lat: number, lon: number) => ({ type: 'STOP', id, name, lat, lon, tz: 'Europe/Vienna' })
+  const geo = (id: string, name: string, lat: number, lon: number): StopCandidate => ({ id, transitousId: id, name, lat, lon, tz: 'Europe/Vienna', kind: 'stop', sources: ['transitous'], relevance: 1 })
   const manual = buildManualTrip({
     from: geo('doeb-geo', 'Döbriach Ort', 46.7698, 13.6479),
     to: geo('spit', 'Spittal-Millstättersee Bahnhof', 46.7975, 13.495),

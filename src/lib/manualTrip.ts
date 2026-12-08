@@ -1,12 +1,12 @@
-import type { GeocodeMatch } from '../api/transitous'
+import type { StopCandidate } from '../providers/types'
 import type { Station, TransportMode, Trip } from '../types/transit'
 import { haversineKm } from './geo'
-import { matchToStation } from './itinerary'
+import { stopToStation } from './itinerary'
 import { zonedToUtcIso } from './timezone'
 
 export interface ManualTripInput {
-  from: GeocodeMatch
-  to: GeocodeMatch
+  from: StopCandidate
+  to: StopCandidate
   mode: TransportMode
   date: string
   departureTime: string
@@ -19,8 +19,8 @@ export interface ManualTripInput {
  * and the distance is the straight-line (great-circle) distance between the stations.
  */
 export function buildManualTrip(input: ManualTripInput): { trip: Trip; stations: Station[] } {
-  const from = matchToStation(input.from)
-  const to = matchToStation(input.to)
+  const from = stopToStation(input.from)
+  const to = stopToStation(input.to)
   const departure = zonedToUtcIso(input.date, input.departureTime, from.tz)
   let arrival = input.arrivalTime ? zonedToUtcIso(input.date, input.arrivalTime, to.tz) : undefined
   // Arrival before departure means the trip ran past midnight.

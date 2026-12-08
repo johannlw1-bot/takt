@@ -18,6 +18,7 @@ export const en = {
   'add.search': 'Find connections',
   'add.manual': 'Enter manually',
   'add.stationPlaceholder': 'Search station or stop',
+  'add.searchSources': 'Suggestions:',
   'add.searching': 'Searching…',
   'add.noStations': 'No stops found',
   'add.offline': 'No connection. Station search needs the internet.',

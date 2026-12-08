@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { placeParam } from '../../api/transitous'
 import { saveTrip } from '../../db/db'
 import { useConnections } from '../../hooks/useConnections'
 import { useI18n } from '../../i18n/context'
@@ -40,8 +41,8 @@ export function AddTripPanel({ mode, onClose, onSaved }: AddTripPanelProps) {
     setSelected(null)
     setStep('connections')
     connections.search({
-      fromId: query.from.id,
-      toId: query.to.id,
+      fromId: placeParam(query.from),
+      toId: placeParam(query.to),
       time: zonedToUtcIso(query.date, query.time, query.from.tz),
     })
   }

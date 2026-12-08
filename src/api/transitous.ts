@@ -3,6 +3,8 @@
  * Usage policy: light on resources — responses are cached in memory, searches are user-triggered.
  * Attribution: link https://transitous.org/sources/ wherever results are shown.
  */
+import { createClient } from '../providers/http'
+
 const BASE = 'https://api.transitous.org/api'
 export const TRANSITOUS_SOURCES_URL = 'https://transitous.org/sources/'
 
@@ -59,28 +61,20 @@ export interface GeocodeMatch {
   areas?: { name: string; adminLevel: number; default?: boolean }[]
 }
 
-const MAX_CACHE = 100
-const cache = new Map<string, Promise<unknown>>()
+// Cached, retried on failure; HttpError keeps the body (e.g. the timetable window).
+const cachedGet = createClient({ service: 'Transitous' })
 
-/** GET with an in-memory cache. Failed requests are evicted so they can be retried. */
-function cachedGet<T>(url: string, signal?: AbortSignal): Promise<T> {
-  const hit = cache.get(url)
-  if (hit) return hit as Promise<T>
-
-  const request = fetch(url, { signal }).then((res) => {
-    if (!res.ok) throw new Error(`Transitous ${res.status}`)
-    return res.json() as Promise<T>
-  })
-  request.catch(() => cache.delete(url))
-  cache.set(url, request)
-  if (cache.size > MAX_CACHE) cache.delete(cache.keys().next().value!)
-  return request
+/** Search stops only; `near` biases the results toward the user. */
+export function geocodeStops(text: string, language: string, signal?: AbortSignal, near?: { lat: number; lon: number }) {
+  const params = new URLSearchParams({ text: text.trim(), type: 'STOP', language })
+  if (near) params.set('place', `${near.lat.toFixed(3)},${near.lon.toFixed(3)}`)
+  return cachedGet<GeocodeMatch[]>(`${BASE}/v1/geocode?${params}`, signal)
 }
 
-/** Search stops only. */
-export function geocodeStops(text: string, language: string, signal?: AbortSignal) {
-  const params = new URLSearchParams({ text: text.trim(), type: 'STOP', language })
-  return cachedGet<GeocodeMatch[]>(`${BASE}/v1/geocode?${params}`, signal)
+/** Stops near a point, closest first. */
+export function reverseGeocodeStops(lat: number, lon: number, signal?: AbortSignal) {
+  const params = new URLSearchParams({ place: `${lat.toFixed(5)},${lon.toFixed(5)}`, type: 'STOP' })
+  return cachedGet<GeocodeMatch[]>(`${BASE}/v1/reverse-geocode?${params}`, signal)
 }
 
 export interface PlanQuery {
@@ -111,7 +105,11 @@ export function planTrip({ fromId, toId, time, pageCursor, maxTransfers, searchW
   return cachedGet<MotisPlan>(`${BASE}/v5/plan?${params}`, signal)
 }
 
-/** City / locality of a geocode match (the area MOTIS marks as default). */
-export function matchCity(match: GeocodeMatch): string | undefined {
-  return match.areas?.find((a) => a.default)?.name
+/**
+ * How to name a place in a plan query: its Transitous stop id, or its coordinates for stops only
+ * OpenStreetMap knows (MOTIS then walks to the nearest stop).
+ */
+export function placeParam(place: { id: string; lat: number; lon: number; transitousId?: string }): string {
+  if (place.transitousId) return place.transitousId
+  return place.id.startsWith('osm:') ? `${place.lat.toFixed(6)},${place.lon.toFixed(6)}` : place.id
 }

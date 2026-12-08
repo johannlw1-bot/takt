@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import type { GeocodeMatch } from '../../api/transitous'
+import type { StopCandidate } from '../../providers/types'
 import { useI18n } from '../../i18n/context'
 import { buildManualTrip } from '../../lib/manualTrip'
 import type { Station, TransportMode, Trip } from '../../types/transit'
@@ -7,7 +7,7 @@ import { ModePicker } from '../ModePicker/ModePicker'
 import { StationSearch } from '../StationSearch/StationSearch'
 
 interface ManualTripFormProps {
-  initial: { from: GeocodeMatch | null; to: GeocodeMatch | null; date: string; time: string }
+  initial: { from: StopCandidate | null; to: StopCandidate | null; date: string; time: string }
   onSave: (trip: Trip, stations: Station[]) => void
   /** Saving: looking for the matching connection. */
   busy?: boolean

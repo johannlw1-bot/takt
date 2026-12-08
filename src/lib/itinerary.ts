@@ -1,7 +1,7 @@
-import type { GeocodeMatch, MotisItinerary, MotisLeg, MotisPlace } from '../api/transitous'
-import { matchCity } from '../api/transitous'
+import type { MotisItinerary, MotisLeg, MotisPlace } from '../api/transitous'
+import type { StopCandidate } from '../providers/types'
 import type { Leg, Station, Stop, Trip } from '../types/transit'
-import { lineLengthKm } from './geo'
+import { haversineKm, lineLengthKm } from './geo'
 import { fromMotisMode } from './modes'
 import { decodePolyline } from './polyline'
 
@@ -36,13 +36,19 @@ export function legStops(l: MotisLeg, from: Station, to: Station): Stop[] {
   ]
 }
 
-function toStation(place: MotisPlace, known: GeocodeMatch[]): Station {
+/** Within this distance the stop the user picked is the stop the timetable means. */
+const KNOWN_STOP_KM = 0.3
+
+function toStation(place: MotisPlace, known: StopCandidate[]): Station {
   const id = placeId(place)
-  const match = known.find((m) => m.id === id)
+  const match =
+    known.find((m) => [m.id, m.transitousId].includes(id) || (place.stopId && m.transitousId === place.stopId)) ??
+    known.find((m) => haversineKm([m.lon, m.lat], [place.lon, place.lat]) < KNOWN_STOP_KM)
   return {
+    // The timetable's id, so the trip lines up with later queries; name and place as the user picked them.
     id,
     name: match?.name ?? place.name,
-    city: match ? matchCity(match) : undefined,
+    city: match?.city,
     country: match?.country,
     tz: place.tz ?? match?.tz,
     lat: match?.lat ?? place.lat,
@@ -52,9 +58,9 @@ function toStation(place: MotisPlace, known: GeocodeMatch[]): Station {
 
 /**
  * Turn a chosen itinerary into a trip plus the stations it touches.
- * Geometry is decoded, measured at full resolution, then simplified for storage.
+ * Geometry is decoded and kept at full resolution, so lines follow the track at street level.
  */
-export function itineraryToTrip(it: MotisItinerary, known: GeocodeMatch[]): { trip: Trip; stations: Station[] } {
+export function itineraryToTrip(it: MotisItinerary, known: StopCandidate[]): { trip: Trip; stations: Station[] } {
   const stations = new Map<string, Station>()
   const legs: Leg[] = transitLegs(it).map((l) => {
     const from = toStation(l.from, known)
@@ -98,15 +104,16 @@ export function itineraryToTrip(it: MotisItinerary, known: GeocodeMatch[]): { tr
   return { trip, stations: [...stations.values()] }
 }
 
-/** Station record for a geocode match (used for manual trips). */
-export function matchToStation(match: GeocodeMatch): Station {
+/** Station record for a picked stop (used for manual trips). */
+export function stopToStation(stop: StopCandidate): Station {
   return {
-    id: match.id,
-    name: match.name,
-    city: matchCity(match),
-    country: match.country,
-    tz: match.tz,
-    lat: match.lat,
-    lon: match.lon,
+    id: stop.transitousId ?? stop.id,
+    name: stop.name,
+    city: stop.city,
+    country: stop.country,
+    // Without a known zone (offline, OSM-only), times are taken as the device's local time.
+    tz: stop.tz ?? Intl.DateTimeFormat().resolvedOptions().timeZone,
+    lat: stop.lat,
+    lon: stop.lon,
   }
 }

@@ -1,16 +1,19 @@
 import { useId, useState } from 'react'
-import { matchCity, type GeocodeMatch } from '../../api/transitous'
 import { useStationSearch } from '../../hooks/useStationSearch'
 import { useI18n } from '../../i18n/context'
+import { countryName } from '../../lib/format'
+import { resolveStop } from '../../providers/stops/searchStops'
+import type { StopCandidate } from '../../providers/types'
+import { SearchAttribution } from './SearchAttribution'
 import './StationSearch.css'
 
 interface StationSearchProps {
   label: string
-  value: GeocodeMatch | null
-  onChange: (station: GeocodeMatch | null) => void
+  value: StopCandidate | null
+  onChange: (station: StopCandidate | null) => void
 }
 
-/** Text field with live stop suggestions from Transitous. */
+/** Text field with live stop suggestions from Transitous and OpenStreetMap. */
 export function StationSearch({ label, value, onChange }: StationSearchProps) {
   const { t, locale } = useI18n()
   const id = useId()
@@ -18,10 +21,15 @@ export function StationSearch({ label, value, onChange }: StationSearchProps) {
   const [open, setOpen] = useState(false)
   const { results, status } = useStationSearch(open ? query : '', locale)
 
-  const choose = (match: GeocodeMatch) => {
-    onChange(match)
-    setQuery(match.name)
+  const choose = async (stop: StopCandidate) => {
+    setQuery(stop.name)
     setOpen(false)
+    onChange(stop)
+    // A stop only OpenStreetMap knows: attach its timetable twin and time zone (quietly, if online).
+    if (!stop.transitousId || !stop.tz) {
+      const resolved = await resolveStop(stop)
+      if (resolved !== stop) onChange(resolved)
+    }
   }
 
   const message =
@@ -57,16 +65,21 @@ export function StationSearch({ label, value, onChange }: StationSearchProps) {
       {open && (results.length > 0 || message) && (
         <ul id={`${id}-list`} className="station-search__results" role="listbox">
           {message && <li className="station-search__message">{message}</li>}
-          {results.map((match) => (
-            <li key={match.id} role="option" aria-selected={value?.id === match.id}>
-              <button type="button" className="station-search__option" onClick={() => choose(match)}>
-                <span className="station-search__name">{match.name}</span>
+          {results.map((stop) => (
+            <li key={stop.id} role="option" aria-selected={value?.id === stop.id}>
+              <button type="button" className="station-search__option" onClick={() => void choose(stop)}>
+                <span className="station-search__name">{stop.name}</span>
                 <span className="station-search__meta">
-                  {[matchCity(match), match.country].filter(Boolean).join(' · ')}
+                  {[stop.city, stop.country && countryName(stop.country, locale)].filter(Boolean).join(' · ')}
                 </span>
               </button>
             </li>
           ))}
+          {results.length > 0 && (
+            <li className="station-search__attribution">
+              <SearchAttribution />
+            </li>
+          )}
         </ul>
       )}
     </div>

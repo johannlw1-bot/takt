@@ -41,6 +41,12 @@ export interface Stop {
 }
 
 /** One vehicle ride within a trip. */
+/**
+ * Where a leg's line comes from: the timetable's track, road or rail routing over OpenStreetMap,
+ * a line through the stops, or a great-circle arc. Stored so routes can be improved later.
+ */
+export type GeometrySource = 'timetable' | 'road' | 'rail' | 'stops' | 'arc'
+
 export interface Leg {
   mode: TransportMode
   line?: string
@@ -51,8 +57,10 @@ export interface Leg {
   /** ISO 8601 timestamps (UTC or with offset). */
   departure: string
   arrival?: string
-  /** Real track geometry as [lon, lat] pairs. Missing → drawn as a dashed great-circle arc. */
+  /** Route geometry as [lon, lat] pairs (full resolution). Missing → through the stops, or an arc. */
   geometry?: LonLat[]
+  /** Where `geometry` (or the drawn fallback) comes from (DB v6+). */
+  geometrySource?: GeometrySource
   distanceKm?: number
   /** Every stop of the ride incl. both ends, in travel order (DB v5+). */
   stops?: Stop[]
