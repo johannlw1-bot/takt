@@ -1,0 +1,16 @@
+.globe {
+  position: absolute;
+  inset: 0;
+  background: var(--color-bg);
+}
+
+/* Keep MapLibre's attribution readable but quiet on the dark globe. */
+.globe .maplibregl-ctrl-attrib {
+  background: color-mix(in srgb, var(--color-land) 85%, transparent);
+  color: var(--color-text-muted);
+  font-family: var(--font-ui);
+}
+
+.globe .maplibregl-ctrl-attrib a {
+  color: var(--color-text-muted);
+}

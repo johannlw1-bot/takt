@@ -1,0 +1,43 @@
+/* Design tokens — design system "Nachtzug". Source of truth: docs/DESIGN.md */
+:root {
+  /* Base */
+  --color-bg: #0b1020;
+  --color-land: #151b2e;
+  --color-text: #f2f4f8;
+  --color-text-muted: #8a93a8;
+  --color-accent: #ffc93c;
+
+  /* Transport modes */
+  --mode-long-distance: #ff5a5f;
+  --mode-regional: #ff9f43;
+  --mode-metro: #4da3ff;
+  --mode-tram: #2ed3a6;
+  --mode-bus: #b57bff;
+  --mode-ferry: #3dd9eb;
+  --mode-cable-car: #f368e0;
+
+  /* Typography */
+  --font-ui: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-board: 'Departure Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  /* Spacing & shape */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --radius-md: 12px;
+  --touch-min: 44px;
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+  }
+}
