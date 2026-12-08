@@ -2,9 +2,11 @@ import { useEffect, useRef, type ReactNode } from 'react'
 import { useI18n } from '../../i18n/context'
 import { useSettings } from '../../settings/context'
 import type { Appearance, GlobeLighting, LanguageSetting, Units } from '../../settings/settings'
+import { Icon } from '../Icon/Icon'
 import { SegmentedControl } from '../SegmentedControl/SegmentedControl'
 import { AboutSection } from './AboutSection'
 import { DataSection } from './DataSection'
+import { ProfileSection } from './ProfileSection'
 import './SettingsSheet.css'
 
 interface SettingsSheetProps {
@@ -37,11 +39,14 @@ export function SettingsSheet({ onClose, onDataCleared }: SettingsSheetProps) {
     >
       <header className="settings__header">
         <h2 id="settings-title" className="settings__title">{t('settings.title')}</h2>
-        <button type="button" className="settings__done" onClick={onClose}>
-          {t('settings.done')}
+        <button type="button" className="icon-btn" onClick={onClose} aria-label={t('settings.done')} title={t('settings.done')}>
+          <Icon name="close" />
         </button>
       </header>
       <div className="settings__body">
+        <Section title={t('settings.profile')}>
+          <ProfileSection />
+        </Section>
         <Section title={t('settings.language')}>
           <SegmentedControl<LanguageSetting>
             label={t('settings.language')}

@@ -1,0 +1,81 @@
+import { useMemo, useState, type ReactNode } from 'react'
+import { useI18n } from '../../i18n/context'
+import { formatDistance, formatNumber, localDateLong } from '../../lib/format'
+import { computeStats, filterByPeriod, realTrips } from '../../lib/stats'
+import { useSettings } from '../../settings/context'
+import type { Station, Trip } from '../../types/transit'
+import { HomeActions } from '../HomeActions/HomeActions'
+import { Icon } from '../Icon/Icon'
+import { MapCard } from '../MapCard/MapCard'
+import { Page, PageHeader, PageSection } from '../Page/Page'
+import { StatsRow } from '../StatsRow/StatsRow'
+import { TripList } from '../TripList/TripList'
+import './TripsHome.css'
+
+/** Rows shown before "Show all". */
+const RECENT_COUNT = 5
+
+interface TripsHomeProps {
+  /** Trips to list (the demo trips while nothing is saved). */
+  trips: Trip[]
+  stations: Map<string, Station>
+  isDemo: boolean
+  visible: boolean
+  /** The overview map, shown in the card. */
+  map: ReactNode
+  onOpenTrip: (tripId: number) => void
+  onRideNow: () => void
+  onLogPast: () => void
+  onOpenSettings: () => void
+}
+
+/** Start screen: greeting, map, this year's figures, actions and the recent trips. */
+export function TripsHome(props: TripsHomeProps) {
+  const { trips, stations, isDemo, visible, map, onOpenTrip, onRideNow, onLogPast, onOpenSettings } = props
+  const { t, locale } = useI18n()
+  const { name, units } = useSettings().settings
+  const [showAll, setShowAll] = useState(false)
+  // The day the screen was opened; enough for a greeting and "this year".
+  const [today] = useState(() => new Date())
+
+  const sorted = useMemo(() => [...trips].sort((a, b) => b.departure.localeCompare(a.departure)), [trips])
+  const real = useMemo(() => realTrips(trips), [trips])
+  const year = today.getFullYear()
+  const yearKm = useMemo(() => computeStats(filterByPeriod(real, stations, year), stations).summary.km, [real, stations, year])
+  const total = useMemo(() => computeStats(real, stations).summary, [real, stations])
+  const greeting = name.trim() ? t('home.greeting').replace('{name}', name.trim()) : t('home.greetingAnonymous')
+
+  return (
+    <Page visible={visible}>
+      <PageHeader
+        eyebrow={localDateLong(today, locale, undefined, false)}
+        title={greeting}
+        actions={
+          <button type="button" className="icon-btn" onClick={onOpenSettings} aria-label={t('settings.open')} title={t('settings.open')}>
+            <Icon name="settings" />
+          </button>
+        }
+      />
+      <MapCard>{map}</MapCard>
+      <StatsRow
+        items={[
+          { label: t('home.kmThisYear'), value: formatDistance(yearKm, units, locale) },
+          { label: t('home.trips'), value: formatNumber(total.trips, locale) },
+          { label: t('home.countries'), value: formatNumber(total.countries, locale) },
+        ]}
+      />
+      <HomeActions onRideNow={onRideNow} onLogPast={onLogPast} />
+      {sorted.length > 0 && (
+        <PageSection title={t('home.recent')}>
+          {isDemo && <p className="trips-home__hint">{t('sheet.demoHint')}</p>}
+          <TripList trips={showAll ? sorted : sorted.slice(0, RECENT_COUNT)} stations={stations} onSelect={onOpenTrip} />
+          {sorted.length > RECENT_COUNT && (
+            <button type="button" className="btn btn--secondary" onClick={() => setShowAll(!showAll)}>
+              {showAll ? t('home.showLess') : t('home.showAll').replace('{count}', String(sorted.length))}
+            </button>
+          )}
+        </PageSection>
+      )}
+    </Page>
+  )
+}

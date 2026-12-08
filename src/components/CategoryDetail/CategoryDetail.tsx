@@ -2,11 +2,12 @@ import { useMemo } from 'react'
 import { useI18n } from '../../i18n/context'
 import { computeStats, type StationIndex } from '../../lib/stats'
 import { modeColorVar, type TransportMode, type Trip } from '../../types/transit'
-import { PassportCard } from '../PassportCard/PassportCard'
+import { Icon } from '../Icon/Icon'
+import { PageSection as PassportSection } from '../Page/Page'
+import { PassportHero } from '../PassportHero/PassportHero'
 import { PassportHighlights } from '../PassportHighlights/PassportHighlights'
-import { PassportSection } from '../PassportSection/PassportSection'
 import { TopLines } from '../TopLines/TopLines'
-import { TripTicket } from '../TripTicket/TripTicket'
+import { TripList } from '../TripList/TripList'
 import './CategoryDetail.css'
 
 interface CategoryDetailProps {
@@ -27,15 +28,16 @@ export function CategoryDetail({ mode, trips, stations, periodLabel, onBack, onO
   return (
     <div className="category-detail" style={{ '--detail-mode': modeColorVar(mode) } as React.CSSProperties}>
       <header className="category-detail__header">
-        <button type="button" className="category-detail__back" onClick={onBack}>
-          <span aria-hidden="true">‹</span> {t('passport.back')}
+        <button type="button" className="icon-btn" onClick={onBack} aria-label={t('passport.back')} title={t('passport.back')}>
+          <Icon name="back" />
         </button>
         <h2 className="category-detail__title">
           <span className="category-detail__dot" aria-hidden="true" />
           {t(`mode.${mode}`)}
         </h2>
       </header>
-      <PassportCard summary={stats.summary} periodLabel={periodLabel} color={modeColorVar(mode)} />
+      <p className="category-detail__period">{periodLabel}</p>
+      <PassportHero summary={stats.summary} />
       {stats.topLines.length > 0 && (
         <PassportSection title={t('passport.topLines')}>
           <TopLines lines={stats.topLines} />
@@ -45,19 +47,7 @@ export function CategoryDetail({ mode, trips, stations, periodLabel, onBack, onO
         <PassportHighlights stats={stats} stations={stations} onOpenTrip={onOpenTrip} />
       </PassportSection>
       <PassportSection title={t('passport.allTrips')}>
-        <ul className="category-detail__trips">
-          {stats.rides.map(({ trip }) => {
-            const origin = stations.get(trip.originId)
-            const destination = stations.get(trip.destinationId)
-            if (!origin || !destination || trip.id == null) return null
-            const id = trip.id
-            return (
-              <li key={id}>
-                <TripTicket trip={trip} origin={origin} destination={destination} selected={false} onSelect={() => onOpenTrip(id)} />
-              </li>
-            )
-          })}
-        </ul>
+        <TripList trips={stats.rides.map((r) => r.trip)} stations={stations} onSelect={onOpenTrip} />
       </PassportSection>
     </div>
   )

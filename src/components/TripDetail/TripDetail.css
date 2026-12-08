@@ -1,7 +1,7 @@
 .trip-detail {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 4;
   background: var(--color-bg);
   animation: trip-detail-in var(--duration-base) var(--ease-out);
 }
@@ -12,27 +12,17 @@
   }
 }
 
-.trip-detail__back {
+.trip-detail__bar {
   position: absolute;
   top: calc(env(safe-area-inset-top) + var(--space-3));
-  left: var(--space-3);
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  min-height: var(--touch-min);
-  padding: 0 var(--space-4) 0 var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--color-bg) 88%, transparent);
-  color: var(--color-text);
-  font: inherit;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  cursor: pointer;
+  left: var(--space-4);
+  right: var(--space-4);
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
 }
 
-.trip-detail__back span {
-  font-size: 1.375rem;
-  line-height: 1;
-  color: var(--color-text);
+.trip-detail__button {
+  pointer-events: auto;
+  box-shadow: var(--shadow-float);
 }

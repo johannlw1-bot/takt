@@ -1,0 +1,9 @@
+.map-card {
+  position: relative;
+  height: min(52dvh, 380px);
+  min-height: 260px;
+  overflow: hidden;
+  /* Clip the map canvas to the rounded corners. */
+  isolation: isolate;
+  background: var(--map-space);
+}

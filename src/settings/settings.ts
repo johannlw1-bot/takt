@@ -10,6 +10,10 @@ export interface Settings {
   units: Units
   globeLighting: GlobeLighting
   appearance: Appearance
+  /** Shown in the greeting and on the profile. Empty: not set. */
+  name: string
+  /** Home town, shown on the profile. */
+  home: string
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -17,6 +21,8 @@ export const DEFAULT_SETTINGS: Settings = {
   units: 'km',
   globeLighting: 'realtime',
   appearance: 'system',
+  name: '',
+  home: '',
 }
 
 /** One row per setting in the Dexie `settings` table. */

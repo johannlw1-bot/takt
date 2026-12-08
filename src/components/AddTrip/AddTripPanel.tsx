@@ -6,6 +6,7 @@ import { itineraryToTrip } from '../../lib/itinerary'
 import { nowLocal, zonedToUtcIso } from '../../lib/timezone'
 import type { Station, Trip } from '../../types/transit'
 import { TransitousAttribution } from '../Attribution/TransitousAttribution'
+import { Icon } from '../Icon/Icon'
 import { ManualTripForm } from '../ManualTripForm/ManualTripForm'
 import { ConnectionsStep } from './ConnectionsStep'
 import { RouteQueryForm, type RouteQuery } from './RouteQueryForm'
@@ -13,13 +14,17 @@ import './AddTripPanel.css'
 
 type Step = 'query' | 'connections' | 'manual'
 
+/** 'now': the trip you're about to take; 'past': log one that already happened. */
+export type AddMode = 'now' | 'past'
+
 interface AddTripPanelProps {
+  mode: AddMode
   onClose: () => void
   onSaved: (tripId: number) => void
 }
 
 /** Full-screen flow: search stations → pick a connection (or enter manually) → save to Dexie. */
-export function AddTripPanel({ onClose, onSaved }: AddTripPanelProps) {
+export function AddTripPanel({ mode, onClose, onSaved }: AddTripPanelProps) {
   const { t } = useI18n()
   const [step, setStep] = useState<Step>('query')
   const [query, setQuery] = useState<RouteQuery>(() => ({ from: null, to: null, ...nowLocal() }))
@@ -53,17 +58,17 @@ export function AddTripPanel({ onClose, onSaved }: AddTripPanelProps) {
     <div className="add-trip" role="dialog" aria-modal="true" aria-labelledby="add-trip-title">
       <header className="add-trip__header">
         {step !== 'query' ? (
-          <button type="button" className="add-trip__nav" onClick={() => setStep('query')}>
-            ‹ {t('add.back')}
+          <button type="button" className="icon-btn" onClick={() => setStep('query')} aria-label={t('add.back')} title={t('add.back')}>
+            <Icon name="back" />
           </button>
         ) : (
           <span />
         )}
         <h2 id="add-trip-title" className="add-trip__title">
-          {step === 'manual' ? t('add.manual') : t('add.title')}
+          {step === 'manual' ? t('add.manual') : mode === 'now' ? t('home.rideNow') : t('add.title')}
         </h2>
-        <button type="button" className="add-trip__nav add-trip__nav--end" onClick={onClose}>
-          {t('add.close')}
+        <button type="button" className="icon-btn add-trip__close" onClick={onClose} aria-label={t('add.close')} title={t('add.close')}>
+          <Icon name="close" />
         </button>
       </header>
 

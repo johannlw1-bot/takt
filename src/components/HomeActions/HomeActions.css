@@ -1,0 +1,8 @@
+.home-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.home-actions__main {
+  flex: 1;
+}

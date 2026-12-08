@@ -87,3 +87,62 @@ export function formatTravelTime(minutes: number, units: { days: string; hours: 
   if (h < 48) return `${h} ${units.hours} ${pad(total % 60)} ${units.minutes}`
   return `${Math.floor(h / 24)} ${units.days} ${pad(h % 24)} ${units.hours}`
 }
+
+/** Words that only say what kind of stop it is ("Ort" = village center stop in Austria). */
+const STOP_WORDS = /^(hbf|hauptbahnhof|bahnhof|bf|bhf|station|stazione|gare|centrale|central|centraal|ort|haltestelle|hst)$/i
+
+/**
+ * Short place name for titles: "Döbriach Ort" → "Döbriach", "Spittal-Millstättersee Bahnhof" →
+ * "Spittal", "Wien Hbf" → "Wien". Names without a generic part stay as they are ("Karlsplatz").
+ */
+export function shortStationName(name: string): string {
+  const words = name.split(/\s+/).filter(Boolean)
+  const specific = words.filter((w) => !STOP_WORDS.test(w.replace(/[.,]/g, '')))
+  if (!specific.length) return name
+  if (specific.length < words.length) {
+    // A double-barrelled station name: the first part is the town.
+    return specific.join(' ').split(/-(?=\p{Lu})/u)[0]
+  }
+  return specific.join(' ')
+}
+
+/** Duration in words: "29 min", "3 h 45 min". */
+export function formatMinutes(minutes: number, units: { hours: string; minutes: string }): string {
+  const total = Math.max(0, Math.round(minutes))
+  if (total < 60) return `${total} ${units.minutes}`
+  const m = total % 60
+  return m ? `${Math.floor(total / 60)} ${units.hours} ${String(m).padStart(2, '0')} ${units.minutes}` : `${total / 60} ${units.hours}`
+}
+
+/** "8. Dez., 07:12" / "Dec 8, 07:12", in the station's time zone. */
+export function localDateTimeShort(iso: string, locale: Locale, tz?: string): string {
+  const date = new Intl.DateTimeFormat(FORMAT_LOCALE[locale], { day: 'numeric', month: 'short', timeZone: tz }).format(new Date(iso))
+  return `${date}, ${localTime(iso, tz)}`
+}
+
+/** "Dienstag, 8. Dez. 2026" / "Tuesday, Dec 8, 2026", in the station's time zone. */
+export function localDateLong(iso: string | Date, locale: Locale, tz?: string, withYear = true): string {
+  return new Intl.DateTimeFormat(FORMAT_LOCALE[locale], {
+    weekday: 'long',
+    day: 'numeric',
+    month: withYear ? 'short' : 'long',
+    year: withYear ? 'numeric' : undefined,
+    timeZone: tz,
+  }).format(new Date(iso))
+}
+
+/** Line label: plain numbers get the mode in front ("Bus 5110", "Tram 7"); names stay ("RJX 662", "U1"). */
+export function lineLabel(line: string, modeName: string): string {
+  return /^\d/.test(line.trim()) ? `${modeName} ${line.trim()}` : line.trim()
+}
+
+/** CO₂ mass: "41 kg", from a tonne on "1.2 t" / "1,2 t". */
+export function formatCo2(kg: number, locale: Locale): string {
+  return kg >= 1000 ? `${formatDecimal(kg / 1000, locale, 1)} t` : `${formatNumber(kg, locale)} kg`
+}
+
+/** Up to two initials for an avatar: "Johann Lassnig" → "JL". */
+export function initials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean)
+  return parts.slice(0, 2).map((p) => [...p][0].toUpperCase()).join('')
+}

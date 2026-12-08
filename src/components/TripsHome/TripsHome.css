@@ -1,0 +1,6 @@
+.trips-home__hint {
+  margin: 0;
+  padding: 0 var(--space-1);
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}

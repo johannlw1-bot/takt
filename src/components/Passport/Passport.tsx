@@ -4,13 +4,13 @@ import { useI18n } from '../../i18n/context'
 import { computeStats, filterByPeriod, realTrips, tripYears, type Period } from '../../lib/stats'
 import { useSettings } from '../../settings/context'
 import type { Station, Trip } from '../../types/transit'
-import { AppHeader } from '../AppHeader/AppHeader'
 import { CategoryDetail } from '../CategoryDetail/CategoryDetail'
-import { CategoryTiles } from '../CategoryTiles/CategoryTiles'
-import { PassportCard } from '../PassportCard/PassportCard'
+import { Icon } from '../Icon/Icon'
+import { ModeBreakdown } from '../ModeBreakdown/ModeBreakdown'
+import { Page, PageHeader, PageSection as PassportSection } from '../Page/Page'
 import { PassportEmpty } from '../PassportEmpty/PassportEmpty'
+import { PassportHero } from '../PassportHero/PassportHero'
 import { PassportHighlights } from '../PassportHighlights/PassportHighlights'
-import { PassportSection } from '../PassportSection/PassportSection'
 import { PeriodFilter } from '../PeriodFilter/PeriodFilter'
 import { TopLines } from '../TopLines/TopLines'
 import { WeekdayChart } from '../WeekdayChart/WeekdayChart'
@@ -61,9 +61,16 @@ export function Passport({ trips, stations, visible, onOpenTrip, onAddTrip, onOp
   const hasCategory = category.mode && stats.categories.some((c) => c.mode === category.mode)
 
   return (
-    <div ref={pageRef} className={`passport${visible ? '' : ' passport--hidden'}`}>
-      <AppHeader inline title={t('passport.title')} tagline={t('passport.tagline')} onOpenSettings={onOpenSettings} />
-      <div className="passport__content">
+    <Page ref={pageRef} visible={visible}>
+      <PageHeader
+        eyebrow={t('passport.tagline')}
+        title={t('passport.title')}
+        actions={
+          <button type="button" className="icon-btn" onClick={onOpenSettings} aria-label={t('settings.open')} title={t('settings.open')}>
+            <Icon name="settings" />
+          </button>
+        }
+      />
         {trips === undefined ? null : real.length === 0 ? (
           <PassportEmpty onAddTrip={onAddTrip} />
         ) : hasCategory && category.mode ? (
@@ -78,9 +85,9 @@ export function Passport({ trips, stations, visible, onOpenTrip, onAddTrip, onOp
         ) : (
           <>
             <PeriodFilter years={years} value={period} onChange={setPeriod} />
-            <PassportCard summary={stats.summary} periodLabel={periodLabel} />
+            <PassportHero summary={stats.summary} />
             <PassportSection title={t('passport.categories')}>
-              <CategoryTiles categories={stats.categories} onSelect={openCategory} />
+              <ModeBreakdown categories={stats.categories} onSelect={openCategory} />
             </PassportSection>
             <PassportSection title={t('passport.highlights')}>
               <PassportHighlights stats={stats} stations={stationsById} onOpenTrip={onOpenTrip} />
@@ -100,7 +107,6 @@ export function Passport({ trips, stations, visible, onOpenTrip, onAddTrip, onOp
             </PassportSection>
           </>
         )}
-      </div>
-    </div>
+    </Page>
   )
 }

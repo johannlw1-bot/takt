@@ -1,0 +1,74 @@
+/* See docs/DESIGN.md → Trip row. */
+.trip-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 68px;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.trip-row:active {
+  background: var(--color-surface-2);
+}
+
+/* Round icon with a small dot in the mode color. */
+.trip-row__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-surface-2);
+}
+
+.trip-row__icon::after {
+  content: '';
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--color-surface);
+  border-radius: 50%;
+  background: var(--row-mode);
+}
+
+.trip-row__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.trip-row__title,
+.trip-row__meta {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.trip-row__title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.trip-row__meta {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.trip-row__km {
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--color-text-muted);
+}
