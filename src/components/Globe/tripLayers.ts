@@ -1,97 +1,87 @@
-import maplibregl, { type GeoJSONSource, type Map as MapLibreMap } from 'maplibre-gl'
-import type { FeatureCollection, LineString, Point } from 'geojson'
-import { greatCircle, type LonLat } from '../../lib/greatCircle'
-import { lighten, readToken } from '../../lib/tokens'
+import type { FeatureCollection } from 'geojson'
+import type { ExpressionSpecification, GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
+import { TRANSITOUS_SOURCES_URL } from '../../api/transitous'
+import { readToken } from '../../lib/tokens'
 import type { Station, Trip } from '../../types/transit'
+import { legFeatures, stationFeatures } from './tripFeatures'
 
-const TRIPS = 'trips'
+export const TRIPS = 'trips'
+export const DRAWING = 'trip-drawing'
 const STATIONS = 'stations'
+const STATION_ICON = 'station-hitbox'
 
-export function tripPath(trip: Trip, stations: Map<string, Station>): LonLat[] | null {
-  if (trip.path) return trip.path
-  const a = stations.get(trip.originId)
-  const b = stations.get(trip.destinationId)
-  return a && b ? greatCircle([a.lon, a.lat], [b.lon, b.lat]) : null
-}
+/** Line width that never drops below a visible minimum when zoomed far out; older trips thinner. */
+const width = (z0: number, z6: number): ExpressionSpecification => [
+  'interpolate',
+  ['linear'],
+  ['zoom'],
+  0,
+  ['*', z0, ['interpolate', ['linear'], ['get', 'recency'], 0, 0.7, 1, 1]],
+  6,
+  ['*', z6, ['interpolate', ['linear'], ['get', 'recency'], 0, 0.55, 1, 1]],
+]
 
-function tripFeatures(trips: Trip[], stations: Map<string, Station>) {
-  // Recency 0 (oldest) … 1 (newest): older trips are drawn thinner.
-  const byDate = [...trips].sort((a, b) => a.departure.localeCompare(b.departure))
-  const recency = new Map(byDate.map((t, i) => [t.id, byDate.length > 1 ? i / (byDate.length - 1) : 1]))
+const lineLayout = { 'line-cap': 'round', 'line-join': 'round' } as const
 
-  const collection: FeatureCollection<LineString> = { type: 'FeatureCollection', features: [] }
-  for (const trip of trips) {
-    const path = tripPath(trip, stations)
-    if (!path) continue
-    const color = readToken(`--mode-${trip.mode}`)
-    collection.features.push({
-      type: 'Feature',
-      id: trip.id,
-      properties: { color, core: lighten(color, 0.35), recency: recency.get(trip.id) ?? 1 },
-      geometry: { type: 'LineString', coordinates: path },
-    })
-  }
-  return collection
-}
-
-function stationFeatures(trips: Trip[], stations: Map<string, Station>) {
-  // Visit count drives dot size: more visits, bigger dot.
-  const visits = new Map<string, number>()
-  for (const t of trips) {
-    for (const id of [t.originId, t.destinationId]) visits.set(id, (visits.get(id) ?? 0) + 1)
-  }
-  const collection: FeatureCollection<Point> = { type: 'FeatureCollection', features: [] }
-  for (const [id, count] of visits) {
-    const s = stations.get(id)
-    if (!s) continue
-    collection.features.push({
-      type: 'Feature',
-      properties: { visits: count },
-      geometry: { type: 'Point', coordinates: [s.lon, s.lat] },
-    })
-  }
-  return collection
-}
-
-/** Add trip routes (glow + core line) and station dots to a loaded map. */
-export function addTripLayers(map: MapLibreMap, trips: Trip[], stations: Map<string, Station>) {
-  const text = readToken('--color-text')
-  const bg = readToken('--color-bg')
-  const widthScale = ['interpolate', ['linear'], ['get', 'recency'], 0, 0.55, 1, 1] as const
-  const byZoom = (z0: number, z6: number) =>
-    ['interpolate', ['linear'], ['zoom'], 0, ['*', z0, widthScale], 6, ['*', z6, widthScale]] as never
-
-  map.addSource(TRIPS, { type: 'geojson', data: tripFeatures(trips, stations) })
-  map.addSource(STATIONS, { type: 'geojson', data: stationFeatures(trips, stations) })
-
-  const lineLayout = { 'line-cap': 'round', 'line-join': 'round' } as const
+function addLineLayers(map: MapLibreMap, source: string, prefix: string) {
   map.addLayer({
-    id: 'trip-glow',
+    id: `${prefix}-glow`,
     type: 'line',
-    source: TRIPS,
+    source,
     layout: lineLayout,
     paint: {
       'line-color': ['get', 'color'],
-      'line-width': byZoom(7, 16),
-      'line-blur': byZoom(5, 10),
-      'line-opacity': 0.4,
+      'line-width': width(9, 16),
+      'line-blur': width(6, 10),
+      'line-opacity': ['interpolate', ['linear'], ['zoom'], 0, 0.6, 6, 0.4],
     },
   })
   map.addLayer({
-    id: 'trip-core',
+    id: `${prefix}-core`,
     type: 'line',
-    source: TRIPS,
+    source,
+    filter: ['!', ['get', 'dashed']],
     layout: lineLayout,
-    paint: { 'line-color': ['get', 'core'], 'line-width': byZoom(1.6, 3) },
+    paint: { 'line-color': ['get', 'core'], 'line-width': width(2, 3) },
   })
+  map.addLayer({
+    id: `${prefix}-core-dashed`,
+    type: 'line',
+    source,
+    filter: ['get', 'dashed'],
+    layout: { 'line-join': 'round' },
+    paint: { 'line-color': ['get', 'core'], 'line-width': width(2, 3), 'line-dasharray': [2, 2] },
+  })
+}
 
-  const radius = (base: number) =>
-    ['+', base, ['*', 1.5, ['-', ['get', 'visits'], 1]]] as never
+/** Add route, station and drawing-animation layers to a loaded map. */
+export function addTripLayers(map: MapLibreMap, trips: Trip[], stations: Map<string, Station>) {
+  const text = readToken('--color-text')
+  const bg = readToken('--color-bg')
+  const empty: FeatureCollection = { type: 'FeatureCollection', features: [] }
+
+  map.addSource(TRIPS, {
+    type: 'geojson',
+    data: legFeatures(trips, stations),
+    attribution: `Routing: <a href="${TRANSITOUS_SOURCES_URL}" target="_blank" rel="noopener">Transitous</a>`,
+  })
+  map.addSource(DRAWING, { type: 'geojson', data: empty })
+  map.addSource(STATIONS, { type: 'geojson', data: stationFeatures(trips, stations) })
+
+  addLineLayers(map, TRIPS, 'trip')
+  addLineLayers(map, DRAWING, 'drawing')
+
+  // Dots: small when zoomed far out so short routes stay visible as lines.
+  const radius = (z0: number, z6: number): ExpressionSpecification => [
+    'interpolate', ['linear'], ['zoom'],
+    0, ['+', z0, ['*', 0.5, ['-', ['get', 'visits'], 1]]],
+    6, ['+', z6, ['*', 1.5, ['-', ['get', 'visits'], 1]]],
+  ]
   map.addLayer({
     id: 'station-glow',
     type: 'circle',
     source: STATIONS,
-    paint: { 'circle-color': text, 'circle-radius': radius(9), 'circle-blur': 1, 'circle-opacity': 0.35 },
+    paint: { 'circle-color': text, 'circle-radius': radius(4, 9), 'circle-blur': 1, 'circle-opacity': 0.35 },
   })
   map.addLayer({
     id: 'station-dot',
@@ -99,33 +89,42 @@ export function addTripLayers(map: MapLibreMap, trips: Trip[], stations: Map<str
     source: STATIONS,
     paint: {
       'circle-color': text,
-      'circle-radius': radius(3.5),
+      'circle-radius': radius(1.8, 3.5),
       'circle-stroke-color': bg,
-      'circle-stroke-width': 1.5,
+      'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 0, 0.8, 6, 1.5],
+    },
+  })
+
+  // Labels for trip cities. An invisible icon over each dot reserves its space, and this layer sits
+  // above the basemap labels, so it wins collisions: basemap names never cover a station dot.
+  const size = 14
+  map.addImage(STATION_ICON, { width: size, height: size, data: new Uint8Array(size * size * 4) })
+  map.addLayer({
+    id: 'station-label',
+    type: 'symbol',
+    source: STATIONS,
+    minzoom: 3,
+    layout: {
+      'icon-image': STATION_ICON,
+      'icon-allow-overlap': true,
+      'text-field': ['get', 'label'],
+      'text-font': ['Inter Medium'],
+      'text-size': ['interpolate', ['linear'], ['zoom'], 3, 11, 8, 13],
+      'text-variable-anchor': ['left', 'right', 'top', 'bottom'],
+      'text-radial-offset': 0.9,
+      'text-justify': 'auto',
+      'text-optional': true,
+    },
+    paint: {
+      'text-color': text,
+      'text-opacity': 0.9,
+      'text-halo-color': bg,
+      'text-halo-width': 1.4,
     },
   })
 }
 
 export function setTripData(map: MapLibreMap, trips: Trip[], stations: Map<string, Station>) {
-  map.getSource<GeoJSONSource>(TRIPS)?.setData(tripFeatures(trips, stations))
+  map.getSource<GeoJSONSource>(TRIPS)?.setData(legFeatures(trips, stations))
   map.getSource<GeoJSONSource>(STATIONS)?.setData(stationFeatures(trips, stations))
-}
-
-/** Dim every route except the selected one (null = all fully visible). */
-export function highlightTrip(map: MapLibreMap, tripId: number | null) {
-  const selected = tripId == null ? true : ['==', ['id'], tripId]
-  map.setPaintProperty('trip-core', 'line-opacity', ['case', selected, 1, 0.3])
-  map.setPaintProperty('trip-glow', 'line-opacity', ['case', selected, 0.4, 0.1])
-}
-
-/** Fly the globe so the whole route is visible (map padding already reserves header/sheet space). */
-export function flyToTrip(map: MapLibreMap, path: LonLat[]) {
-  const bounds = new maplibregl.LngLatBounds(path[0], path[0])
-  for (const p of path) bounds.extend(p)
-  map.fitBounds(bounds, {
-    padding: { top: 48, bottom: 48, left: 48, right: 48 },
-    maxZoom: 7,
-    duration: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 2200,
-    essential: false,
-  })
 }

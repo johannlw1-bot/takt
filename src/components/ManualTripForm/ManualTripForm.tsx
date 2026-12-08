@@ -1,0 +1,63 @@
+import { useState, type FormEvent } from 'react'
+import type { GeocodeMatch } from '../../api/transitous'
+import { useI18n } from '../../i18n/context'
+import { buildManualTrip } from '../../lib/manualTrip'
+import type { Station, TransportMode, Trip } from '../../types/transit'
+import { ModePicker } from '../ModePicker/ModePicker'
+import { StationSearch } from '../StationSearch/StationSearch'
+
+interface ManualTripFormProps {
+  initial: { from: GeocodeMatch | null; to: GeocodeMatch | null; date: string; time: string }
+  onSave: (trip: Trip, stations: Station[]) => void
+}
+
+/** Fallback when no connection is found: stations, mode and times entered by hand. */
+export function ManualTripForm({ initial, onSave }: ManualTripFormProps) {
+  const { t } = useI18n()
+  const [from, setFrom] = useState(initial.from)
+  const [to, setTo] = useState(initial.to)
+  const [mode, setMode] = useState<TransportMode>('regional')
+  const [date, setDate] = useState(initial.date)
+  const [departureTime, setDepartureTime] = useState(initial.time)
+  const [arrivalTime, setArrivalTime] = useState('')
+  const [line, setLine] = useState('')
+  const ready = Boolean(from && to && date && departureTime)
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault()
+    if (!from || !to) return
+    const { trip, stations } = buildManualTrip({ from, to, mode, date, departureTime, arrivalTime, line })
+    onSave(trip, stations)
+  }
+
+  return (
+    <form className="add-trip__form" onSubmit={submit}>
+      <StationSearch label={t('add.from')} value={from} onChange={setFrom} />
+      <StationSearch label={t('add.to')} value={to} onChange={setTo} />
+      <ModePicker value={mode} onChange={setMode} />
+      <label className="field">
+        <span className="field-label">{t('add.date')}</span>
+        <input className="field-input" type="date" required value={date} onChange={(e) => setDate(e.target.value)} />
+      </label>
+      <div className="add-trip__row">
+        <label className="field">
+          <span className="field-label">{t('add.time')}</span>
+          <input className="field-input" type="time" required value={departureTime} onChange={(e) => setDepartureTime(e.target.value)} />
+        </label>
+        <label className="field">
+          <span className="field-label">{t('add.arrivalTime')}</span>
+          <input className="field-input" type="time" value={arrivalTime} onChange={(e) => setArrivalTime(e.target.value)} />
+        </label>
+      </div>
+      <label className="field">
+        <span className="field-label">{t('add.line')}</span>
+        <input className="field-input" type="text" value={line} onChange={(e) => setLine(e.target.value)} />
+      </label>
+      <div className="add-trip__footer">
+        <button type="submit" className="btn btn--primary" disabled={!ready}>
+          {t('add.save')}
+        </button>
+      </div>
+    </form>
+  )
+}

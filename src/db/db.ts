@@ -11,3 +11,21 @@ db.version(1).stores({
   trips: '++id, mode, departure, originId, destinationId',
   stations: 'id, name',
 })
+
+// v2: trips carry legs with geometry; stations carry country/city/tz.
+db.version(2).stores({
+  trips: '++id, mode, departure, originId, destinationId, createdAt',
+  stations: 'id, name, country',
+})
+
+/** Save a trip and the stations it references in one transaction. Returns the new trip id. */
+export function saveTrip(trip: Trip, stations: Station[]): Promise<number> {
+  return db.transaction('rw', db.trips, db.stations, async () => {
+    await db.stations.bulkPut(stations)
+    return (await db.trips.add(trip)) as number
+  })
+}
+
+export function deleteTrip(id: number): Promise<void> {
+  return db.trips.delete(id)
+}

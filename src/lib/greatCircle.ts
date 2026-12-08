@@ -1,4 +1,5 @@
-export type LonLat = [number, number]
+import type { LonLat } from '../types/transit'
+export type { LonLat }
 
 const toRad = (d: number) => (d * Math.PI) / 180
 const toDeg = (r: number) => (r * 180) / Math.PI

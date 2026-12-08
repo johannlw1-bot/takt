@@ -6,7 +6,16 @@ takt is a mobile-first, offline-first Progressive Web App — inspired by Flight
 buses, trams, metros, ferries and cable cars. Every trip you log lives on your device and is drawn on
 a dark, glowing globe in the color of its transport mode.
 
-> Status: early skeleton. No features yet.
+> Status: early. You can search connections worldwide, log trips and see them on the globe.
+
+## Features
+
+- **Add trips** by searching stops worldwide and picking your connection from a departure board
+  (via Transitous), or enter a trip manually.
+- **Real routes**: the actual track geometry of every leg is stored locally, so routes stay visible
+  offline. Distances are measured along the track.
+- **Globe** with glowing routes in transport-mode colors, stations sized by visits.
+- **Offline-first**: the app starts and shows all saved trips without a network connection.
 
 ## Principles
 
@@ -48,8 +57,11 @@ The UI is available in English and German (detected from the browser language).
 - **Map data** © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available
   under the Open Database License (ODbL).
 - **Map tiles** by [OpenFreeMap](https://openfreemap.org/) (OpenMapTiles schema).
-- **Transit data / routing** via [Transitous](https://transitous.org/), a community-run public
-  transport routing service built on open data from many transit agencies and feed publishers.
+- **Transit data / routing** via [Transitous](https://transitous.org/) ([sources](https://transitous.org/sources/)),
+  a community-run public transport routing service built on open data from many transit agencies and
+  feed publishers. takt follows the [Transitous usage policy](https://transitous.org/api/): requests
+  only on user action (debounced, cached), non-commercial, open source.
+  Consider [donating to Transitous](https://transitous.org/donate/).
 
 ## License
 

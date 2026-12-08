@@ -1,6 +1,6 @@
 .trip-sheet__header {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
 }
@@ -12,7 +12,7 @@
 }
 
 .trip-sheet__summary {
-  margin: 0;
+  margin: 2px 0 0;
   font-size: 0.8125rem;
   color: var(--color-text-muted);
 }
@@ -20,6 +20,15 @@
 .trip-sheet__summary span {
   font-family: var(--font-board);
   color: var(--color-text);
+}
+
+.trip-sheet__hint {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px dashed color-mix(in srgb, var(--color-accent) 50%, transparent);
+  border-radius: var(--radius-md);
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
 }
 
 .trip-sheet__list {
@@ -31,7 +40,11 @@
   list-style: none;
 }
 
-.trip-sheet__empty {
-  color: var(--color-text-muted);
-  text-align: center;
+.trip-sheet__actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.trip-sheet__delete {
+  color: var(--color-danger);
 }

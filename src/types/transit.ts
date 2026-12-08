@@ -14,27 +14,53 @@ export type TransportMode = (typeof TRANSPORT_MODES)[number]
 /** CSS variable name holding the color for a mode, e.g. `var(--mode-tram)`. */
 export const modeColorVar = (mode: TransportMode) => `var(--mode-${mode})`
 
+export type LonLat = [number, number]
+
 export interface Station {
   id: string
   name: string
-  /** Short code shown in Departure Mono, e.g. "WIEN HBF" or "VIE". */
+  /** Short code shown in Departure Mono, e.g. "NYP". Derived from the name when missing. */
   code?: string
+  /** City / locality the station belongs to, used for map labels. */
+  city?: string
+  /** ISO 3166-1 alpha-2 country code, e.g. "AT". */
+  country?: string
+  /** IANA time zone, e.g. "Europe/Vienna". Times are displayed in station-local time. */
+  tz?: string
   lat: number
   lon: number
+}
+
+/** One vehicle ride within a trip. */
+export interface Leg {
+  mode: TransportMode
+  line?: string
+  headsign?: string
+  operator?: string
+  fromId: string
+  toId: string
+  /** ISO 8601 timestamps (UTC or with offset). */
+  departure: string
+  arrival?: string
+  /** Real track geometry as [lon, lat] pairs. Missing → drawn as a dashed great-circle arc. */
+  geometry?: LonLat[]
+  distanceKm?: number
 }
 
 export interface Trip {
   /** Auto-incremented by Dexie. */
   id?: number
+  /** Dominant mode (longest leg), used for the ticket color. */
   mode: TransportMode
+  /** Line label for the ticket, e.g. "RJ 659" or "S1 › RJX 636". */
   line?: string
   originId: string
   destinationId: string
-  /** ISO 8601 timestamps. */
   departure: string
   arrival?: string
   distanceKm?: number
-  /** Route geometry as [lon, lat] pairs. */
-  path?: [number, number][]
+  transfers?: number
+  legs: Leg[]
+  source: 'transitous' | 'manual' | 'demo'
   createdAt: string
 }

@@ -58,15 +58,23 @@ Both fonts are bundled locally (via Fontsource) so the app renders correctly off
 
 ## Map / globe
 
-- **Dark globe** (MapLibre globe projection) with a **subtle atmosphere** — a soft halo, not a
-  glowing sci-fi sphere.
+- **Dark globe** (MapLibre globe projection) with a **subtle atmosphere** — a soft blue rim light,
+  not a glowing sci-fi sphere.
+- **The globe fills the free area** between header and collapsed sheet, overflowing it slightly
+  (Flighty-style). The start view frames all trips: a fitted close-up when they are close together,
+  otherwise the filling globe centered on them (never on a pole).
 - **Hardly any labels.** No street names, no POIs. At most country/city names at low contrast,
   only when zoomed in.
 - **Routes glow** in their transport mode color (a wide, blurred, low-opacity line under a thin
-  sharp line).
+  sharp line). Each leg of a trip has its own mode color. Glow and line keep a minimum width, so even
+  a short route reads as a glowing line from far away.
+- **Real track geometry** where known (Transitous `legGeometry`). Without it the route is a
+  **dashed great-circle arc** — honest about being approximate.
 - **Older trips are thinner** (and slightly less opaque); recent trips stand out.
 - **Stations are dots**, **larger the more often visited**. Dots use `--color-text` with a thin
-  `--color-bg` outline.
+  `--color-bg` outline, and stay small when zoomed far out.
+- **Every city in a trip is labeled** (Inter Medium, `--color-text`, once per city, next to the dot).
+  These labels win collisions: basemap names never cover a station dot.
 
 ## Components
 
@@ -80,6 +88,22 @@ cut-outs and a dashed tear line between the main part and the stub).
 - Stub: mode color stripe, line number, distance, duration.
 - No more than three levels of text hierarchy per ticket.
 
+### Departure board (connections)
+
+Connection results look like a station departure board: rows on `--color-land` separated by dashed
+rules, departure time large in Departure Mono and `--color-accent`, arrival below in muted text,
+line numbers as small plates in the mode color, duration and changes on the right.
+
+### Primary action ("Add trip")
+
+A platform-yellow (`--color-accent`) plate with notched ticket edges, label in Departure Mono
+uppercase. Only one per screen.
+
+### Example content
+
+Demo data carries a rotated "Example" stamp in `--color-accent` and a dashed hint box, and disappears
+as soon as real data exists.
+
 ### General
 
 - Small, focused components. One component, one job.
@@ -90,6 +114,7 @@ cut-outs and a dashed tear line between the main part and the stub).
 
 Subtle and purposeful. Always honor `prefers-reduced-motion: reduce` (disable all of the below).
 
-- **Globe rotates slowly on start**, stops on first user interaction.
-- **New route draws itself** along its path when a trip is added.
+- **Globe turns into place on start**: it begins rotated ~70° and eases to the start view (3 s).
+- **New route draws itself** along its path when a trip is added, leg after leg, after the camera
+  has flown there.
 - UI transitions: 150–250 ms, ease-out. No bouncing, no parallax.

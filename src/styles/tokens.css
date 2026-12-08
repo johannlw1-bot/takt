@@ -6,6 +6,9 @@
   --color-text: #f2f4f8;
   --color-text-muted: #8a93a8;
   --color-accent: #ffc93c;
+  /* Derived */
+  --color-border: color-mix(in srgb, var(--color-text-muted) 30%, transparent);
+  --color-danger: var(--mode-long-distance);
 
   /* Transport modes */
   --mode-long-distance: #ff5a5f;
