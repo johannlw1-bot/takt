@@ -111,6 +111,13 @@ describe('searchStops', () => {
     expect(r.failed).toEqual(['transitous'])
   })
 
+  it('skips a source that is too slow', async () => {
+    const slow: StopSearchProvider = { source: 'osm', search: () => new Promise(() => {}) }
+    const r = await searchStops('cais', { language: 'de' }, undefined, [provider('transitous', [a]), slow], 20)
+    expect(r.stops.map((s) => s.id)).toEqual(['a'])
+    expect(r.failed).toEqual(['osm'])
+  })
+
   it('fails only when every source fails', async () => {
     await expect(searchStops('cais', { language: 'de' }, undefined, [provider('transitous', new Error('x')), provider('osm', new Error('y'))])).rejects.toThrow('x')
   })

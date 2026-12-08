@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { placeParam } from '../../api/transitous'
 import { saveTrip } from '../../db/db'
 import { useConnections } from '../../hooks/useConnections'
 import { useI18n } from '../../i18n/context'
@@ -32,7 +31,7 @@ interface AddTripPanelProps {
 export function AddTripPanel({ mode, onClose, onSaved }: AddTripPanelProps) {
   const { t } = useI18n()
   const [step, setStep] = useState<Step>('query')
-  const [query, setQuery] = useState<RouteQuery>(() => ({ from: null, to: null, ...nowLocal() }))
+  const [query, setQuery] = useState<RouteQuery>(() => ({ from: null, to: null, arriveBy: false, ...nowLocal() }))
   const [selected, setSelected] = useState<number | null>(null)
   const connections = useConnections()
 
@@ -40,11 +39,9 @@ export function AddTripPanel({ mode, onClose, onSaved }: AddTripPanelProps) {
     if (!query.from || !query.to) return
     setSelected(null)
     setStep('connections')
-    connections.search({
-      fromId: placeParam(query.from),
-      toId: placeParam(query.to),
-      time: zonedToUtcIso(query.date, query.time, query.from.tz),
-    })
+    // The time is wall-clock time at the station it refers to: departure → origin, arrival → destination.
+    const tz = query.arriveBy ? query.to.tz : query.from.tz
+    connections.search({ from: query.from, to: query.to, time: zonedToUtcIso(query.date, query.time, tz), arriveBy: query.arriveBy })
   }
 
   const [savingManual, setSavingManual] = useState(false)
@@ -99,8 +96,12 @@ export function AddTripPanel({ mode, onClose, onSaved }: AddTripPanelProps) {
         {step === 'connections' && (
           <ConnectionsStep
             {...connections}
+            date={query.date}
+            tz={(query.arriveBy ? query.to : query.from)?.tz}
+            arriveBy={query.arriveBy}
             selected={selected}
             onSelect={setSelected}
+            onEarlier={() => void connections.loadEarlier()}
             onLater={() => void connections.loadLater()}
             onSave={saveConnection}
             onManual={() => setStep('manual')}

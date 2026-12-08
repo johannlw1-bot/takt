@@ -1,6 +1,7 @@
 import type { FormEvent } from 'react'
-import type { StopCandidate } from '../../providers/types'
 import { useI18n } from '../../i18n/context'
+import type { StopCandidate } from '../../providers/types'
+import { SegmentedControl } from '../SegmentedControl/SegmentedControl'
 import { StationSearch } from '../StationSearch/StationSearch'
 
 export interface RouteQuery {
@@ -8,6 +9,8 @@ export interface RouteQuery {
   to: StopCandidate | null
   date: string
   time: string
+  /** The time is when you arrive ("Ankunft um"), not when you leave ("Abfahrt um"). */
+  arriveBy: boolean
 }
 
 interface RouteQueryFormProps {
@@ -18,7 +21,7 @@ interface RouteQueryFormProps {
   busy: boolean
 }
 
-/** Step 1: from, to, date and approximate departure time. */
+/** Step 1: from, to, date, and the time you leave or arrive. */
 export function RouteQueryForm({ value, onChange, onSubmit, onManual, busy }: RouteQueryFormProps) {
   const { t } = useI18n()
   const set = (patch: Partial<RouteQuery>) => onChange({ ...value, ...patch })
@@ -33,13 +36,22 @@ export function RouteQueryForm({ value, onChange, onSubmit, onManual, busy }: Ro
     <form className="add-trip__form" onSubmit={submit}>
       <StationSearch label={t('add.from')} value={value.from} onChange={(from) => set({ from })} />
       <StationSearch label={t('add.to')} value={value.to} onChange={(to) => set({ to })} />
+      <SegmentedControl
+        label={t('add.timeKind')}
+        value={value.arriveBy ? 'arrive' : 'depart'}
+        options={[
+          { value: 'depart', label: t('add.departAt') },
+          { value: 'arrive', label: t('add.arriveAt') },
+        ]}
+        onChange={(kind) => set({ arriveBy: kind === 'arrive' })}
+      />
       <div className="add-trip__row">
         <label className="field">
           <span className="field-label">{t('add.date')}</span>
           <input className="field-input" type="date" required value={value.date} onChange={(e) => set({ date: e.target.value })} />
         </label>
         <label className="field">
-          <span className="field-label">{t('add.time')}</span>
+          <span className="field-label">{value.arriveBy ? t('add.arriveAt') : t('add.departAt')}</span>
           <input className="field-input" type="time" required value={value.time} onChange={(e) => set({ time: e.target.value })} />
         </label>
       </div>

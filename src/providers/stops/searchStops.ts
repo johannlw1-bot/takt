@@ -6,6 +6,18 @@ import type { StopCandidate, StopSearchContext, StopSearchProvider } from '../ty
 export const STOP_PROVIDERS: StopSearchProvider[] = [transitousStops, photonStops]
 
 const MAX_RESULTS = 8
+/** A source that takes longer than this is skipped for this query (the others still answer). */
+export const SOURCE_TIMEOUT_MS = 6000
+
+function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error(`timeout after ${ms} ms`)), ms)
+    promise.then(
+      (v) => (clearTimeout(timer), resolve(v)),
+      (e) => (clearTimeout(timer), reject(e)),
+    )
+  })
+}
 
 export interface StopSearchResult {
   stops: StopCandidate[]
@@ -22,8 +34,9 @@ export async function searchStops(
   ctx: StopSearchContext,
   signal?: AbortSignal,
   providers: StopSearchProvider[] = STOP_PROVIDERS,
+  timeoutMs = SOURCE_TIMEOUT_MS,
 ): Promise<StopSearchResult> {
-  const settled = await Promise.allSettled(providers.map((p) => p.search(text, ctx, signal)))
+  const settled = await Promise.allSettled(providers.map((p) => withTimeout(p.search(text, ctx, signal), timeoutMs)))
   const lists = settled.flatMap((r) => (r.status === 'fulfilled' ? [r.value] : []))
   const failed = providers.filter((_, i) => settled[i].status === 'rejected').map((p) => p.source)
   if (lists.length === 0) throw (settled[0] as PromiseRejectedResult).reason

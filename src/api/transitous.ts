@@ -46,6 +46,7 @@ export interface MotisItinerary {
 
 export interface MotisPlan {
   itineraries: MotisItinerary[]
+  previousPageCursor?: string
   nextPageCursor?: string
 }
 
@@ -87,10 +88,12 @@ export interface PlanQuery {
   maxTransfers?: number
   /** Seconds after `time` to search in (MOTIS default: 2 h). */
   searchWindow?: number
+  /** `time` is the latest arrival instead of the earliest departure. */
+  arriveBy?: boolean
 }
 
 /** Public transport connections between two stops, departing around `time`. */
-export function planTrip({ fromId, toId, time, pageCursor, maxTransfers, searchWindow }: PlanQuery, signal?: AbortSignal) {
+export function planTrip({ fromId, toId, time, pageCursor, maxTransfers, searchWindow, arriveBy }: PlanQuery, signal?: AbortSignal) {
   const params = new URLSearchParams({
     fromPlace: fromId,
     toPlace: toId,
@@ -102,6 +105,7 @@ export function planTrip({ fromId, toId, time, pageCursor, maxTransfers, searchW
   if (pageCursor) params.set('pageCursor', pageCursor)
   if (maxTransfers != null) params.set('maxTransfers', String(maxTransfers))
   if (searchWindow != null) params.set('searchWindow', String(searchWindow))
+  if (arriveBy) params.set('arriveBy', 'true')
   return cachedGet<MotisPlan>(`${BASE}/v5/plan?${params}`, signal)
 }
 

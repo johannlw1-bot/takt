@@ -1,46 +1,67 @@
 import type { MotisItinerary } from '../../api/transitous'
 import type { ConnectionStatus } from '../../hooks/useConnections'
 import { useI18n } from '../../i18n/context'
+import { dayMonthYear } from '../../lib/format'
 import { ConnectionBoard } from '../ConnectionBoard/ConnectionBoard'
+import { NoConnections } from './NoConnections'
 
 interface ConnectionsStepProps {
   itineraries: MotisItinerary[]
   status: ConnectionStatus
-  hasMore: boolean
+  earlier?: string
+  later?: string
+  window?: { from: string; to: string }
+  /** Asked-for day and time zone: connections on other days show their date. */
+  date: string
+  tz?: string
+  arriveBy: boolean
   selected: number | null
   onSelect: (index: number) => void
+  onEarlier: () => void
   onLater: () => void
   onSave: () => void
   onManual: () => void
 }
 
-/** Step 2: pick the connection you took. */
+/** Step 2: pick the connection you took, or enter the trip yourself. */
 export function ConnectionsStep(props: ConnectionsStepProps) {
-  const { itineraries, status, hasMore, selected, onSelect, onLater, onSave, onManual } = props
-  const { t } = useI18n()
+  const { itineraries, status, earlier, later, window, date, tz, arriveBy, selected, onSelect, onEarlier, onLater, onSave, onManual } = props
+  const { t, locale } = useI18n()
   const loading = status === 'loading'
+  const empty = status === 'none' || status === 'outside-window'
 
   return (
     <div className="add-trip__form">
-      <h3 className="add-trip__subtitle">{t('add.connections')}</h3>
-      {itineraries.length > 0 && <ConnectionBoard itineraries={itineraries} selected={selected} onSelect={onSelect} />}
+      <h3 className="add-trip__subtitle">
+        {t(arriveBy ? 'add.arrivalsOn' : 'add.connectionsOn').replace('{date}', dayMonthYear(`${date}T12:00:00Z`, locale, 'UTC'))}
+      </h3>
+      {earlier && itineraries.length > 0 && (
+        <button type="button" className="btn btn--ghost" onClick={onEarlier} disabled={loading}>
+          {t('add.earlier')}
+        </button>
+      )}
+      {itineraries.length > 0 && <ConnectionBoard itineraries={itineraries} selected={selected} onSelect={onSelect} date={date} tz={tz} arriveBy={arriveBy} />}
       {loading && <p className="add-trip__status">{t('add.searching')}</p>}
       {status === 'offline' && <p className="add-trip__status">{t('add.offline')}</p>}
       {status === 'error' && <p className="add-trip__status">{t('add.error')}</p>}
-      {status === 'done' && itineraries.length === 0 && <p className="add-trip__status">{t('add.noConnections')}</p>}
-      {hasMore && itineraries.length > 0 && !loading && (
-        <button type="button" className="btn btn--ghost" onClick={onLater}>
-          {t('add.later')}
+      {empty && <NoConnections window={status === 'outside-window' ? (window ?? { from: '', to: '' }) : undefined} date={date} onManual={onManual} />}
+      {later && itineraries.length > 0 && (
+        <button type="button" className="btn btn--ghost" onClick={onLater} disabled={loading}>
+          {t('add.laterShort')}
         </button>
       )}
-      <button type="button" className="btn btn--link" onClick={onManual}>
-        {t('add.manual')}
-      </button>
-      <div className="add-trip__footer">
-        <button type="button" className="btn btn--primary" disabled={selected == null} onClick={onSave}>
-          {t('add.save')}
+      {!empty && (
+        <button type="button" className="btn btn--link" onClick={onManual}>
+          {t('add.manual')}
         </button>
-      </div>
+      )}
+      {!empty && (
+        <div className="add-trip__footer">
+          <button type="button" className="btn btn--primary" disabled={selected == null} onClick={onSave}>
+            {t('add.save')}
+          </button>
+        </div>
+      )}
     </div>
   )
 }

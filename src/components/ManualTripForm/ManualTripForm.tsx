@@ -7,7 +7,7 @@ import { ModePicker } from '../ModePicker/ModePicker'
 import { StationSearch } from '../StationSearch/StationSearch'
 
 interface ManualTripFormProps {
-  initial: { from: StopCandidate | null; to: StopCandidate | null; date: string; time: string }
+  initial: { from: StopCandidate | null; to: StopCandidate | null; date: string; time: string; arriveBy?: boolean }
   onSave: (trip: Trip, stations: Station[]) => void
   /** Saving: looking for the matching connection. */
   busy?: boolean
@@ -20,8 +20,9 @@ export function ManualTripForm({ initial, onSave, busy }: ManualTripFormProps) {
   const [to, setTo] = useState(initial.to)
   const [mode, setMode] = useState<TransportMode>('train')
   const [date, setDate] = useState(initial.date)
-  const [departureTime, setDepartureTime] = useState(initial.time)
-  const [arrivalTime, setArrivalTime] = useState('')
+  // The searched time goes where it was meant: departure, or arrival for "Ankunft um".
+  const [departureTime, setDepartureTime] = useState(initial.arriveBy ? '' : initial.time)
+  const [arrivalTime, setArrivalTime] = useState(initial.arriveBy ? initial.time : '')
   const [line, setLine] = useState('')
   const ready = Boolean(from && to && date && departureTime)
 
@@ -43,7 +44,7 @@ export function ManualTripForm({ initial, onSave, busy }: ManualTripFormProps) {
       </label>
       <div className="add-trip__row">
         <label className="field">
-          <span className="field-label">{t('add.time')}</span>
+          <span className="field-label">{t('add.departAt')}</span>
           <input className="field-input" type="time" required value={departureTime} onChange={(e) => setDepartureTime(e.target.value)} />
         </label>
         <label className="field">
