@@ -222,3 +222,11 @@ all off by default (`src/settings/lab.ts`). "Fahrt abspielen": a play button nex
 the trip detail; the trip line fades to 25 %, the ridden part is drawn over it in the text color
 with a dot (text color, surface ring) under the labels, and a floating pill shows the clock and km.
 8 s, ease in and out, camera stays still; hidden with reduced motion.
+
+## Share image
+
+A trip as a 1080×1350 PNG (4:5, fits feeds and stories), drawn offline on a canvas in the current
+theme (`src/components/ShareCard/`): brand and date on top, the route on a `--map-land` panel (no
+tiles) with ringed end dots and their names on the side away from the line, line pills, "A → B" as
+large as fits, three key figures, attribution line at the bottom. Opened from the share button in
+the trip detail; the preview dialog offers the system share sheet or "Bild sichern".

@@ -63,7 +63,7 @@ Arbeite in kleinen, abgeschlossenen Schritten (max. ca. 45 min pro Aufgabe). Lie
 - [x] **CO₂-Bilanz**: pro Fahrt und gesamt gegenüber Auto (Faktoren mit Quelle in docs/ dokumentieren), im Detail, Passport und Profil.
 - [ ] **KlimaTicket-Rechner**: in den Einstellungen einschaltbar (Preis + Gültigkeitszeitraum eingeben). Vergleich mit geschätzten Einzelticketpreisen (Annahmen dokumentieren, klar als Schätzung kennzeichnen). Karte im Passport "Hat sich gelohnt?".
 - [ ] **Transitly Wrapped**: Jahresrückblick als 4–6 teilbare Story-Bilder (1080x1920, im Stein-Look, offline per Canvas erzeugt), Teilen über Web Share API bzw. Download.
-- [ ] **Teilbare Fahrt-Karte**: einzelne Fahrt als schönes Bild (Karte + Linie + Eckdaten) teilen.
+- [x] **Teilbare Fahrt-Karte**: einzelne Fahrt als schönes Bild (Karte + Linie + Eckdaten) teilen.
 
 ### P2 – Qualität
 - [ ] Performance: Startzeit, Bundle-Größe (MapLibre lazy laden), flüssiges Scrollen.

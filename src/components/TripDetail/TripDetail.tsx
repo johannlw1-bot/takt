@@ -6,6 +6,7 @@ import type { Station, Trip } from '../../types/transit'
 import { ConfirmDialog } from '../ConfirmDialog/ConfirmDialog'
 import { Icon } from '../Icon/Icon'
 import type { StopPick } from '../TripMap/TripMap'
+import { ShareCard } from '../ShareCard/ShareCard'
 import { TripReplay } from '../TripReplay/TripReplay'
 import { TripSheet } from '../TripSheet/TripSheet'
 import { StopCallout } from './StopCallout'
@@ -32,6 +33,7 @@ export function TripDetail({ trips, stations, tripId, onBack, backLabel, onDelet
   const [picked, setPicked] = useState<StopPick | null>(null)
   const [map, setMap] = useState<MapLibreMap | null>(null)
   const replayOn = useLab('replay')
+  const [sharing, setSharing] = useState(false)
   const trip = trips.find((tr) => tr.id === tripId)
   const pickedStop = picked && trip?.legs[picked.leg]?.stops?.[picked.stop]
   return (
@@ -53,6 +55,11 @@ export function TripDetail({ trips, stations, tripId, onBack, backLabel, onDelet
         </button>
         <div className="trip-detail__actions">
           {replayOn && trip && <TripReplay map={map} trip={trip} stations={stations} />}
+          {trip && (
+            <button type="button" className="icon-btn trip-detail__button" onClick={() => setSharing(true)} aria-label={t('share.open')} title={t('share.open')}>
+              <Icon name="share" />
+            </button>
+          )}
           {onDelete && (
             <button type="button" className="icon-btn trip-detail__button" onClick={() => setConfirming(true)} aria-label={t('ticket.delete')} title={t('ticket.delete')}>
               <Icon name="trash" />
@@ -62,6 +69,7 @@ export function TripDetail({ trips, stations, tripId, onBack, backLabel, onDelet
       </div>
       {pickedStop && <StopCallout stop={pickedStop} tz={stations.get(trip.originId)?.tz} onClose={() => setPicked(null)} />}
       {trip && <TripSheet trip={trip} stations={stations} peekHeight={SHEET_PEEK} />}
+      {sharing && trip && <ShareCard trip={trip} stations={stations} onClose={() => setSharing(false)} />}
       <ConfirmDialog
         open={confirming}
         title={t('delete.title')}

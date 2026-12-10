@@ -122,3 +122,15 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   mit. Kamera bleibt ruhig; bei „Bewegung reduzieren“ ausgeblendet. Stop stellt alles wieder her.
 - **Tests:** `replay.test.ts` (Position nach Distanz, Teilstrecke, Easing). Im Browser durchgeklickt, hell + dunkel.
 - **Screenshots:** `docs/screenshots/nachtschicht/lab-{light,dark}.png`, `replay-{mid,end}-{light,dark}.png`
+
+### 01:00 – P1: Teilbare Fahrt-Karte
+- **Was:** Teilen-Knopf in der Fahrtansicht → Vorschau → „Teilen“ (System-Teilen mit Bilddatei) bzw. „Bild sichern“
+  (Download, wo Dateien-Teilen fehlt). Das Bild (1080×1350) wird offline per Canvas gezeichnet: Strecke auf ruhiger
+  Fläche, Endpunkte mit Namen, Linien-Pillen, „A → B“, km/Dauer/CO₂, Quellenzeile. Farben aus den Tokens, hell/dunkel
+  folgt der App. Ohne Kartenkacheln – dadurch offline und ohne Lizenzfragen für Kachelbilder.
+- **Nebenbei:** Eckdaten einer Fahrt (`src/lib/tripFigures.ts`) zentral, damit Bild und Fahrtansicht gleich rechnen.
+  Grundlage für „Wrapped“ (Canvas-Zeichnen, Teilen/Sichern).
+- **Tests:** `shareCard.test.ts` (Einpassen, Norden oben, Ausdünnen, Dateiname). Bild in beiden Themen und für
+  Zug-Track + manuelle Fahrt (gestrichelt) angesehen.
+- **Screenshots:** `docs/screenshots/nachtschicht/share-{dialog,image-train,image-manual}-{light,dark}.png`
+- **Nicht testbar hier:** das echte Teilen-Menü auf dem Handy (headless). Bitte am iPhone einmal ausprobieren.
