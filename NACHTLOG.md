@@ -179,3 +179,14 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Tests:** `wrapped.test.ts` (Kalenderjahr in Ortszeit, Demo-Fahrten, Fahrtyp, Lieblingslinie), `fitTracks`. Alle
   zehn Bilder (5 × hell/dunkel) angesehen.
 - **Screenshots:** `docs/screenshots/nachtschicht/wrapped-{button,dialog}-{light,dark}.png`, `wrapped-1…5-{light,dark}.png`
+
+### 00:25 – Eigene Idee: Duplikat-Warnung (IDEEN Nr. 53)
+- **Was:** Beim Speichern prüft die App, ob dieselbe Fahrt schon da ist (Abfahrt ±5 min, Start und Ziel gleich oder
+  ≤ 500 m auseinander – also auch, wenn derselbe Halt einmal aus Transitous und einmal aus OSM kommt). Dann fragt sie
+  „Schon gespeichert? … Trotzdem noch einmal speichern?“ statt still doppelt zu speichern. Abbrechen lässt das
+  Formular stehen. Gilt für Verbindungen und manuelle Fahrten; offline genauso.
+- **Technik:** `src/lib/duplicates.ts` (rein, getestet), Hook `useDuplicateGuard`; `ConfirmDialog` kann jetzt auch
+  einen neutralen statt roten Bestätigungsknopf.
+- **Tests:** `duplicates.test.ts` (andere Quelle, andere Zeitzonen-Schreibweise, Rückfahrt, Demo). Im Browser offline
+  durchgeklickt: Dialog erscheint, „Trotzdem speichern“ speichert (2 → 3 Fahrten).
+- **Screenshot:** `docs/screenshots/nachtschicht/duplicate-{light,dark}.png`
