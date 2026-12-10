@@ -24,7 +24,7 @@ Umgesetzte Ideen werden mit ✅ und Commit markiert. 🧪 = gehört ins Labor.
 
 ### Karte & Bewegung
 13. ✅ **Fahrt abspielen** – Kamera fliegt die echte Strecke ab, ein Punkt zieht die Linie, Uhr läuft im Zeitraffer mit (reduzierte Bewegung: aus). Lust 5 · M · mittel
-14. **Netz-Schattenriss** – alle eigenen Strecken als reine Linienzeichnung ohne Karte, wie ein U-Bahn-Plan aus dem eigenen Leben; als Bild teilbar. Lust 5 · M · niedrig
+14. ✅ **Netz-Schattenriss** – alle eigenen Strecken als reine Linienzeichnung ohne Karte, wie ein U-Bahn-Plan aus dem eigenen Leben; als Bild teilbar. Lust 5 · M · niedrig
 15. **Tag/Nacht-Linie** – Fahrten, die durch die Nacht gingen, auf der Karte gestrichelt-fein statt durchgezogen. Lust 2 · S · mittel (Design)
 16. **Höhenprofil** – bei Bergbahnen/Alpenstrecken ein feines Höhenprofil aus vorhandenen Daten (offline nicht möglich ohne DEM → nur wenn Quelle frei). Lust 3 · L · mittel
 
@@ -37,7 +37,7 @@ Umgesetzte Ideen werden mit ✅ und Commit markiert. 🧪 = gehört ins Labor.
 
 ### Teilen
 22. ✅ **Fahrt-Karte als Bild** (Backlog P1) – Linie + Eckdaten auf Stein-Papier, 1080×1350. Lust 5 · M · niedrig
-23. **Wrapped** (Backlog P1) – Jahresrückblick als Story-Bilder. Lust 5 · L · niedrig
+23. ✅ **Wrapped** (Backlog P1) – Jahresrückblick als Story-Bilder. Lust 5 · L · niedrig
 24. **Postkarte** – Rückseite mit Briefmarke (der Bahnhofs-Stempel), Vorderseite Netz-Schattenriss; Teilen als Bild. Lust 4 · M · niedrig
 
 ### Klug & nützlich

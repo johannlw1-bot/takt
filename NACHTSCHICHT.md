@@ -62,7 +62,7 @@ Arbeite in kleinen, abgeschlossenen Schritten (max. ca. 45 min pro Aufgabe). Lie
 - [x] **Linien sammeln**: Netze mit Linienlisten (Start: Wiener U-Bahn aus der vorhandenen Datei, Wiener Straßenbahn, Grazer Tram, S-Bahn Kärnten). Fortschritt pro Netz, eigene Ansicht im Profil. Datenstruktur so, dass neue Netze nur eine Datei sind.
 - [x] **CO₂-Bilanz**: pro Fahrt und gesamt gegenüber Auto (Faktoren mit Quelle in docs/ dokumentieren), im Detail, Passport und Profil.
 - [x] **KlimaTicket-Rechner**: in den Einstellungen einschaltbar (Preis + Gültigkeitszeitraum eingeben). Vergleich mit geschätzten Einzelticketpreisen (Annahmen dokumentieren, klar als Schätzung kennzeichnen). Karte im Passport "Hat sich gelohnt?".
-- [ ] **Transitly Wrapped**: Jahresrückblick als 4–6 teilbare Story-Bilder (1080x1920, im Stein-Look, offline per Canvas erzeugt), Teilen über Web Share API bzw. Download.
+- [x] **Transitly Wrapped**: Jahresrückblick als 4–6 teilbare Story-Bilder (1080x1920, im Stein-Look, offline per Canvas erzeugt), Teilen über Web Share API bzw. Download.
 - [x] **Teilbare Fahrt-Karte**: einzelne Fahrt als schönes Bild (Karte + Linie + Eckdaten) teilen.
 
 ### P2 – Qualität

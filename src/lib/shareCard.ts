@@ -59,3 +59,15 @@ export function shareFileName(from: string, to: string, isoDate: string): string
       .replace(/^-|-$/g, '')
   return `transitly-${[slug(from), slug(to)].filter(Boolean).join('-')}-${isoDate.slice(0, 10)}.png`
 }
+
+/** Fit several tracks into one box with one shared projection (e.g. all trips of a year). */
+export function fitTracks(tracks: LonLat[][], box: Box): [number, number][][] {
+  const all = fitTrack(tracks.flat(), box)
+  const out: [number, number][][] = []
+  let i = 0
+  for (const track of tracks) {
+    out.push(all.slice(i, i + track.length))
+    i += track.length
+  }
+  return out
+}

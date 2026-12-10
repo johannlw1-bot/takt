@@ -242,3 +242,13 @@ semibold sentence, then ticket price (muted) and estimated single tickets (text 
 Profile → "Erste Male": one card, a list of first times (first trip, first ride per mode, first
 time per country), oldest first. Each row: a 36 px `--color-surface-2` circle with the line icon,
 title (semibold) and "place · date" (muted); a 1 px `--color-border` rule links the circles.
+
+## Year in review ("Wrapped")
+
+Five 1080×1920 story images per year, drawn offline (`src/components/Wrapped/`), current theme:
+brand left and year right on top of each; 1 cover (year at 300 px, title, "trips · km", the year's
+network as a muted silhouette), 2 map (all tracks on a `--map-land` panel), 3 numbers (four big
+figures, labels muted below), 4 favourites (line pill, route, stop; labels muted above), 5 rhythm
+(rider type, the day clock as a ring, favourite weekday). Attribution on every image with route
+data. Opened from "Dein 2026 als Story" under the passport hero; the dialog shows the images to
+swipe (scroll snap) with "Alle teilen" / "Bilder sichern".

@@ -1,4 +1,5 @@
 import { fitTrack, thin } from '../../lib/shareCard'
+import { clamp, dot, fit, loadFonts, roundRect, stroke } from './canvas'
 import { readTokens } from '../../lib/tokens'
 import type { Theme } from '../../settings/useTheme'
 import type { LonLat, TransportMode } from '../../types/transit'
@@ -30,8 +31,7 @@ export async function drawShareCard(canvas: HTMLCanvasElement, content: ShareCar
   const modes = [...new Set(content.lines.map((l) => `--mode-${l.mode}`))]
   const c = readTokens(['--color-surface', '--color-surface-2', '--color-text', '--color-text-muted', '--map-land', '--font-ui', ...modes], theme)
   const font = c['--font-ui']
-  // Canvas only uses a web font once it's loaded.
-  await Promise.all([400, 600].map((w) => document.fonts?.load(`${w} 40px ${font}`).catch(() => undefined)))
+  await loadFonts(font)
 
   canvas.width = CARD_WIDTH
   canvas.height = CARD_HEIGHT
@@ -127,33 +127,3 @@ export async function drawShareCard(canvas: HTMLCanvasElement, content: ShareCar
   set(400, 22, c['--color-text-muted'])
   ctx.fillText(fit(ctx, content.attribution, CARD_WIDTH - 2 * PAD), PAD, CARD_HEIGHT - 48)
 }
-
-function stroke(ctx: CanvasRenderingContext2D, px: [number, number][], color: string, width: number) {
-  ctx.strokeStyle = color
-  ctx.lineWidth = width
-  ctx.beginPath()
-  px.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)))
-  ctx.stroke()
-}
-
-function dot(ctx: CanvasRenderingContext2D, [x, y]: [number, number], r: number, color: string) {
-  ctx.fillStyle = color
-  ctx.beginPath()
-  ctx.arc(x, y, r, 0, Math.PI * 2)
-  ctx.fill()
-}
-
-function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
-  ctx.beginPath()
-  ctx.roundRect(x, y, w, h, r)
-}
-
-/** Shorten with "…" until the text fits. */
-function fit(ctx: CanvasRenderingContext2D, text: string, max: number): string {
-  if (ctx.measureText(text).width <= max) return text
-  let t = text
-  while (t.length > 1 && ctx.measureText(`${t}…`).width > max) t = t.slice(0, -1)
-  return `${t.trimEnd()}…`
-}
-
-const clamp = (v: number, min: number, max: number) => Math.min(Math.max(v, min), max)

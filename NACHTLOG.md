@@ -163,8 +163,19 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Tests:** `klimaTicket.test.ts` (Modi, Ausland, Zeitraum inkl. Mitternacht in Wiener Zeit, Jahresende). 114 grün.
 - **Screenshots:** `docs/screenshots/nachtschicht/klimaticket-{settings,card}-{light,dark}.png`
 
-### 00:20 – Eigene Idee: Erste Male (IDEEN Nr. 48)
+### 00:18 – Eigene Idee: Erste Male (IDEEN Nr. 48)
 - **Was:** Neue Profil-Sektion „Erste Male“: Zeitleiste mit der ersten Fahrt, dem ersten Mal je Verkehrsmittel und dem
   ersten Mal in jedem Land (Ort + Datum). Erscheint ab zwei Einträgen. Logik in `src/lib/firsts.ts`.
 - **Tests:** `firsts.test.ts` (Reihenfolge, Demo-Fahrten zählen nicht, erste Fahrt gleich ins Ausland). 117 grün.
 - **Screenshots:** `docs/screenshots/nachtschicht/firsts-{light,dark}.png`
+
+### 00:22 – P1: Transitly Wrapped (+ Idee 14 Netz-Schattenriss)
+- **Was:** Im Pass unter der großen Zahl „Dein 2026 als Story“ (gewähltes Jahr, bei „Gesamt“ das neueste). Öffnet fünf
+  Story-Bilder 1080×1920 zum Wischen: Titel mit Netz-Schattenriss des Jahres, Karte aller Strecken, Zahlen
+  (km, Zeit an Bord, Fahrten, CO₂), Lieblinge (Linie, Strecke, Halt), Rhythmus (Fahrtyp, Tageszeit-Uhr, liebster
+  Wochentag). „Alle teilen“ (System-Teilen mit allen Dateien) bzw. „Bilder sichern“. Offline per Canvas, hell/dunkel.
+- **Technik:** Daten in `src/lib/wrapped.ts`, Canvas-Helfer jetzt gemeinsam mit der Fahrt-Karte
+  (`ShareCard/canvas.ts`), gemeinsame Projektion für mehrere Strecken (`fitTracks`). Einzahl/Mehrzahl („1 Land“).
+- **Tests:** `wrapped.test.ts` (Kalenderjahr in Ortszeit, Demo-Fahrten, Fahrtyp, Lieblingslinie), `fitTracks`. Alle
+  zehn Bilder (5 × hell/dunkel) angesehen.
+- **Screenshots:** `docs/screenshots/nachtschicht/wrapped-{button,dialog}-{light,dark}.png`, `wrapped-1…5-{light,dark}.png`

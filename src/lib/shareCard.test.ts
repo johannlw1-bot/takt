@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fitTrack, shareFileName, thin } from './shareCard'
+import { fitTrack, fitTracks, shareFileName, thin } from './shareCard'
 
 const box = { x: 100, y: 200, width: 800, height: 400 }
 
@@ -20,6 +20,13 @@ describe('share card', () => {
     // Vienna (north-east) is right and higher up (smaller y) than Villach.
     expect(px[1][0]).toBeGreaterThan(px[0][0])
     expect(px[1][1]).toBeLessThan(px[0][1])
+  })
+
+  it('fits several tracks with one projection', () => {
+    const [a, b] = fitTracks([[[0, 0], [1, 0]], [[1, 0], [2, 0]]], box)
+    expect(a).toHaveLength(2)
+    expect(b[0]).toEqual(a[1]) // the shared point lands in the same place
+    expect(b[1][0]).toBeCloseTo(900)
   })
 
   it('puts a single point in the middle', () => {

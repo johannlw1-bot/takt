@@ -21,6 +21,7 @@ import { PassportHero } from '../PassportHero/PassportHero'
 import { PassportHighlights } from '../PassportHighlights/PassportHighlights'
 import { PeriodFilter } from '../PeriodFilter/PeriodFilter'
 import { TopLines } from '../TopLines/TopLines'
+import { WrappedButton } from '../Wrapped/WrappedButton'
 import { WeekdayChart } from '../WeekdayChart/WeekdayChart'
 import './Passport.css'
 
@@ -105,6 +106,7 @@ export function Passport({ trips, stations, visible, onOpenTrip, onAddTrip, onOp
           <>
             <PeriodFilter years={years} value={period} onChange={setPeriod} caption={period === 'all' ? sinceLabel : undefined} />
             <PassportHero summary={stats.summary} />
+            {years.length > 0 && <WrappedButton trips={real} stations={stationsById} year={period === 'all' ? years[0] : period} />}
             <PassportSection title={t('passport.categories')}>
               <ModeBreakdown categories={stats.categories} onSelect={openCategory} />
             </PassportSection>
