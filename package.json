@@ -9,7 +9,8 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "glyphs": "node scripts/build-glyphs.mjs",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:live": "vitest run --config vitest.live.config.ts"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.1",
