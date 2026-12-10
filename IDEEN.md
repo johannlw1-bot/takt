@@ -86,7 +86,7 @@ Nach den ersten Runden: Was fehlt, wenn man die App eine Woche lang wirklich ben
 
 ### Qualität & Vertrauen
 52. **Datenexport-Erinnerung** – nach 20 neuen Fahrten ein ruhiger Hinweis „Sicherung exportieren?" (alles lokal!). Lust 4 · S · niedrig
-53. **Duplikat-Warnung** – beim Speichern: „Diese Fahrt hast du schon" (gleiche Linie, gleiche Abfahrt). Lust 4 · S · niedrig
+53. ✅ **Duplikat-Warnung** – beim Speichern: „Diese Fahrt hast du schon" (gleiche Linie, gleiche Abfahrt). Lust 4 · S · niedrig
 54. **Undo nach Löschen** – 5 s „Rückgängig"-Leiste statt nur Bestätigungsdialog. Lust 4 · S · niedrig
 55. **Speicher-Ansicht** – „312 Fahrten, 18 MB Strecken" in den Einstellungen; Tracks ggf. vereinfachen. Lust 3 · S · niedrig
 56. ✅ **Persistenter Speicher** – `navigator.storage.persist()` anfragen, damit iOS/Chrome die Daten nicht räumen. Lust 5 · S · niedrig

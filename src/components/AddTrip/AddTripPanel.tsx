@@ -9,6 +9,7 @@ import { resolveTripShapes } from '../../providers/shapes/resolveShape'
 import { nowLocal, zonedToUtcIso } from '../../lib/timezone'
 import type { Station, Trip } from '../../types/transit'
 import { TransitousAttribution } from '../Attribution/TransitousAttribution'
+import { useDuplicateGuard } from '../DuplicateGuard/useDuplicateGuard'
 import { Icon } from '../Icon/Icon'
 import { ManualTripForm } from '../ManualTripForm/ManualTripForm'
 import { ConnectionsStep } from './ConnectionsStep'
@@ -49,6 +50,7 @@ export function AddTripPanel({ mode, onClose, onSaved }: AddTripPanelProps) {
   }
 
   const [savingManual, setSavingManual] = useState(false)
+  const { guard, dialog } = useDuplicateGuard()
 
   /** Every trip gets its best line before it is stored (timetable → road routing → stops → arc). */
   const persist = async (trip: Trip, stations: Station[]) => {
@@ -66,13 +68,19 @@ export function AddTripPanel({ mode, onClose, onSaved }: AddTripPanelProps) {
     await persist(result.status === 'ok' ? result.trip : trip, stations)
   }
 
+  const saveManual = (trip: Trip, stations: Station[]) => {
+    void guard(trip, stations, () => void persistManual(trip, stations))
+  }
+
   const saveConnection = () => {
     const it = selected != null ? connections.itineraries[selected] : undefined
     if (!it) return
     const known = [query.from, query.to].filter((m) => m != null)
     const { trip, stations } = itineraryToTrip(it, known)
-    setSavingManual(true)
-    void persist(trip, stations)
+    void guard(trip, stations, () => {
+      setSavingManual(true)
+      void persist(trip, stations)
+    })
   }
 
   return (
@@ -118,7 +126,7 @@ export function AddTripPanel({ mode, onClose, onSaved }: AddTripPanelProps) {
           />
         )}
         {step === 'manual' && (
-          <ManualTripForm initial={query} busy={savingManual} onSave={(trip, stations) => void persistManual(trip, stations)} />
+          <ManualTripForm initial={query} busy={savingManual} onSave={saveManual} />
         )}
         {step !== 'manual' && (
           <p className="add-trip__attribution">
@@ -126,6 +134,7 @@ export function AddTripPanel({ mode, onClose, onSaved }: AddTripPanelProps) {
           </p>
         )}
       </div>
+      {dialog}
     </div>
   )
 }
