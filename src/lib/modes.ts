@@ -1,7 +1,7 @@
 import type { Leg, TransportMode, Trip } from '../types/transit'
 
 /**
- * The one place that decides which of takt's six categories a vehicle belongs to.
+ * The one place that decides which of Transitly's six categories a vehicle belongs to.
  *
  * - train:     long-distance, high-speed, regional, S-Bahn / suburban, night trains
  * - metro:     U-Bahn / subway / metro
@@ -11,7 +11,7 @@ import type { Leg, TransportMode, Trip } from '../types/transit'
  * - cable-car: aerial cable car, gondola, funicular, rack railway
  */
 
-/** MOTIS / Transitous modes → takt category. Walking, cars, planes etc. are not transit: null. */
+/** MOTIS / Transitous modes → Transitly category. Walking, cars, planes etc. are not transit: null. */
 const MOTIS_MODES: Record<string, TransportMode> = {
   HIGHSPEED_RAIL: 'train',
   LONG_DISTANCE: 'train',
@@ -37,7 +37,7 @@ export function fromMotisMode(motisMode: string): TransportMode | null {
   return MOTIS_MODES[motisMode] ?? null
 }
 
-/** Modes stored by takt before the six categories (DB schema v1–v3, export files). */
+/** Modes stored by takt (the app's former name) before the six categories (DB schema v1–v3, export files). */
 const LEGACY_MODES: Record<string, TransportMode> = {
   'long-distance': 'train',
   regional: 'train',

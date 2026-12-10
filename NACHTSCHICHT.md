@@ -53,7 +53,7 @@ Arbeite in kleinen, abgeschlossenen Schritten (max. ca. 45 min pro Aufgabe). Lie
 ## Backlog (von oben nach unten)
 
 ### P0 – Offenes fertigstellen
-- [ ] **Umbenennung in "Transitly"**: UI-Texte de/en, Titel, PWA-Manifest, README, CLAUDE.md, docs, package.json. Datenbankname/localStorage-Schlüssel intern behalten (kommentieren). GitHub-Repo NICHT umbenennen (macht Johann) – nur im Log vermerken.
+- [x] **Umbenennung in "Transitly"**: UI-Texte de/en, Titel, PWA-Manifest, README, CLAUDE.md, docs, package.json. Datenbankname/localStorage-Schlüssel intern behalten (kommentieren). GitHub-Repo NICHT umbenennen (macht Johann) – nur im Log vermerken.
 - [ ] **Testmatrix + `docs/coverage.md`**: mit wenigen echten Abfragen prüfen, welche Quelle wo greift (Haltestellensuche, Fahrplan, Streckenverlauf) für: Villach Hbf → Budapest-Keleti, Döbriach → Spittal (Bus), Wien U1, Tokio → Kyoto, New York Penn → Washington Union, Lissabon Cais do Sodré → Cacilhas (Fähre), Bangkok BTS, Lima (Bus), Kapstadt. Antworten als Fixtures speichern. Gefundene Bugs beheben.
 - [ ] **Bug-Jagd**: Alle Flows einmal komplett durchklicken (Fahrt suchen, nachtragen manuell, Detail, Löschen, Passport, Profil, Abzeichen, Einstellungen, Export/Import, hell/dunkel, offline). Alles Kaputte reparieren.
 

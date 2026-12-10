@@ -5,7 +5,7 @@ import { haversineKm, lineLengthKm } from './geo'
 import { fromMotisMode } from './modes'
 import { decodePolyline } from './polyline'
 
-/** MOTIS mode → takt category (null: not a transit leg). The mapping lives in lib/modes.ts. */
+/** MOTIS mode → Transitly category (null: not a transit leg). The mapping lives in lib/modes.ts. */
 export const toTransportMode = fromMotisMode
 
 export const legLine = (leg: MotisLeg) => leg.displayName ?? leg.routeShortName ?? leg.tripShortName

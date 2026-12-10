@@ -6,7 +6,7 @@ import type { RouteShapeProvider } from '../types'
 /**
  * Road routing for buses over OpenStreetMap, on the FOSSGIS servers (valhalla1.openstreetmap.de,
  * routing.openstreetmap.de). Usage policy: at most one request per second, no heavy use,
- * attribution plus a "fix the map" link. takt asks only when a bus trip is saved without a track.
+ * attribution plus a "fix the map" link. Transitly asks only when a bus trip is saved without a track.
  */
 export const FOSSGIS_ROUTING_URL = 'https://routing.openstreetmap.de/about.html'
 const ONE_PER_SECOND = 1100

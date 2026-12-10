@@ -1,10 +1,13 @@
-# takt
+# Transitly
 
 **Log your public transport trips worldwide and see them on a map — from the globe down to the street.**
 
-takt is a mobile-first, offline-first Progressive Web App — inspired by Flighty, but for trains,
+Transitly (formerly "takt") is a mobile-first, offline-first Progressive Web App — inspired by Flighty, but for trains,
 buses, trams, metros, ferries and cable cars. Every trip you log lives on your device and is drawn on one
 calm map that zooms continuously from the whole globe down to street level, in light and dark.
+
+> The app was called "takt" until December 2026. The GitHub repository and the internal database
+> name still say `takt` (renaming the database would lose stored trips).
 
 > Status: early. You can search connections worldwide, log trips and see them on the map.
 
@@ -71,7 +74,7 @@ The UI is available in English and German (follows the system language, or pick 
 - **Map tiles** by [OpenFreeMap](https://openfreemap.org/) (OpenMapTiles schema).
 - **Transit data / routing** via [Transitous](https://transitous.org/) ([sources](https://transitous.org/sources/)),
   a community-run public transport routing service built on open data from many transit agencies and
-  feed publishers. takt follows the [Transitous usage policy](https://transitous.org/api/): requests
+  feed publishers. Transitly follows the [Transitous usage policy](https://transitous.org/api/): requests
   only on user action (debounced, cached), non-commercial, open source.
   Consider [donating to Transitous](https://transitous.org/donate/).
 - **Austrian state boundaries** (`src/data/austria-states.geojson`, for the "Bundesländer" badge) from

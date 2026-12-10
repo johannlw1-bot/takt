@@ -2,7 +2,7 @@ import type { MotisItinerary } from '../api/transitous'
 import type { GeometrySource, LonLat, TransportMode } from '../types/transit'
 
 /**
- * takt separates three steps, each with its own sources and fallbacks:
+ * Transitly separates three steps, each with its own sources and fallbacks:
  * finding a stop, finding the timetable, drawing the route. New sources plug in here.
  */
 

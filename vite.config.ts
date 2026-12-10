@@ -12,8 +12,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg'],
       manifest: {
-        name: 'takt',
-        short_name: 'takt',
+        name: 'Transitly',
+        short_name: 'Transitly',
         description: 'Log your public transport trips and see them on a map of the world.',
         theme_color: '#F3F2EF',
         background_color: '#F3F2EF',

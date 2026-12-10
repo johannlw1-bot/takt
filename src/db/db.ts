@@ -5,7 +5,10 @@ import { withGeometrySource } from '../providers/shapes/resolveShape'
 import type { SettingRow } from '../settings/settings'
 import type { Station, Trip } from '../types/transit'
 
-/** Local-first database. All user data lives here; nothing is sent to a server. */
+/**
+ * Local-first database. All user data lives here; nothing is sent to a server.
+ * The name stays "takt" (the app's former name) forever: a new name would be an empty database.
+ */
 export const db = new Dexie('takt') as Dexie & {
   trips: EntityTable<Trip, 'id'>
   stations: EntityTable<Station, 'id'>

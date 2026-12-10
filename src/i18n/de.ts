@@ -1,7 +1,7 @@
 import type { TranslationKey } from './en'
 
 export const de: Record<TranslationKey, string> = {
-  'app.name': 'takt',
+  'app.name': 'Transitly',
   'sheet.demoHint': 'Beispiele – sie verschwinden, sobald du deine erste Fahrt einträgst.',
   'ticket.delete': 'Fahrt löschen',
   'mode.train': 'Zug',
@@ -68,13 +68,13 @@ export const de: Record<TranslationKey, string> = {
   'settings.data.export': 'Fahrten exportieren (JSON)',
   'settings.data.import': 'Fahrten importieren (JSON)',
   'settings.data.imported': '{count} neue Fahrten importiert.',
-  'settings.data.importError': 'Diese Datei ist kein takt-Export.',
+  'settings.data.importError': 'Diese Datei ist kein Transitly-Export.',
   'settings.data.delete': 'Alle Daten löschen',
   'settings.data.privacy': 'Deine Fahrten werden nur auf diesem Gerät gespeichert.',
   'settings.deleteAll.title': 'Alle Daten löschen?',
   'settings.deleteAll.body': 'Alle Fahrten, Haltestellen und Einstellungen werden von diesem Gerät entfernt. Exportiere sie vorher, wenn du sie behalten willst.',
   'settings.deleteAll.confirm': 'Alles löschen',
-  'settings.about': 'Über takt',
+  'settings.about': 'Über Transitly',
   'settings.about.version': 'Version',
   'settings.about.mapData': 'Kartendaten',
   'settings.about.tiles': 'Kartenkacheln',

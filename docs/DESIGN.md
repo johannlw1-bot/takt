@@ -1,11 +1,11 @@
 # Design system: "Stein"
 
-Every UI decision in takt follows this document. If something is not covered here, extend this
+Every UI decision in Transitly follows this document. If something is not covered here, extend this
 document (and `src/styles/tokens.css`) first, then build.
 
 ## Guiding idea
 
-**Neutral, minimal, relaxed.** takt is a quiet notebook of journeys, not a dashboard. Warm stone
+**Neutral, minimal, relaxed.** Transitly is a quiet notebook of journeys, not a dashboard. Warm stone
 greys, one text color, lots of air. The map is pale and calm; the user's own routes are the only
 strong lines on it.
 
@@ -41,7 +41,7 @@ user picks *System / Light / Dark* in the settings. The resolved theme is always
 
 ### Transport categories
 
-takt knows exactly **six categories**. Which vehicle belongs where is decided in one place,
+Transitly knows exactly **six categories**. Which vehicle belongs where is decided in one place,
 `src/lib/modes.ts`. Mode colors are muted and used **only as small dots and thin bars** — never as
 large fills, button colors or line colors on the map.
 

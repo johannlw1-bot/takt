@@ -5,14 +5,17 @@ import { withStops } from '../lib/stops'
 import { withGeometrySource } from '../providers/shapes/resolveShape'
 import { db } from './db'
 
-/** File format of a takt export. Bump `version` on incompatible changes. */
+/**
+ * File format of a Transitly export. Bump `version` on incompatible changes. `app` stays 'takt' (the
+ * app's former name): it identifies the format, so files from before the rename keep importing.
+ */
 interface TaktExport {
   app: 'takt'
   version: 1
   exportedAt: string
   trips: Trip[]
   stations: Station[]
-  /** Since when this person uses takt (optional: older exports lack it). */
+  /** Since when this person uses Transitly (optional: older exports lack it). */
   memberSince?: string
 }
 
@@ -23,7 +26,7 @@ export async function exportData(): Promise<{ filename: string; blob: Blob }> {
   const data: TaktExport = { app: 'takt', version: 1, exportedAt: new Date().toISOString(), trips, stations, memberSince }
   const date = data.exportedAt.slice(0, 10)
   return {
-    filename: `takt-trips-${date}.json`,
+    filename: `transitly-trips-${date}.json`,
     blob: new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }),
   }
 }

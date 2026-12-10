@@ -7,6 +7,7 @@
     <meta name="theme-color" content="#F3F2EF" />
     <script>
       // Paint in the right theme at once (see src/settings/useTheme.ts, which takes over after load).
+      // The key keeps the former app name "takt" so the stored choice survives the rename.
       try {
         var a = localStorage.getItem('takt.appearance')
         var dark = a === 'dark' || (a !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
@@ -16,7 +17,7 @@
       }
     </script>
     <meta name="description" content="Log your public transport trips and see them on a map of the world." />
-    <title>takt</title>
+    <title>Transitly</title>
   </head>
   <body>
     <div id="root"></div>

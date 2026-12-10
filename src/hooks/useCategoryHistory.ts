@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import type { TransportMode } from '../types/transit'
 
 interface CategoryState {
+  /** Marks history entries of this app (key from its former name, "takt"). */
   takt: 'category'
   mode: TransportMode
 }

@@ -25,3 +25,13 @@ _(noch keine)_
 ### 23:30 – Ideen-Ritual, Runde 1
 - `IDEEN.md` angelegt: 34 Ideen mit Lust/Aufwand/Risiko, Favoritenliste für die Nacht.
 - Screenshot-Werkzeug: playwright-core aus einem alten Scratchpad + installiertes Chrome (nichts installiert).
+
+### 23:35 – P0: Umbenennung in „Transitly“
+- **Was:** Titel, PWA-Manifest, `app.name`, „Über Transitly“, Import-Fehlertext, Export-Dateiname
+  (`transitly-trips-….json`), package.json/-lock, README, CLAUDE.md, DESIGN.md, Code-Kommentare. Neues
+  Favicon im Stein-Look (das alte war noch Navy/Gelb aus der Globus-Zeit).
+- **Bewusst behalten (kommentiert):** Datenbankname `takt`, localStorage-Schlüssel `takt.appearance`/`takt.locale`,
+  History-State-Schlüssel, Export-Formatkennung `app: 'takt'` (alte Exporte bleiben importierbar).
+- **GitHub-Repo heißt noch `takt`** – Umbenennen macht Johann (Link in „Über“ zeigt weiter aufs Repo).
+- **Tests:** neuer `src/db/backup.test.ts` (Dateiname, Formatkennung, Hin-und-zurück, Duplikate, Fehler). Build, Lint, 80 Tests grün.
+- **Screenshots:** `docs/screenshots/nachtschicht/rename-settings-{light,dark}.png`, `rename-icon.png`.

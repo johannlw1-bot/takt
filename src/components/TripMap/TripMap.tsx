@@ -39,7 +39,7 @@ interface TripMapProps {
 const HIT = 12
 
 /**
- * The one map of takt: MapLibre in the globe projection, from the whole Earth down to street level,
+ * The one map of Transitly: MapLibre in the globe projection, from the whole Earth down to street level,
  * in the "Stein" style. Works offline for the routes (tiles fail gracefully). See docs/DESIGN.md → Map.
  */
 export function TripMap(props: TripMapProps) {

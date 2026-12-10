@@ -1,5 +1,5 @@
 export const en = {
-  'app.name': 'takt',
+  'app.name': 'Transitly',
   'sheet.demoHint': 'Examples — add your first trip and they disappear.',
   'ticket.delete': 'Delete trip',
   'mode.train': 'Train',
@@ -66,7 +66,7 @@ export const en = {
   'settings.data.export': 'Export trips (JSON)',
   'settings.data.import': 'Import trips (JSON)',
   'settings.data.imported': 'Imported {count} new trips.',
-  'settings.data.importError': 'This file is not a takt export.',
+  'settings.data.importError': 'This file is not a Transitly export.',
   'settings.data.delete': 'Delete all data',
   'settings.data.privacy': 'Your trips are stored only on this device.',
   'settings.deleteAll.title': 'Delete all data?',

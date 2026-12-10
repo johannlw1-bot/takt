@@ -3,7 +3,10 @@ import type { Appearance } from './settings'
 
 export type Theme = 'light' | 'dark'
 
-/** Mirror of the appearance setting, read by the inline script in index.html before first paint. */
+/**
+ * Mirror of the appearance setting, read by the inline script in index.html before first paint.
+ * Keeps the former app name "takt" on purpose: renaming the key would lose the stored choice.
+ */
 export const APPEARANCE_STORAGE_KEY = 'takt.appearance'
 
 const DARK_QUERY = '(prefers-color-scheme: dark)'

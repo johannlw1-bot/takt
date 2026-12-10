@@ -1,7 +1,7 @@
 import type { TransportMode } from '../../types/transit'
 
 /**
- * takt's one icon set: thin line icons (1.7 px stroke, round caps), 24 × 24, in currentColor.
+ * Transitly's one icon set: thin line icons (1.7 px stroke, round caps), 24 × 24, in currentColor.
  * See docs/DESIGN.md → Icons.
  */
 const PATHS = {
