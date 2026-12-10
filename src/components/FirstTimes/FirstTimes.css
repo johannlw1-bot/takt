@@ -1,0 +1,55 @@
+.first-times {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: var(--space-5);
+  list-style: none;
+}
+
+.first-times__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: center;
+}
+
+/* The thin rule from one first time to the next. */
+.first-times__item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 36px;
+  bottom: calc(-1 * var(--space-4));
+  left: 17.5px;
+  width: 1px;
+  background: var(--color-border);
+}
+
+.first-times__icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-surface-2);
+  color: var(--color-text);
+}
+
+.first-times__text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.first-times__title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.first-times__meta {
+  overflow: hidden;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

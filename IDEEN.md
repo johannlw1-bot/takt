@@ -79,7 +79,7 @@ Nach den ersten Runden: Was fehlt, wenn man die App eine Woche lang wirklich ben
 
 ### Erinnern
 47. **Jahresbuch** – eine lange, ruhige Seite pro Jahr: Monate, Karte, Rekorde, Notizen. Druckbar. Lust 5 · L · niedrig
-48. **Erste Male** – „Erste Fahrt in Italien", „Erste Seilbahn" als Zeitleiste im Profil. Lust 5 · S · niedrig
+48. ✅ **Erste Male** – „Erste Fahrt in Italien", „Erste Seilbahn" als Zeitleiste im Profil. Lust 5 · S · niedrig
 49. **Jubiläen** – „Heute vor einem Jahr deine erste Fahrt mit Transitly". Lust 3 · S · niedrig
 50. **Stille Statistik** – Wochenansicht als einfacher Satz statt Diagramm: „Diese Woche 6 Fahrten, 2 h 10 min." Lust 3 · S · niedrig
 51. **Monatsstreifen** – 12 kleine Balken für das Jahr im Passport. Lust 3 · S · niedrig

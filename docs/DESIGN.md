@@ -236,3 +236,9 @@ the trip detail; the preview dialog offers the system share sheet or "Bild siche
 Passport → "Hat sich gelohnt?" (only with a ticket entered in the settings): verdict as a 1.25rem
 semibold sentence, then ticket price (muted) and estimated single tickets (text color) as two
 3 px bars, the larger full width, then rides and validity and the estimate note, both muted.
+
+## First times
+
+Profile → "Erste Male": one card, a list of first times (first trip, first ride per mode, first
+time per country), oldest first. Each row: a 36 px `--color-surface-2` circle with the line icon,
+title (semibold) and "place · date" (muted); a 1 px `--color-border` rule links the circles.

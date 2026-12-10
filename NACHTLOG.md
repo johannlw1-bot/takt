@@ -13,6 +13,8 @@ Screenshot-Pfade, offene Punkte.
 - **KlimaTicket-Preismodell prüfen** (`docs/klimaticket.md`): Ich habe aus dem Gedächtnis kalibriert (Stadt 3,20 €,
   Bahn 0,25 €/km bis 50 km, danach 0,17 €/km). Passt das ungefähr zu deinen echten Fahrten? Regionale
   KlimaTickets (Kärnten) werden derzeit wie das Ö-Ticket gerechnet – brauchst du das genauer?
+- **Undo statt Lösch-Dialog?** (Idee 54) Eine „Rückgängig“-Leiste nach dem Löschen wäre moderner als der
+  Bestätigungsdialog. Ich habe es nicht umgesetzt, weil es deinen Dialog ersetzen würde. Soll ich?
 - **CO₂-Faktoren bitte gegenprüfen:** Ich habe die UBA-Werte 2024 (TREMOD 6.71B) nur aus Suchauszügen, nicht aus der
   PDF selbst (`docs/co2.md` verlinkt sie). Fähre (0,12) und Seilbahn (0,042) sind eigene Annahmen – ok so?
 
@@ -152,7 +154,7 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   „darf löschen“ sichtbar (Screenshot). Als installierte PWA gewährt Chrome es meist automatisch.
 - **Screenshot:** `docs/screenshots/nachtschicht/settings-data-kept-{light,dark}.png`
 
-### 00:20 – P1: KlimaTicket-Rechner
+### 00:17 – P1: KlimaTicket-Rechner
 - **Was:** Einstellungen → „KlimaTicket“: An/Aus, Preis, gültig ab/bis (bis = automatisch ein Jahr). Im Pass die Karte
   „Hat sich gelohnt?“: Urteil als Satz („Noch 50 €, bis es sich lohnt“ / „Ja: rund 312 € gespart“), Ticketpreis gegen
   geschätzte Einzeltickets als zwei Balken, Zahl der Fahrten, Zeitraum, Hinweis „Schätzung“. Gezählt werden nur
@@ -160,3 +162,9 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Annahmen:** `docs/klimaticket.md` (Fragen oben).
 - **Tests:** `klimaTicket.test.ts` (Modi, Ausland, Zeitraum inkl. Mitternacht in Wiener Zeit, Jahresende). 114 grün.
 - **Screenshots:** `docs/screenshots/nachtschicht/klimaticket-{settings,card}-{light,dark}.png`
+
+### 00:20 – Eigene Idee: Erste Male (IDEEN Nr. 48)
+- **Was:** Neue Profil-Sektion „Erste Male“: Zeitleiste mit der ersten Fahrt, dem ersten Mal je Verkehrsmittel und dem
+  ersten Mal in jedem Land (Ort + Datum). Erscheint ab zwei Einträgen. Logik in `src/lib/firsts.ts`.
+- **Tests:** `firsts.test.ts` (Reihenfolge, Demo-Fahrten zählen nicht, erste Fahrt gleich ins Ausland). 117 grün.
+- **Screenshots:** `docs/screenshots/nachtschicht/firsts-{light,dark}.png`

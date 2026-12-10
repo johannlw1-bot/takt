@@ -2,12 +2,14 @@ import { useMemo } from 'react'
 import { useI18n } from '../../i18n/context'
 import { computeBadges } from '../../lib/badges'
 import { formatCo2, formatDistance, monthYear } from '../../lib/format'
+import { firstTimes } from '../../lib/firsts'
 import { firstTripStart } from '../../lib/memberSince'
 import { networkProgress } from '../../lib/networks'
 import { computeStats, realTrips } from '../../lib/stats'
 import { useSettings } from '../../settings/context'
 import type { Station, Trip } from '../../types/transit'
 import { BadgeGrid } from '../BadgeGrid/BadgeGrid'
+import { FirstTimes } from '../FirstTimes/FirstTimes'
 import { Icon } from '../Icon/Icon'
 import { NetworkList } from '../NetworkList/NetworkList'
 import { Page, PageHeader, PageSection } from '../Page/Page'
@@ -27,6 +29,7 @@ export function ProfilePage({ trips, stations, visible, onOpenSettings }: Profil
   const { name, home, units, memberSince } = useSettings().settings
   const summary = useMemo(() => computeStats(realTrips(trips ?? []), stations).summary, [trips, stations])
   const badges = useMemo(() => computeBadges(trips ?? [], stations), [trips, stations])
+  const firsts = useMemo(() => firstTimes(trips ?? [], stations), [trips, stations])
   const networks = useMemo(() => networkProgress(trips ?? [], stations), [trips, stations])
   const earned = badges.filter((b) => b.earnedAt).length
   const since: string[] = []
@@ -59,6 +62,11 @@ export function ProfilePage({ trips, stations, visible, onOpenSettings }: Profil
       <PageSection title={t('profile.badges')}>
         <BadgeGrid badges={badges} />
       </PageSection>
+      {firsts.length > 1 && (
+        <PageSection title={t('firsts.title')}>
+          <FirstTimes firsts={firsts} />
+        </PageSection>
+      )}
       <PageSection title={t('networks.title')}>
         <NetworkList networks={networks} />
       </PageSection>
