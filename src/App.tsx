@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { lazy, Suspense, useMemo, useState } from 'react'
 import { AddTripPanel, type AddMode } from './components/AddTrip/AddTripPanel'
 import { BadgeToast } from './components/BadgeToast/BadgeToast'
+import { CheckInPanel } from './components/CheckIn/CheckInPanel'
 import { Passport } from './components/Passport/Passport'
 import { ProfilePage } from './components/ProfilePage/ProfilePage'
 import { SettingsSheet } from './components/SettingsSheet/SettingsSheet'
@@ -23,6 +24,7 @@ const CARD_PADDING = { top: 40, bottom: 40, left: 40, right: 40 }
 function App() {
   const { t } = useI18n()
   const [adding, setAdding] = useState<AddMode | null>(null)
+  const [checkingIn, setCheckingIn] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [focus, setFocus] = useState<{ tripId: number; nonce: number } | null>(null)
   const [tab, setTab] = useState<Tab>('trips')
@@ -46,6 +48,15 @@ function App() {
     detail.open(tripId)
   }
   const openSettings = () => setSettingsOpen(true)
+  const saved = (id: number) => {
+    setAdding(null)
+    setCheckingIn(false)
+    detail.close()
+    // Back on the start screen (also when added from the passport), turn to the new trip.
+    setTab('trips')
+    setFocus({ tripId: id, nonce: Date.now() })
+    void badgeNotice.checkSaved(id)
+  }
 
   return (
     <main className={`app${detailTrip ? ' app--detail' : ''}`}>
@@ -56,7 +67,7 @@ function App() {
           isDemo={isDemo}
           visible={tab === 'trips' && !detailTrip}
           onOpenTrip={openTrip}
-          onRideNow={() => setAdding('now')}
+          onRideNow={() => setCheckingIn(true)}
           onLogPast={() => setAdding('past')}
           onOpenSettings={openSettings}
           map={
@@ -111,13 +122,16 @@ function App() {
         <AddTripPanel
           mode={adding}
           onClose={() => setAdding(null)}
-          onSaved={(id) => {
-            setAdding(null)
-            detail.close()
-            // Back on the start screen (also when added from the passport), turn to the new trip.
-            setTab('trips')
-            setFocus({ tripId: id, nonce: Date.now() })
-            void badgeNotice.checkSaved(id)
+          onSaved={saved}
+        />
+      )}
+      {checkingIn && (
+        <CheckInPanel
+          onClose={() => setCheckingIn(false)}
+          onSaved={saved}
+          onSearch={() => {
+            setCheckingIn(false)
+            setAdding('now')
           }}
         />
       )}

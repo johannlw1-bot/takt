@@ -252,3 +252,12 @@ figures, labels muted below), 4 favourites (line pill, route, stop; labels muted
 (rider type, the day clock as a ring, favourite weekday). Attribution on every image with route
 data. Opened from "Dein 2026 als Story" under the passport hero; the dialog shows the images to
 swipe (scroll snap) with "Alle teilen" / "Bilder sichern".
+
+## Check-in ("Ich fahre jetzt")
+
+Full-screen like adding a trip (same header and body). Step 1: primary button "Haltestellen in
+meiner Nähe" with a muted privacy line, then nearby stops as rows (name, distance right, muted),
+then the stop search. Step 2: the departure board as rows separated by 1 px `--color-border`: time
+(tabular, semibold; a changed time shows the plan struck through above the new one), line pill,
+headsign; gone or cancelled rows in muted text. Step 3 "Wo steigst du aus?": the following stops
+with their arrival times. A text link to search a connection or enter by hand, then attribution.

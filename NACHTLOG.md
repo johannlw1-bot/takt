@@ -190,3 +190,22 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Tests:** `duplicates.test.ts` (andere Quelle, andere Zeitzonen-Schreibweise, Rückfahrt, Demo). Im Browser offline
   durchgeklickt: Dialog erscheint, „Trotzdem speichern“ speichert (2 → 3 Fahrten).
 - **Screenshot:** `docs/screenshots/nachtschicht/duplicate-{light,dark}.png`
+
+### 00:34 – P1: Check-in mit einem Tipp, Teil 1 (Tafel → Ausstieg → speichern)
+- **Was:** „Ich fahre jetzt“ öffnet den Check-in: „Haltestellen in meiner Nähe“ (Standort nur auf Tipp, einmal, nicht
+  gespeichert) oder Suche → Abfahrtstafel (−10 bis +60 min, Echtzeit wenn vorhanden, Ausfälle leise) → Abfahrt
+  antippen → „Wo steigst du aus?“ → gespeichert wird nur der gefahrene Abschnitt mit seinen Halten und dem
+  ausgeschnittenen Gleisverlauf. Duplikat-Schutz gilt auch hier. Die alte Verbindungssuche und „Manuell eintragen“
+  bleiben über einen Link erreichbar (auch offline).
+- **Datenqualität:** Transitous liefert dieselbe Abfahrt aus mehreren Feeds (ÖBB, DELFI, Trenitalia; teils in
+  Großbuchstaben oder mit „62N“ als Linie). Die Tafel fasst sie zusammen: in Villach aus 10 Zeilen 5 echte Abfahrten,
+  NJ 236 (Stuttgart) und NJ 40236 (Wien) bleiben getrennt. Getestet mit aufgezeichneten Antworten
+  (`src/providers/__fixtures__/checkin/`, 3 Anfragen, mit Pausen).
+- **Bug gefunden und behoben:** Der gemeinsame HTTP-Cache gab einem zweiten Aufrufer ein bereits abgebrochenes
+  Request-Promise zurück → „Das hat nicht geklappt“, obwohl alles da war (in React StrictMode immer, in Produktion bei
+  schnellem Hin und Her). Jetzt fragt ein Aufrufer, der die Antwort noch will, neu an (`http.test.ts`).
+- **Tests:** `checkIn.test.ts` (Tafel, Zusammenfassen, Busse nicht verschmelzen, Abschnitt Villach → Linz mit Halten
+  und Track), `http.test.ts`. Im Browser mit Fixtures und simuliertem Standort Villach durchgeklickt, hell + dunkel.
+- **Screenshots:** `docs/screenshots/nachtschicht/checkin-{start,nearby,board,alight,saved}-{light,dark}.png`
+- **Teil 2 offen:** aktive Fahrt im Live-Activity-Stil (Countdown, Fortschritt, nächster Halt, „Aussteigen“),
+  übersteht Neustart.

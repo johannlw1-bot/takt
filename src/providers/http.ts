@@ -30,6 +30,8 @@ const sleep = (ms: number, signal?: AbortSignal) =>
     })
   })
 
+const isAbort = (err: unknown) => err instanceof Error && err.name === 'AbortError'
+
 export function createClient({ service, maxCache = 100, minIntervalMs = 0 }: ClientOptions) {
   const cache = new Map<string, Promise<unknown>>()
   let nextSlot = 0
@@ -48,7 +50,9 @@ export function createClient({ service, maxCache = 100, minIntervalMs = 0 }: Cli
 
   return function get<T>(url: string, signal?: AbortSignal): Promise<T> {
     const hit = cache.get(url)
-    if (hit) return hit as Promise<T>
+    // A shared request may be aborted by whoever started it (e.g. a component that unmounted);
+    // a caller that still wants the answer then asks again instead of inheriting the abort.
+    if (hit) return (hit as Promise<T>).catch((err) => (isAbort(err) && !signal?.aborted ? get<T>(url, signal) : Promise.reject(err)))
     const pending = request<T>(url, signal)
     pending.catch(() => cache.delete(url))
     cache.set(url, pending)
