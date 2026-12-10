@@ -48,7 +48,7 @@ Umgesetzte Ideen werden mit ✅ und Commit markiert. 🧪 = gehört ins Labor.
 29. **Pünktlichkeits-Tagebuch** 🧪 – Verspätung manuell eintragen (+5), Jahresbilanz „Deine Züge waren im Schnitt 4 min zu spät". Lust 3 · M · niedrig
 30. **Statistik als Wetterbericht** 🧪 – Monatszusammenfassung im Ton einer Radiodurchsage („Im Raum Kärnten dichter Verkehr…"). Lust 3 · S · niedrig
 31. **Länder-Pass mit Einreisestempel** – Länderliste im Pass: erste Einreise, Datum, Zahl der Fahrten. Lust 4 · S · niedrig
-32. **Tageszeit-Uhr** – 24-h-Ring, auf dem jede Fahrt als Bogen liegt: man sieht sofort, ob man Früh- oder Nachtmensch ist. Lust 5 · S · niedrig
+32. ✅ **Tageszeit-Uhr** – 24-h-Ring, auf dem jede Fahrt als Bogen liegt: man sieht sofort, ob man Früh- oder Nachtmensch ist. Lust 5 · S · niedrig
 33. **Barrierefreie Reisebeschreibung** – Screenreader liest eine Fahrt als Satz vor („Am 3. Dezember von Villach nach Wien, 4 Stunden, Railjet"). Lust 3 · S · niedrig
 34. **Offline-Kartenpaket fürs Heimatnetz** 🧪 – Kacheln der eigenen Region vorab cachen (fair, begrenzt). Lust 3 · M · mittel (Fair Use)
 

@@ -175,7 +175,10 @@ turn (none with reduced motion).
   the middle, the ring = progress to the next km badge) and four key figures. "By mode" as a list with
   thin bars in the mode color. "CO₂ balance": two thin bars, "by car" (muted, full width) and "your
   trips" (text color, in proportion), then "x kg saved" and a muted note that it is an estimate
-  (`docs/co2.md`). Small distances are compared to a fitting route ("about Vienna →
+  (`docs/co2.md`). "When you ride": a 24-hour dial (midnight at the top, clockwise) on a
+  `--color-surface-2` track; every trip a translucent arc in the text color from departure to arrival
+  (local time), so busy hours grow darker; in the middle the rider type ("Morgenmensch") and a muted
+  caption. Small distances are compared to a fitting route ("about Vienna →
   Venice") instead of "0.02 × around the Earth".
 - **Profile:** avatar (initials), name, home town, a muted line "Dabei seit Dezember 2026" (plus
   "Fahrten seit …" when the oldest trip is from another month), figures (km, badges x/total, CO₂ saved), badge grid

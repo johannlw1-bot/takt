@@ -91,3 +91,13 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Tests:** Faktoren-Tests angepasst/erweitert, 96 grün, Build/Lint grün.
 - **Screenshots:** `docs/screenshots/nachtschicht/co2-passport-{light,dark}.png`
 - **Offen:** Faktoren gegen die UBA-PDF prüfen (siehe Fragen).
+
+### 00:15 – Eigene Idee: Tageszeit-Uhr (IDEEN Nr. 32)
+- **Was:** Neue Passport-Karte „Wann du fährst“: 24-h-Zifferblatt, jede Fahrt ein halbtransparenter Bogen von Abfahrt bis
+  Ankunft (Ortszeit am Abfahrtshalt), viel befahrene Stunden werden dunkler. In der Mitte der Fahrtyp: Frühaufsteher,
+  Morgenmensch, Tagfahrer, Abendfahrer oder Nachteule, mit kurzer Erklärung. Logik in `src/lib/dayClock.ts`.
+- **Warum:** Ein Blick sagt mehr als Zahlen – und es ist ein kleines Stück Persönlichkeit.
+- **Bug unterwegs gefunden und behoben:** Mit vielen Fahrten stürzte die Karte ab (`Math.min(...)` über ~300.000
+  Trackpunkte → Stack-Überlauf). Kam aus meinem Beschriftungs-Fix vorhin; jetzt eine Schleife.
+- **Tests:** `dayClock.test.ts` (Zeitzonen, über Mitternacht, Fahrtyp). 99 grün, Build/Lint grün. Mit 31 Testfahrten geprüft.
+- **Screenshots:** `docs/screenshots/nachtschicht/idea-dayclock-{light,dark}.png`

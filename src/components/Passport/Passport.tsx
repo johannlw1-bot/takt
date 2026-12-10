@@ -3,6 +3,7 @@ import { useCategoryHistory } from '../../hooks/useCategoryHistory'
 import { useI18n } from '../../i18n/context'
 import { dayMonthYear } from '../../lib/format'
 import { firstTripStart } from '../../lib/memberSince'
+import { dayArcs } from '../../lib/dayClock'
 import { computeStats, filterByPeriod, realTrips, tripYears, type Period } from '../../lib/stats'
 import type { Station, Trip } from '../../types/transit'
 import { CategoryDetail } from '../CategoryDetail/CategoryDetail'
@@ -10,6 +11,7 @@ import { Icon } from '../Icon/Icon'
 import { MapCard } from '../MapCard/MapCard'
 import { ModeBreakdown } from '../ModeBreakdown/ModeBreakdown'
 import { Co2Balance } from '../Co2Balance/Co2Balance'
+import { DayClock } from '../DayClock/DayClock'
 import { Page, PageHeader, PageSection as PassportSection } from '../Page/Page'
 import { PassportEmpty } from '../PassportEmpty/PassportEmpty'
 import { PassportHero } from '../PassportHero/PassportHero'
@@ -50,6 +52,7 @@ export function Passport({ trips, stations, visible, onOpenTrip, onAddTrip, onOp
   const period = chosenPeriod !== 'all' && !years.includes(chosenPeriod) ? 'all' : chosenPeriod
   const periodTrips = useMemo(() => filterByPeriod(real, stationsById, period), [real, stationsById, period])
   const stats = useMemo(() => computeStats(periodTrips, stationsById), [periodTrips, stationsById])
+  const arcs = useMemo(() => dayArcs(stats.rides, stationsById), [stats, stationsById])
   const periodLabel = period === 'all' ? t('passport.allTime') : String(period)
   // "Gesamt" names its real span; the share view will use the same label.
   const start = firstTripStart(real, stationsById)
@@ -107,6 +110,9 @@ export function Passport({ trips, stations, visible, onOpenTrip, onAddTrip, onOp
                 <TopLines lines={stats.topLines} />
               </PassportSection>
             )}
+            <PassportSection title={t('dayClock.title')}>
+              <DayClock arcs={arcs} />
+            </PassportSection>
             <PassportSection title={t('passport.weekdays')}>
               <WeekdayChart counts={stats.weekdays} />
             </PassportSection>

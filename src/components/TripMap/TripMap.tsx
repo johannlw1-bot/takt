@@ -121,8 +121,14 @@ export function TripMap(props: TripMapProps) {
   const middleLon = useRef(0)
   const frame = (map: MapLibreMap, points: LonLat[], opts: { maxZoom: number; animate: boolean }) => {
     if (points.length < 2) return
-    const lons = points.map((p) => p[0])
-    middleLon.current = (Math.min(...lons) + Math.max(...lons)) / 2
+    // A loop, not Math.min(...): full-resolution tracks have hundreds of thousands of points.
+    let west = Infinity
+    let east = -Infinity
+    for (const [lon] of points) {
+      if (lon < west) west = lon
+      if (lon > east) east = lon
+    }
+    middleLon.current = (west + east) / 2
     setLabelSides(map, middleLon.current)
     fitPoints(map, points, padding, opts)
   }
