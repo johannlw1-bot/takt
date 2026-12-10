@@ -21,7 +21,7 @@ const lineWidth = (extra = 0): ExpressionSpecification => ['interpolate', ['line
  * core, stops in between as small light dots with a dark ring. See docs/DESIGN.md → Map.
  */
 /** `middleLon`: longitude of the middle of the framed points (labels turn towards it). */
-export function addTripLayers(map: MapLibreMap, trips: Trip[], stations: Map<string, Station>, theme: Theme, middleLon = 0) {
+export function addTripLayers(map: MapLibreMap, trips: Trip[], stations: Map<string, Station>, theme: Theme, span: LonSpan = { west: -180, east: 180 }) {
   const c = readTokens(['--color-text', '--color-surface', '--map-land'], theme)
   const ink = c['--color-text']
   const paper = c['--color-surface']
@@ -107,7 +107,7 @@ export function addTripLayers(map: MapLibreMap, trips: Trip[], stations: Map<str
       'icon-allow-overlap': true,
       'text-font': FONT_MEDIUM,
       'text-size': 12,
-      'text-variable-anchor-offset': labelSides(middleLon),
+      'text-variable-anchor-offset': labelSides(span),
       'text-justify': 'auto',
       'text-optional': true,
       'text-max-width': 9,
@@ -122,17 +122,38 @@ export function addTripLayers(map: MapLibreMap, trips: Trip[], stations: Map<str
 // When that side is taken, above or below (centred, half as wide) before the far side.
 const EAST_FIRST = ['right', [-0.9, 0], 'top', [0, 0.9], 'bottom', [0, -0.9], 'left', [0.9, 0]]
 const WEST_FIRST = ['left', [0.9, 0], 'top', [0, 0.9], 'bottom', [0, -0.9], 'right', [-0.9, 0]]
+/** Near an edge: never the outward side (rather no label than half a label). */
+const EAST_EDGE = EAST_FIRST.slice(0, 6)
+const WEST_EDGE = WEST_FIRST.slice(0, 6)
+/** The outer share of the framed width that counts as "near the edge". */
+const EDGE_SHARE = 0.25
+
+/** The framed longitudes, for placing labels. */
+export interface LonSpan {
+  west: number
+  east: number
+}
 
 /**
  * Labels beside their dot, towards the middle of what the camera frames: points east of it try
- * the left side first, the others the right. So a name never runs off a tightly framed map.
+ * the left side first, the others the right. Points in the outer quarter never fall back to the
+ * outward side, so a name never runs off a tightly framed map.
  */
-function labelSides(middleLon: number): ExpressionSpecification {
-  return ['case', ['>', ['get', 'lon'], middleLon], ['literal', EAST_FIRST], ['literal', WEST_FIRST]]
+function labelSides({ west, east }: LonSpan): ExpressionSpecification {
+  const middle = (west + east) / 2
+  const edge = (east - west) * EDGE_SHARE
+  const lon: ExpressionSpecification = ['get', 'lon']
+  return [
+    'case',
+    ['<', lon, west + edge], ['literal', WEST_EDGE],
+    ['>', lon, east - edge], ['literal', EAST_EDGE],
+    ['>', lon, middle], ['literal', EAST_FIRST],
+    ['literal', WEST_FIRST],
+  ]
 }
 
-export function setLabelSides(map: MapLibreMap, middleLon: number) {
-  if (map.getLayer('trip-label')) map.setLayoutProperty('trip-label', 'text-variable-anchor-offset', labelSides(middleLon))
+export function setLabelSides(map: MapLibreMap, span: LonSpan) {
+  if (map.getLayer('trip-label')) map.setLayoutProperty('trip-label', 'text-variable-anchor-offset', labelSides(span))
 }
 
 export function setTripData(map: MapLibreMap, trips: Trip[], stations: Map<string, Station>) {

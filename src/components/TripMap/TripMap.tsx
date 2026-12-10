@@ -8,7 +8,7 @@ import type { LonLat, Station, Trip } from '../../types/transit'
 import { Icon } from '../Icon/Icon'
 import { fitPoints, globeView } from './camera'
 import { createMapStyle, LABEL_LAYERS, labelText } from './mapStyle'
-import { addTripLayers, LINE_LAYERS, setFocus, setLabelSides, setTripData, STOP_LAYERS } from './tripLayers'
+import { addTripLayers, LINE_LAYERS, setFocus, setLabelSides, setTripData, STOP_LAYERS, type LonSpan } from './tripLayers'
 import { useAttribution } from './useAttribution'
 import './TripMap.css'
 
@@ -120,7 +120,7 @@ export function TripMap(props: TripMapProps) {
   }, [theme])
 
   // Labels turn towards the middle of what the camera frames (see setLabelSides).
-  const middleLon = useRef(0)
+  const span = useRef<LonSpan>({ west: -180, east: 180 })
   const frame = (map: MapLibreMap, points: LonLat[], opts: { maxZoom: number; animate: boolean }) => {
     if (points.length < 2) return
     // A loop, not Math.min(...): full-resolution tracks have hundreds of thousands of points.
@@ -130,8 +130,8 @@ export function TripMap(props: TripMapProps) {
       if (lon < west) west = lon
       if (lon > east) east = lon
     }
-    middleLon.current = (west + east) / 2
-    setLabelSides(map, middleLon.current)
+    span.current = { west, east }
+    setLabelSides(map, span.current)
     fitPoints(map, points, padding, opts)
   }
 
@@ -142,7 +142,7 @@ export function TripMap(props: TripMapProps) {
     if (!map || !styleVersion) return
     if (layersVersion.current !== styleVersion) {
       layersVersion.current = styleVersion
-      addTripLayers(map, trips, stations, styledTheme.current, middleLon.current)
+      addTripLayers(map, trips, stations, styledTheme.current, span.current)
     } else {
       setTripData(map, trips, stations)
     }

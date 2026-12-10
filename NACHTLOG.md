@@ -246,3 +246,9 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   Wert jetzt (`isActiveRide`), ignoriert Kaputtes und räumt es auf.
 - **Tests:** `liveRide.test.ts` (gültig/ungültig). Browser: kaputter Eintrag → vorher Fehlerseite, jetzt normaler Start.
 - **Screenshot:** `docs/screenshots/nachtschicht/error-screen-{light,dark}.png` (aufgenommen vor der Härtung)
+
+### 00:41 – P2/Qualität: Namen am Kartenrand
+- **Bug:** Auf der Übersichtskarte wurde „Spittal an der Drau“ am linken Rand abgeschnitten: Bei Kollisionen fiel das
+  Label auf die Außenseite zurück. Jetzt bekommen Punkte im äußeren Viertel des Ausschnitts nie die Außenseite (lieber
+  oben/unten oder gar nicht als halb). Dazu: `useLab` übersteht einen kaputten gespeicherten Labor-Wert.
+- **Screenshot:** `docs/screenshots/nachtschicht/labels-edge-{light,dark}.png`

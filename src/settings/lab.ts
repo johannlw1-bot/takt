@@ -11,5 +11,5 @@ export type LabFlags = Partial<Record<LabExperiment, boolean>>
 
 /** Is this experiment switched on? */
 export function useLab(experiment: LabExperiment): boolean {
-  return useSettings().settings.lab[experiment] === true
+  return useSettings().settings.lab?.[experiment] === true
 }
