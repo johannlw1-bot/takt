@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { saveTrip } from '../../db/db'
+import { keepData } from '../../lib/persist'
 import { useConnections } from '../../hooks/useConnections'
 import { useI18n } from '../../i18n/context'
 import { enrichTrip } from '../../lib/enrich'
@@ -53,7 +54,9 @@ export function AddTripPanel({ mode, onClose, onSaved }: AddTripPanelProps) {
   const persist = async (trip: Trip, stations: Station[]) => {
     const index = new Map(stations.map((s) => [s.id, s]))
     const shaped = await resolveTripShapes(trip, index, AbortSignal.timeout(SHAPE_TIMEOUT_MS))
-    onSaved(await saveTrip(shaped, stations))
+    const id = await saveTrip(shaped, stations)
+    void keepData()
+    onSaved(id)
   }
 
   /** Manual trips: look for the matching connection first, for its stops and real route. */

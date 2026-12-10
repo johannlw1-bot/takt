@@ -1,6 +1,7 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { clearAllData, exportData, ImportError, importData } from '../../db/backup'
 import { useI18n } from '../../i18n/context'
+import { isDataKept, keepData } from '../../lib/persist'
 import { ConfirmDialog } from '../ConfirmDialog/ConfirmDialog'
 
 /** Export / import trips as JSON, delete everything. */
@@ -9,6 +10,10 @@ export function DataSection({ onCleared }: { onCleared: () => void }) {
   const fileRef = useRef<HTMLInputElement>(null)
   const [message, setMessage] = useState<{ text: string; error?: boolean } | null>(null)
   const [confirming, setConfirming] = useState(false)
+  const [kept, setKept] = useState<boolean | null>(null)
+  useEffect(() => {
+    void isDataKept().then(setKept)
+  }, [])
 
   const download = async () => {
     const { filename, blob } = await exportData()
@@ -22,6 +27,7 @@ export function DataSection({ onCleared }: { onCleared: () => void }) {
     if (!file) return
     try {
       const count = await importData(await file.text())
+      if (count > 0) setKept(await keepData())
       setMessage({ text: t('settings.data.imported').replace('{count}', String(count)) })
     } catch (e) {
       setMessage({ text: e instanceof ImportError ? t('settings.data.importError') : t('add.error'), error: true })
@@ -50,6 +56,7 @@ export function DataSection({ onCleared }: { onCleared: () => void }) {
           {message.text}
         </p>
       )}
+      {kept !== null && <p className="settings__hint">{t(kept ? 'settings.data.kept' : 'settings.data.notKept')}</p>}
       <button type="button" className="btn btn--link settings__delete" onClick={() => setConfirming(true)}>
         {t('settings.data.delete')}
       </button>

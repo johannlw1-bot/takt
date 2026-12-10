@@ -223,6 +223,8 @@ export const en = {
   'share.close': 'Close',
   'share.failed': 'The image could not be created.',
   'share.attribution': 'Route data © OpenStreetMap contributors · Transitous',
+  'settings.data.kept': 'Your browser keeps this data for good.',
+  'settings.data.notKept': 'Your browser may clear this data when space runs low. Export a backup now and then.',
   'co2.title': 'CO₂ balance',
   'co2.byCar': 'By car',
   'co2.yours': 'Your trips',

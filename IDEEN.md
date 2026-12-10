@@ -89,7 +89,7 @@ Nach den ersten Runden: Was fehlt, wenn man die App eine Woche lang wirklich ben
 53. **Duplikat-Warnung** – beim Speichern: „Diese Fahrt hast du schon" (gleiche Linie, gleiche Abfahrt). Lust 4 · S · niedrig
 54. **Undo nach Löschen** – 5 s „Rückgängig"-Leiste statt nur Bestätigungsdialog. Lust 4 · S · niedrig
 55. **Speicher-Ansicht** – „312 Fahrten, 18 MB Strecken" in den Einstellungen; Tracks ggf. vereinfachen. Lust 3 · S · niedrig
-56. **Persistenter Speicher** – `navigator.storage.persist()` anfragen, damit iOS/Chrome die Daten nicht räumen. Lust 5 · S · niedrig
+56. ✅ **Persistenter Speicher** – `navigator.storage.persist()` anfragen, damit iOS/Chrome die Daten nicht räumen. Lust 5 · S · niedrig
 57. **Offline-Anzeige** – kleiner, ruhiger Hinweis wenn offline, statt nur Fehlermeldungen. Lust 3 · S · niedrig
 
 ### Labor 🧪

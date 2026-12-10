@@ -139,3 +139,12 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - 30 neue Ideen (Nr. 35–64) in `IDEEN.md`, zwei davon bewusst verworfen und begründet (Markenrecht, Wetter-API).
   Favoriten: persistenter Speicher (schützt Daten, sofort), Undo nach Löschen, Erste Male, Duplikat-Warnung,
   Zeitraffer aller Fahrten (Labor), Umstiegszeit, Grenzübertritte.
+
+### 00:16 – Eigene Idee: Daten dauerhaft behalten (IDEEN Nr. 56)
+- **Was:** Nach dem Speichern einer Fahrt bzw. nach einem Import bittet die App den Browser um dauerhaften Speicher
+  (`navigator.storage.persist()`). Ohne das dürfen Safari/Chrome IndexedDB bei Platzmangel räumen – für eine App,
+  deren Daten nur lokal liegen, das größte Risiko. In den Einstellungen unter „Daten“ steht ehrlich, ob der Browser
+  die Daten dauerhaft behält, sonst die Empfehlung, ab und zu zu exportieren. Kein Nachfragen beim Start.
+- **Tests:** `persist.test.ts` (fragt nur wenn nötig, wirft nie). Headless-Chrome gewährt es nicht → Hinweis
+  „darf löschen“ sichtbar (Screenshot). Als installierte PWA gewährt Chrome es meist automatisch.
+- **Screenshot:** `docs/screenshots/nachtschicht/settings-data-kept-{light,dark}.png`
