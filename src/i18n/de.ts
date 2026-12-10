@@ -163,6 +163,7 @@ export const de: Record<TranslationKey, string> = {
   'profile.title': 'Profil',
   'profile.addName': 'Namen eintragen',
   'profile.km': 'Kilometer',
+  'profile.mi': 'Meilen',
   'badge.pin.firstTrip': 'ERSTE FAHRT',
   'badge.pin.km': 'KM',
   'badge.pin.countries': '4 LÄNDER',

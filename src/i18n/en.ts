@@ -161,6 +161,7 @@ export const en = {
   'profile.title': 'Profile',
   'profile.addName': 'Add your name',
   'profile.km': 'Kilometers',
+  'profile.mi': 'Miles',
   'badge.pin.firstTrip': 'FIRST RIDE',
   'badge.pin.km': 'KM',
   'badge.pin.countries': '4 COUNTRIES',

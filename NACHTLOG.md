@@ -72,3 +72,11 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   `bugs-labels-detail-{light,dark}.png`
 - **Beobachtet, nicht geändert:** Im manuellen Formular ist „Zug“ vorausgewählt, auch wenn beide Halte Bushaltestellen sind.
   Betreiber heißen teils sperrig („OEBB Personenverkehr AG Kundenservice“, aus den GTFS-Daten).
+
+### 23:58 – P0: Bug-Jagd, Teil 2 (P0 damit erledigt)
+- Einstellungen (Englisch, Meilen, Dunkel), ungültiger Import (klare Fehlermeldung ✓), Passport + Kategorie-Ansicht,
+  Profil mit Abzeichen, „Ich fahre jetzt“ durchgeklickt.
+- **Behoben:** Profil zeigte „241 mi“ mit der Unterschrift „Kilometer“. Passport-Ring sagte bei Meilen „noch 381 mi bis
+  621 mi“ – das Ziel ist das 1.000-km-Abzeichen, jetzt „noch 381 mi bis 1.000 km“.
+- **Kein Bug, aber vermerkt:** „Ich fahre jetzt“ öffnet bisher dasselbe Formular wie „Nachtragen“ → wird mit P1 Check-in echt.
+- **Screenshots:** `docs/screenshots/nachtschicht/bugs-passport-miles-dark.png`, `bugs-profile-miles-dark.png`, `bugs-bad-import-light.png`

@@ -22,7 +22,7 @@ export function PassportHero({ summary }: { summary: Summary }) {
     <section className="passport-hero card">
       <ProgressRing
         progress={goal.progress}
-        label={t('passport.ringLabel').replace('{km}', formatDistance(goal.goal, units, locale))}
+        label={t('passport.ringLabel').replace('{km}', formatDistance(goal.goal, 'km', locale))}
       >
         <span className="passport-hero__value">{value}</span>
         <span className="passport-hero__unit">{unit}</span>
@@ -30,7 +30,8 @@ export function PassportHero({ summary }: { summary: Summary }) {
       <div className="passport-hero__text">
         {comparison && <p className="passport-hero__comparison">{comparison}</p>}
         <p className="passport-hero__goal">
-          {t('passport.toGoal').replace('{rest}', toGo).replace('{goal}', formatDistance(goal.goal, units, locale))}
+          {/* The goal is a badge, and badges are named in km ("1,000 km"), whatever the units. */}
+          {t('passport.toGoal').replace('{rest}', toGo).replace('{goal}', formatDistance(goal.goal, 'km', locale))}
         </p>
       </div>
       <div className="passport-hero__facts">

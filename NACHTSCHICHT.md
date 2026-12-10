@@ -55,7 +55,7 @@ Arbeite in kleinen, abgeschlossenen Schritten (max. ca. 45 min pro Aufgabe). Lie
 ### P0 – Offenes fertigstellen
 - [x] **Umbenennung in "Transitly"**: UI-Texte de/en, Titel, PWA-Manifest, README, CLAUDE.md, docs, package.json. Datenbankname/localStorage-Schlüssel intern behalten (kommentieren). GitHub-Repo NICHT umbenennen (macht Johann) – nur im Log vermerken.
 - [x] **Testmatrix + `docs/coverage.md`**: mit wenigen echten Abfragen prüfen, welche Quelle wo greift (Haltestellensuche, Fahrplan, Streckenverlauf) für: Villach Hbf → Budapest-Keleti, Döbriach → Spittal (Bus), Wien U1, Tokio → Kyoto, New York Penn → Washington Union, Lissabon Cais do Sodré → Cacilhas (Fähre), Bangkok BTS, Lima (Bus), Kapstadt. Antworten als Fixtures speichern. Gefundene Bugs beheben.
-- [ ] **Bug-Jagd**: Alle Flows einmal komplett durchklicken (Fahrt suchen, nachtragen manuell, Detail, Löschen, Passport, Profil, Abzeichen, Einstellungen, Export/Import, hell/dunkel, offline). Alles Kaputte reparieren.
+- [x] **Bug-Jagd**: Alle Flows einmal komplett durchklicken (Fahrt suchen, nachtragen manuell, Detail, Löschen, Passport, Profil, Abzeichen, Einstellungen, Export/Import, hell/dunkel, offline). Alles Kaputte reparieren.
 
 ### P1 – Große geplante Features
 - [ ] **Check-in mit einem Tipp** ("Ich fahre jetzt"): Standort nur beim Tippen, Haltestellen in der Nähe (Transitous + OSM), Abfahrtstafel (letzte 10 + nächste 60 min), Tipp = eingecheckt. Aktive Fahrt im Live-Activity-Stil (Countdown nach Fahrplan, Fortschritt, nächster Halt, Halteliste), Ausstieg wählen/"Aussteigen". Aktive Fahrt übersteht App-Neustart. Ohne Netz: manuell. Gespeichert wird nur der gefahrene Abschnitt mit Halten + Geometrie.

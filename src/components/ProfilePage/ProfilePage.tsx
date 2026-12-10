@@ -47,7 +47,7 @@ export function ProfilePage({ trips, stations, visible, onOpenSettings }: Profil
       <ProfileCard name={name} home={home} since={since} onEdit={onOpenSettings}>
         <StatsRow
           items={[
-            { label: t('profile.km'), value: formatDistance(summary.km, units, locale) },
+            { label: t(units === 'mi' ? 'profile.mi' : 'profile.km'), value: formatDistance(summary.km, units, locale) },
             { label: t('profile.badges'), value: `${earned}/${badges.length}` },
             { label: t('profile.co2'), value: formatCo2(summary.co2Kg, locale) },
           ]}
