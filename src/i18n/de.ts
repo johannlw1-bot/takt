@@ -284,6 +284,8 @@ export const de: Record<TranslationKey, string> = {
   'checkin.cancelled': 'Fällt aus',
   'checkin.alight': 'Wo steigst du aus?',
   'checkin.other': 'Verbindung suchen oder manuell eintragen',
+  'home.onThisDay.one': 'Heute vor einem Jahr',
+  'home.onThisDay.other': 'Heute vor {count} Jahren',
   'co2.title': 'CO₂-Bilanz',
   'co2.byCar': 'Mit dem Auto',
   'co2.yours': 'Deine Fahrten',

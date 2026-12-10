@@ -282,6 +282,8 @@ export const en = {
   'checkin.cancelled': 'Cancelled',
   'checkin.alight': 'Where do you get off?',
   'checkin.other': 'Search a connection or enter by hand',
+  'home.onThisDay.one': 'A year ago today',
+  'home.onThisDay.other': '{count} years ago today',
   'co2.title': 'CO₂ balance',
   'co2.byCar': 'By car',
   'co2.yours': 'Your trips',

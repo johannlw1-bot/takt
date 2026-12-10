@@ -1,6 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { useI18n } from '../../i18n/context'
 import { formatDistance, formatNumber, localDateLong } from '../../lib/format'
+import { onThisDay } from '../../lib/onThisDay'
 import { computeStats, filterByPeriod, realTrips } from '../../lib/stats'
 import { useSettings } from '../../settings/context'
 import type { Station, Trip } from '../../types/transit'
@@ -43,6 +44,8 @@ export function TripsHome(props: TripsHomeProps) {
   const year = today.getFullYear()
   const yearKm = useMemo(() => computeStats(filterByPeriod(real, stations, year), stations).summary.km, [real, stations, year])
   const total = useMemo(() => computeStats(real, stations).summary, [real, stations])
+  // Demo trips have no past; only real ones are remembered.
+  const memory = useMemo(() => (isDemo ? null : onThisDay(real, stations, today)), [isDemo, real, stations, today])
   const greeting = name.trim() ? t('home.greeting').replace('{name}', name.trim()) : t('home.greetingAnonymous')
 
   return (
@@ -65,6 +68,11 @@ export function TripsHome(props: TripsHomeProps) {
         ]}
       />
       <HomeActions onRideNow={onRideNow} onLogPast={onLogPast} />
+      {memory && (
+        <PageSection title={memory.yearsAgo === 1 ? t('home.onThisDay.one') : t('home.onThisDay.other').replace('{count}', String(memory.yearsAgo))}>
+          <TripList trips={memory.trips} stations={stations} onSelect={onOpenTrip} />
+        </PageSection>
+      )}
       {sorted.length > 0 && (
         <PageSection title={t('home.recent')}>
           {isDemo && <p className="trips-home__hint">{t('sheet.demoHint')}</p>}

@@ -8,7 +8,7 @@ Umgesetzte Ideen werden mit ✅ und Commit markiert. 🧪 = gehört ins Labor.
 
 ### Erinnern & Erzählen
 1. **Fahrtenschreiber-Streifen** – jede Fahrt als schmaler Streifen wie ein Tachograph-Papier: Zeitachse, Halte als Kerben, Umstiege als Lücken. Im Detail unter der Karte. Lust 4 · M · niedrig
-2. **„Heute vor einem Jahr"** – ruhige Karte oben auf der Startseite, wenn es an diesem Kalendertag eine Fahrt gab (auch „vor 3 Monaten"). Lust 4 · S · niedrig
+2. ✅ **„Heute vor einem Jahr"** – ruhige Karte oben auf der Startseite, wenn es an diesem Kalendertag eine Fahrt gab (auch „vor 3 Monaten"). Lust 4 · S · niedrig
 3. **Fahrtnotiz mit Fensterblick** – eine Zeile pro Fahrt („Nebel über dem Wörthersee"), im Detail und im Jahresbuch. Lust 4 · S · niedrig (braucht Bearbeiten)
 4. **Jahresbuch** – druckbares, ruhiges A5-Heft (print CSS): pro Monat eine Doppelseite mit Netzkarte, Zahlen, Notizen. Lust 5 · L · niedrig
 5. **Zeitreise-Netz** – Schieberegler unter der Pass-Karte: das persönliche Netz wächst Monat für Monat. Lust 5 · M · niedrig

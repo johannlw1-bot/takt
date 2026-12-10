@@ -209,3 +209,11 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Screenshots:** `docs/screenshots/nachtschicht/checkin-{start,nearby,board,alight,saved}-{light,dark}.png`
 - **Teil 2 offen:** aktive Fahrt im Live-Activity-Stil (Countdown, Fortschritt, nächster Halt, „Aussteigen“),
   übersteht Neustart.
+
+### 00:35 – Eigene Idee: Heute vor einem Jahr (IDEEN Nr. 2)
+- **Was:** Gab es an diesem Kalendertag in einem früheren Jahr Fahrten, zeigt die Startseite über „Letzte Fahrten“ die
+  Sektion „Heute vor einem Jahr“ (bzw. „vor 3 Jahren“, das jüngste passende Jahr) mit diesen Fahrten zum Antippen.
+  Tag in Ortszeit der Abfahrt; Demo-Fahrten nie. Logik `src/lib/onThisDay.ts`.
+- **Tests:** `onThisDay.test.ts` (jüngstes Jahr, heutiger Tag zählt nicht, Ortszeit über Mitternacht). 132 grün.
+- **Screenshot:** `docs/screenshots/nachtschicht/on-this-day-{light,dark}.png`
+- **Gesehen, offen:** Auf der Übersichtskarte wird „Spittal an der Drau“ am linken Rand abgeschnitten → nächste Bug-Runde.
