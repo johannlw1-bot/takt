@@ -137,7 +137,7 @@ Jetzt, wo es Check-in und Live-Fahrt gibt: Was macht das Unterwegssein schöner?
 83. **Japanische Bezirksnamen** – „千代田区" in der Suche durch Stadtnamen ersetzen. Lust 3 · S · niedrig
 84. **Leerer Pass, schöner** – statt Nullen eine Einladung mit Beispiel. Lust 3 · S · niedrig
 85. **Tastatur-Kürzel am Desktop** – „n" = neue Fahrt, „/" = Suche. Lust 2 · S · niedrig
-86. **Fehlerseite** – wenn die App selbst crasht: ruhige Seite mit „Daten sind sicher" + Export-Knopf. Lust 5 · S · niedrig
+86. ✅ **Fehlerseite** – wenn die App selbst crasht: ruhige Seite mit „Daten sind sicher" + Export-Knopf. Lust 5 · S · niedrig
 
 ### Labor 🧪
 87. **Abfahrts-Ton** – kurzer Zwei-Ton-Gong beim Einchecken (WebAudio, leise, aus per Default). Lust 3 · S · niedrig

@@ -236,3 +236,13 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - 30 neue Ideen (Nr. 65–94) in `IDEEN.md`, rund um Live-Fahrt, Erzählen, Karte, Qualität, Labor; zwei verworfen
   (Audio-Aufnahmen, Offline-Fahrpläne). Favoriten: Fehlerseite, Verkehrsmittel raten, Betreiber aufräumen,
   Live-Punkt auf der Karte, Pendler-Kalender, Zeitraffer (Labor).
+
+### 00:40 – Eigene Idee: Fehlerseite (IDEEN Nr. 86) + Härtung
+- **Was:** Stürzt die App beim Zeichnen ab, erscheint statt eines weißen Bildschirms eine ruhige Seite: „Da ist etwas
+  schiefgelaufen – deine Fahrten sind sicher auf diesem Gerät“, „Neu laden“, „Fahrten exportieren“, Fehlertext unter
+  „Details“ (`ErrorBoundary` um die App, innerhalb der Übersetzung).
+- **Bug gefunden und behoben:** Zum Testen habe ich einen kaputten `activeRide`-Eintrag in IndexedDB geschrieben. Das hat
+  die App bei *jedem* Start abstürzen lassen – man wäre nie mehr hineingekommen. Die Live-Karte prüft den gespeicherten
+  Wert jetzt (`isActiveRide`), ignoriert Kaputtes und räumt es auf.
+- **Tests:** `liveRide.test.ts` (gültig/ungültig). Browser: kaputter Eintrag → vorher Fehlerseite, jetzt normaler Start.
+- **Screenshot:** `docs/screenshots/nachtschicht/error-screen-{light,dark}.png` (aufgenommen vor der Härtung)

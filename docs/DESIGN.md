@@ -270,3 +270,9 @@ in `--color-live` with a small solid dot, the line pill and "→ headsign" (mute
 line with the arrival; a 4 px progress bar filled in `--color-live`; "Ausstieg wählen" (secondary)
 and "Aussteigen" (primary); "Check-in verwerfen" as a small text link. The live color stays on the
 status, the progress and nothing else.
+
+## Error screen
+
+If the app itself crashes: a calm full page on `--color-bg`, vertically centered: title (1.5rem
+semibold), a muted sentence that the trips are safe on this device, "Neu laden" (primary) and
+"Fahrten exportieren" (secondary) full width, and the error message folded away under "Details".

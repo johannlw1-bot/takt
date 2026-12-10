@@ -3,7 +3,7 @@ import { useI18n } from '../../i18n/context'
 import { courseStops } from '../../lib/checkIn'
 import { formatMinutes, lineLabel, localTime, shortStationName } from '../../lib/format'
 import { legLine, toTransportMode } from '../../lib/itinerary'
-import { rideState } from '../../lib/liveRide'
+import { isActiveRide, rideState } from '../../lib/liveRide'
 import { useSettings } from '../../settings/context'
 import { AlightList } from '../CheckIn/AlightList'
 import { LinePlate } from '../LinePlate/LinePlate'
@@ -20,7 +20,13 @@ const TICK_MS = 30_000
  */
 export function LiveRide({ onSaved }: { onSaved: (tripId: number) => void }) {
   const { t } = useI18n()
-  const ride = useSettings().settings.activeRide
+  const { settings, updateSettings } = useSettings()
+  // A broken stored ride must never take the start screen down: ignore it and clear it.
+  const ride = isActiveRide(settings.activeRide) ? settings.activeRide : null
+  const broken = settings.activeRide != null && !ride
+  useEffect(() => {
+    if (broken) updateSettings({ activeRide: null })
+  }, [broken, updateSettings])
   const [now, setNow] = useState(() => new Date())
   const [choosing, setChoosing] = useState(false)
   const actions = useRideActions(ride, onSaved)

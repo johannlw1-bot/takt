@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { MotisItinerary } from '../api/transitous'
 import course from '../providers/__fixtures__/checkin/trip-nj40236.json'
 import { courseStops } from './checkIn'
-import { alightNow, rideState, type ActiveRide } from './liveRide'
+import { alightNow, isActiveRide, rideState, type ActiveRide } from './liveRide'
 
 // NJ 40236: Villach 23:45 UTC → Salzburg 02:55 arr / 03:33 dep → … → Linz 04:58 arr → … → Wien Hbf.
 const trip = course as MotisItinerary
@@ -35,5 +35,16 @@ describe('live ride', () => {
     expect(stops[alightNow(ride, at('2026-12-11T03:50:00Z'))].name).toBe('Salzburg Hauptbahnhof')
     // Before departure there is nothing behind you: the next stop.
     expect(alightNow(ride, at('2026-12-10T23:40:00Z'))).toBe(villach + 1)
+  })
+})
+
+describe('stored ride', () => {
+  it('accepts a real ride and rejects broken ones', () => {
+    expect(isActiveRide(ride)).toBe(true)
+    expect(isActiveRide({ ...ride, alight: linz })).toBe(true)
+    expect(isActiveRide(null)).toBe(false)
+    expect(isActiveRide({ board: 3 })).toBe(false)
+    expect(isActiveRide({ ...ride, board: 99 })).toBe(false)
+    expect(isActiveRide({ ...ride, alight: villach })).toBe(false)
   })
 })

@@ -56,3 +56,12 @@ export function alightNow(ride: ActiveRide, now: Date): number {
   const atNext = arrives(stops[state.next]) <= now.getTime()
   return Math.max(ride.board + 1, atNext ? state.next : state.next - 1)
 }
+
+/** Is a stored value a usable ride? (Old versions or an interrupted write may leave anything.) */
+export function isActiveRide(value: unknown): value is ActiveRide {
+  const r = value as ActiveRide | null
+  const leg = r?.course?.legs?.[0]
+  if (!leg?.from || !leg.to || typeof r!.board !== 'number' || !r!.stop) return false
+  const count = (leg.intermediateStops?.length ?? 0) + 2
+  return r!.board >= 0 && r!.board < count - 1 && (r!.alight == null || (r!.alight > r!.board && r!.alight < count))
+}
