@@ -230,3 +230,9 @@ theme (`src/components/ShareCard/`): brand and date on top, the route on a `--ma
 tiles) with ringed end dots and their names on the side away from the line, line pills, "A → B" as
 large as fits, three key figures, attribution line at the bottom. Opened from the share button in
 the trip detail; the preview dialog offers the system share sheet or "Bild sichern".
+
+## KlimaTicket card
+
+Passport → "Hat sich gelohnt?" (only with a ticket entered in the settings): verdict as a 1.25rem
+semibold sentence, then ticket price (muted) and estimated single tickets (text color) as two
+3 px bars, the larger full width, then rides and validity and the estimate note, both muted.

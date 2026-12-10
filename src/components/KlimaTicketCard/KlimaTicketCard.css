@@ -1,0 +1,62 @@
+.klima-card {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5) var(--space-5);
+}
+
+.klima-card__verdict {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.klima-card__rows {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.klima-card__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2);
+  align-items: baseline;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.klima-card__eur {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.klima-card__row--ticket {
+  color: var(--color-text-muted);
+}
+
+.klima-card__track {
+  grid-column: 1 / -1;
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-2);
+}
+
+.klima-card__track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-text);
+}
+
+.klima-card__row--ticket .klima-card__track span {
+  background: var(--color-text-muted);
+}
+
+.klima-card__meta {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}

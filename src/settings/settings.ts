@@ -1,3 +1,4 @@
+import type { KlimaTicket } from '../lib/klimaTicket'
 import type { LabFlags } from './lab'
 
 export type LanguageSetting = 'system' | 'en' | 'de'
@@ -15,6 +16,8 @@ export interface Settings {
   home: string
   /** ISO time of the first app start ("Dabei seit …"); set once by ensureMemberSince. */
   memberSince: string
+  /** The user's KlimaTicket for the "paid off?" card; null: switched off. */
+  klimaTicket: KlimaTicket | null
   /** Experiments switched on in the lab (see lab.ts); all off by default. */
   lab: LabFlags
 }
@@ -26,6 +29,7 @@ export const DEFAULT_SETTINGS: Settings = {
   name: '',
   home: '',
   memberSince: '',
+  klimaTicket: null,
   lab: {},
 }
 

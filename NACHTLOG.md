@@ -10,6 +10,9 @@ Screenshot-Pfade, offene Punkte.
 - **Linienlisten prüfen:** `src/data/networks/*.ts` (Stand Dez. 2026 aus meinem Wissen): Wiener Straßenbahn
   ohne die neuen Linien 12 und 27 (war mir unsicher, ob sie schon fahren), Graz nur Tageslinien 1/3/4/5/6/7,
   S-Bahn Kärnten S1–S4. Bitte ergänzen/korrigieren – je Netz eine Datei.
+- **KlimaTicket-Preismodell prüfen** (`docs/klimaticket.md`): Ich habe aus dem Gedächtnis kalibriert (Stadt 3,20 €,
+  Bahn 0,25 €/km bis 50 km, danach 0,17 €/km). Passt das ungefähr zu deinen echten Fahrten? Regionale
+  KlimaTickets (Kärnten) werden derzeit wie das Ö-Ticket gerechnet – brauchst du das genauer?
 - **CO₂-Faktoren bitte gegenprüfen:** Ich habe die UBA-Werte 2024 (TREMOD 6.71B) nur aus Suchauszügen, nicht aus der
   PDF selbst (`docs/co2.md` verlinkt sie). Fähre (0,12) und Seilbahn (0,042) sind eigene Annahmen – ok so?
 
@@ -140,7 +143,7 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   Favoriten: persistenter Speicher (schützt Daten, sofort), Undo nach Löschen, Erste Male, Duplikat-Warnung,
   Zeitraffer aller Fahrten (Labor), Umstiegszeit, Grenzübertritte.
 
-### 00:16 – Eigene Idee: Daten dauerhaft behalten (IDEEN Nr. 56)
+### 00:14 – Eigene Idee: Daten dauerhaft behalten (IDEEN Nr. 56)
 - **Was:** Nach dem Speichern einer Fahrt bzw. nach einem Import bittet die App den Browser um dauerhaften Speicher
   (`navigator.storage.persist()`). Ohne das dürfen Safari/Chrome IndexedDB bei Platzmangel räumen – für eine App,
   deren Daten nur lokal liegen, das größte Risiko. In den Einstellungen unter „Daten“ steht ehrlich, ob der Browser
@@ -148,3 +151,12 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Tests:** `persist.test.ts` (fragt nur wenn nötig, wirft nie). Headless-Chrome gewährt es nicht → Hinweis
   „darf löschen“ sichtbar (Screenshot). Als installierte PWA gewährt Chrome es meist automatisch.
 - **Screenshot:** `docs/screenshots/nachtschicht/settings-data-kept-{light,dark}.png`
+
+### 00:20 – P1: KlimaTicket-Rechner
+- **Was:** Einstellungen → „KlimaTicket“: An/Aus, Preis, gültig ab/bis (bis = automatisch ein Jahr). Im Pass die Karte
+  „Hat sich gelohnt?“: Urteil als Satz („Noch 50 €, bis es sich lohnt“ / „Ja: rund 312 € gespart“), Ticketpreis gegen
+  geschätzte Einzeltickets als zwei Balken, Zahl der Fahrten, Zeitraum, Hinweis „Schätzung“. Gezählt werden nur
+  Fahrten in Österreich im Gültigkeitszeitraum mit Bahn/Bus/Tram/U-Bahn. Kein Preis vorgeschlagen.
+- **Annahmen:** `docs/klimaticket.md` (Fragen oben).
+- **Tests:** `klimaTicket.test.ts` (Modi, Ausland, Zeitraum inkl. Mitternacht in Wiener Zeit, Jahresende). 114 grün.
+- **Screenshots:** `docs/screenshots/nachtschicht/klimaticket-{settings,card}-{light,dark}.png`

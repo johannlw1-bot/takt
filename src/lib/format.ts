@@ -153,6 +153,12 @@ export function monthYear(iso: string, locale: Locale, tz?: string): string {
 }
 
 /** "14. März 2026" / "March 14, 2026". */
+/** A calendar day "YYYY-MM-DD" as "1. Jan. 2026" / "1 Jan 2026" (no time zone involved). */
+export function shortDay(day: string, locale: Locale): string {
+  const [y, m, d] = day.split('-').map(Number)
+  return new Intl.DateTimeFormat(FORMAT_LOCALE[locale], { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, d)))
+}
+
 export function dayMonthYear(iso: string, locale: Locale, tz?: string): string {
   return new Intl.DateTimeFormat(FORMAT_LOCALE[locale], { day: 'numeric', month: 'long', year: 'numeric', timeZone: tz }).format(new Date(iso))
 }

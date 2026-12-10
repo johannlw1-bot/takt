@@ -154,3 +154,13 @@
   font-size: 0.9375rem;
   font-weight: 600;
 }
+
+.settings__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.settings__row .field-input {
+  min-width: 0;
+}
