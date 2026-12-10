@@ -7,6 +7,8 @@ Screenshot-Pfade, offene Punkte.
 
 - **Bangkok BTS als Zug oder Metro?** MOTIS meldet die BTS als `SUBURBAN` → Kategorie *Zug*. Gefühlt ist sie eine
   Metro (Hochbahn). Soll ich Linien wie BTS/MRT/Skytrain per Namensliste zur Metro machen? (Heute Nacht nicht geändert.)
+- **CO₂-Faktoren bitte gegenprüfen:** Ich habe die UBA-Werte 2024 (TREMOD 6.71B) nur aus Suchauszügen, nicht aus der
+  PDF selbst (`docs/co2.md` verlinkt sie). Fähre (0,12) und Seilbahn (0,042) sind eigene Annahmen – ok so?
 
 ## Runden
 
@@ -80,3 +82,12 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   621 mi“ – das Ziel ist das 1.000-km-Abzeichen, jetzt „noch 381 mi bis 1.000 km“.
 - **Kein Bug, aber vermerkt:** „Ich fahre jetzt“ öffnet bisher dasselbe Formular wie „Nachtragen“ → wird mit P1 Check-in echt.
 - **Screenshots:** `docs/screenshots/nachtschicht/bugs-passport-miles-dark.png`, `bugs-profile-miles-dark.png`, `bugs-bad-import-light.png`
+
+### 00:05 – P1: CO₂-Bilanz
+- **Was:** Faktoren auf Umweltbundesamt 2024 umgestellt (vorher grobe Werte ohne Quelle), Zug/Bus nach Nah-/Fernverkehr
+  (> 50 km). Neue Passport-Karte „CO₂-Bilanz“: Auto vs. deine Fahrten als zwei feine Balken, „53 kg gespart – 84 %
+  weniger“. Detail und Profil nutzen dieselbe Rechnung. Quellen und Annahmen: `docs/co2.md`, Design in DESIGN.md.
+- **Warum:** Backlog P1; die bisherigen Werte hatten keine belegte Quelle.
+- **Tests:** Faktoren-Tests angepasst/erweitert, 96 grün, Build/Lint grün.
+- **Screenshots:** `docs/screenshots/nachtschicht/co2-passport-{light,dark}.png`
+- **Offen:** Faktoren gegen die UBA-PDF prüfen (siehe Fragen).

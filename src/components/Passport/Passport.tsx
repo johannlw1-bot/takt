@@ -9,6 +9,7 @@ import { CategoryDetail } from '../CategoryDetail/CategoryDetail'
 import { Icon } from '../Icon/Icon'
 import { MapCard } from '../MapCard/MapCard'
 import { ModeBreakdown } from '../ModeBreakdown/ModeBreakdown'
+import { Co2Balance } from '../Co2Balance/Co2Balance'
 import { Page, PageHeader, PageSection as PassportSection } from '../Page/Page'
 import { PassportEmpty } from '../PassportEmpty/PassportEmpty'
 import { PassportHero } from '../PassportHero/PassportHero'
@@ -94,6 +95,9 @@ export function Passport({ trips, stations, visible, onOpenTrip, onAddTrip, onOp
             <PassportHero summary={stats.summary} />
             <PassportSection title={t('passport.categories')}>
               <ModeBreakdown categories={stats.categories} onSelect={openCategory} />
+            </PassportSection>
+            <PassportSection title={t('co2.title')}>
+              <Co2Balance emittedKg={stats.summary.co2EmittedKg} carKg={stats.summary.co2CarKg} />
             </PassportSection>
             <PassportSection title={t('passport.highlights')}>
               <PassportHighlights stats={stats} stations={stationsById} onOpenTrip={onOpenTrip} />

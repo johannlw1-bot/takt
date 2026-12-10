@@ -60,7 +60,7 @@ Arbeite in kleinen, abgeschlossenen Schritten (max. ca. 45 min pro Aufgabe). Lie
 ### P1 – Große geplante Features
 - [ ] **Check-in mit einem Tipp** ("Ich fahre jetzt"): Standort nur beim Tippen, Haltestellen in der Nähe (Transitous + OSM), Abfahrtstafel (letzte 10 + nächste 60 min), Tipp = eingecheckt. Aktive Fahrt im Live-Activity-Stil (Countdown nach Fahrplan, Fortschritt, nächster Halt, Halteliste), Ausstieg wählen/"Aussteigen". Aktive Fahrt übersteht App-Neustart. Ohne Netz: manuell. Gespeichert wird nur der gefahrene Abschnitt mit Halten + Geometrie.
 - [ ] **Linien sammeln**: Netze mit Linienlisten (Start: Wiener U-Bahn aus der vorhandenen Datei, Wiener Straßenbahn, Grazer Tram, S-Bahn Kärnten). Fortschritt pro Netz, eigene Ansicht im Profil. Datenstruktur so, dass neue Netze nur eine Datei sind.
-- [ ] **CO₂-Bilanz**: pro Fahrt und gesamt gegenüber Auto (Faktoren mit Quelle in docs/ dokumentieren), im Detail, Passport und Profil.
+- [x] **CO₂-Bilanz**: pro Fahrt und gesamt gegenüber Auto (Faktoren mit Quelle in docs/ dokumentieren), im Detail, Passport und Profil.
 - [ ] **KlimaTicket-Rechner**: in den Einstellungen einschaltbar (Preis + Gültigkeitszeitraum eingeben). Vergleich mit geschätzten Einzelticketpreisen (Annahmen dokumentieren, klar als Schätzung kennzeichnen). Karte im Passport "Hat sich gelohnt?".
 - [ ] **Transitly Wrapped**: Jahresrückblick als 4–6 teilbare Story-Bilder (1080x1920, im Stein-Look, offline per Canvas erzeugt), Teilen über Web Share API bzw. Download.
 - [ ] **Teilbare Fahrt-Karte**: einzelne Fahrt als schönes Bild (Karte + Linie + Eckdaten) teilen.

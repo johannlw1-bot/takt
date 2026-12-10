@@ -173,7 +173,9 @@ turn (none with reduced motion).
 - **Passport:** period segment pill (All / years); under "All" a muted line with the real span
   ("Seit 14. März 2026", also for the share view). Hero card with a **progress ring** (kilometers in
   the middle, the ring = progress to the next km badge) and four key figures. "By mode" as a list with
-  thin bars in the mode color. Small distances are compared to a fitting route ("about Vienna →
+  thin bars in the mode color. "CO₂ balance": two thin bars, "by car" (muted, full width) and "your
+  trips" (text color, in proportion), then "x kg saved" and a muted note that it is an estimate
+  (`docs/co2.md`). Small distances are compared to a fitting route ("about Vienna →
   Venice") instead of "0.02 × around the Earth".
 - **Profile:** avatar (initials), name, home town, a muted line "Dabei seit Dezember 2026" (plus
   "Fahrten seit …" when the oldest trip is from another month), figures (km, badges x/total, CO₂ saved), badge grid
