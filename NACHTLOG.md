@@ -134,3 +134,8 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   Zug-Track + manuelle Fahrt (gestrichelt) angesehen.
 - **Screenshots:** `docs/screenshots/nachtschicht/share-{dialog,image-train,image-manual}-{light,dark}.png`
 - **Nicht testbar hier:** das echte Teilen-Menü auf dem Handy (headless). Bitte am iPhone einmal ausprobieren.
+
+### 00:12 – Ideen-Ritual, Runde 2
+- 30 neue Ideen (Nr. 35–64) in `IDEEN.md`, zwei davon bewusst verworfen und begründet (Markenrecht, Wetter-API).
+  Favoriten: persistenter Speicher (schützt Daten, sofort), Undo nach Löschen, Erste Male, Duplikat-Warnung,
+  Zeitraffer aller Fahrten (Labor), Umstiegszeit, Grenzübertritte.

@@ -36,7 +36,7 @@ Umgesetzte Ideen werden mit ✅ und Commit markiert. 🧪 = gehört ins Labor.
 21. **Leise Fußnoten** – unter Statistiken menschliche Vergleiche: „So lange wie 14 Folgen Tatort", „Du warst 3 Tage unterwegs". Lust 4 · S · niedrig
 
 ### Teilen
-22. **Fahrt-Karte als Bild** (Backlog P1) – Linie + Eckdaten auf Stein-Papier, 1080×1350. Lust 5 · M · niedrig
+22. ✅ **Fahrt-Karte als Bild** (Backlog P1) – Linie + Eckdaten auf Stein-Papier, 1080×1350. Lust 5 · M · niedrig
 23. **Wrapped** (Backlog P1) – Jahresrückblick als Story-Bilder. Lust 5 · L · niedrig
 24. **Postkarte** – Rückseite mit Briefmarke (der Bahnhofs-Stempel), Vorderseite Netz-Schattenriss; Teilen als Bild. Lust 4 · M · niedrig
 
@@ -56,3 +56,51 @@ Umgesetzte Ideen werden mit ✅ und Commit markiert. 🧪 = gehört ins Labor.
 Nach P0, im Wechsel mit dem Backlog: **32 Tageszeit-Uhr**, **9 Rekorde**, **7 Bahnhofs-Stempel**,
 **13 Fahrt abspielen**, **14 Netz-Schattenriss**, **20 rollender Zähler**, **17 Abfahrts-Ton (Labor)**,
 **2 Heute vor einem Jahr**, **28 Wie gestern**.
+
+## Runde 2 (11. Dez. 2026, 00:12)
+
+Nach den ersten Runden: Was fehlt, wenn man die App eine Woche lang wirklich benutzt?
+
+### Unterwegs
+35. **Umstiegs-Ampel** – bei mehrteiligen Fahrten im Detail die Umstiegszeit zwischen Ankunft und Abfahrt („7 min in Bruck"), knapp (<5 min) in Text-Fett, ohne Farbe. Lust 4 · S · niedrig
+36. **Ruhemodus fürs Pendeln** – die Pendelstrecke als ein Tipp auf der Startseite („Spittal → Villach, 07:12?"). Lust 4 · M · niedrig
+37. **Fensterplatz-Seite** – aus Track-Richtung und Sonnenstand: „Sonne kam von links". Offline berechnet. 🧪 Lust 4 · M · niedrig
+38. **Tunnel-Zähler** – OSM-Tunnelabschnitte entlang der Strecke zählen („11 Tunnel, 9,4 km im Berg"). Braucht OSM-Abfrage, daher später/vorsichtig. Lust 4 · L · mittel (Fair Use)
+39. **Höhenprofil** – Strecke als ruhige Silhouette (Semmering!), aus offenen Höhendaten. Lust 5 · L · mittel
+40. **Grenzübertritte** – im Detail „Grenze bei Tarvisio, 09:14", aus Track + Ländergrenzen. Lust 4 · M · niedrig
+
+### Sammeln
+41. **Bahnhofs-Album** – alle Stationen, an denen man je ein- oder ausgestiegen ist, alphabetisch, mit erstem Besuch. Lust 4 · S · niedrig
+42. **Lieblingslinie des Monats** – kleine Zeile im Passport. Lust 3 · S · niedrig
+43. **Seltene Linien** – Linien, die man nur einmal gefahren ist, als „Einzelstücke". Lust 3 · S · niedrig
+44. **Nachtzug-Logbuch** – eigene kleine Sammlung für Fahrten über Mitternacht. Lust 3 · S · niedrig
+45. **Höchster Punkt** – höchste je erreichte Station (Seilbahn, Bergbahn), aus OSM-Höhe falls vorhanden. Lust 4 · S · niedrig
+46. **Netz-Vollständigkeit auf der Karte** – im Netz-Detail die gefahrenen Linien als Linien auf der Karte. Lust 4 · L · mittel (Daten)
+
+### Erinnern
+47. **Jahresbuch** – eine lange, ruhige Seite pro Jahr: Monate, Karte, Rekorde, Notizen. Druckbar. Lust 5 · L · niedrig
+48. **Erste Male** – „Erste Fahrt in Italien", „Erste Seilbahn" als Zeitleiste im Profil. Lust 5 · S · niedrig
+49. **Jubiläen** – „Heute vor einem Jahr deine erste Fahrt mit Transitly". Lust 3 · S · niedrig
+50. **Stille Statistik** – Wochenansicht als einfacher Satz statt Diagramm: „Diese Woche 6 Fahrten, 2 h 10 min." Lust 3 · S · niedrig
+51. **Monatsstreifen** – 12 kleine Balken für das Jahr im Passport. Lust 3 · S · niedrig
+
+### Qualität & Vertrauen
+52. **Datenexport-Erinnerung** – nach 20 neuen Fahrten ein ruhiger Hinweis „Sicherung exportieren?" (alles lokal!). Lust 4 · S · niedrig
+53. **Duplikat-Warnung** – beim Speichern: „Diese Fahrt hast du schon" (gleiche Linie, gleiche Abfahrt). Lust 4 · S · niedrig
+54. **Undo nach Löschen** – 5 s „Rückgängig"-Leiste statt nur Bestätigungsdialog. Lust 4 · S · niedrig
+55. **Speicher-Ansicht** – „312 Fahrten, 18 MB Strecken" in den Einstellungen; Tracks ggf. vereinfachen. Lust 3 · S · niedrig
+56. **Persistenter Speicher** – `navigator.storage.persist()` anfragen, damit iOS/Chrome die Daten nicht räumen. Lust 5 · S · niedrig
+57. **Offline-Anzeige** – kleiner, ruhiger Hinweis wenn offline, statt nur Fehlermeldungen. Lust 3 · S · niedrig
+
+### Labor 🧪
+58. **Kompass-Modus** – im Check-in die Fahrtrichtung als Pfeil. Lust 3 · M · mittel
+59. **Klangkarte** – jede Fahrt ein kurzer Ton, Tonhöhe nach Distanz; das Jahr als Melodie. Lust 3 · M · niedrig
+60. **Zeitraffer aller Fahrten** – die Übersichtskarte spielt das Jahr ab, Fahrt für Fahrt. Lust 5 · M · niedrig
+61. **Linien-Schrift** – Liniennummern im Stil des jeweiligen Netzes? Verworfen: Markenrecht/Design-Regeln. Lust 2 · – · hoch
+62. **Dunkle Karte nach Sonnenuntergang** – Erscheinung „Automatisch" nach Sonnenstand am Heimatort. Lust 3 · S · niedrig
+63. **Fahrt-Haiku** 🧪 – drei Zeilen aus Eckdaten, rein regelbasiert (keine KI-API). Lust 2 · S · niedrig
+64. **Zug-Wetter** – Wetter zur Fahrtzeit? Verworfen: braucht API mit Key/Kosten oder unfaire Nutzung. Lust 3 · – · hoch
+
+## Favoriten Runde 2
+**56 Persistenter Speicher** (klein, schützt Nutzerdaten – sofort), **54 Undo nach Löschen**, **48 Erste Male**,
+**53 Duplikat-Warnung**, **60 Zeitraffer aller Fahrten (Labor)**, **35 Umstiegs-Ampel**, **40 Grenzübertritte**.
