@@ -182,7 +182,9 @@ turn (none with reduced motion).
   Venice") instead of "0.02 × around the Earth".
 - **Profile:** avatar (initials), name, home town, a muted line "Dabei seit Dezember 2026" (plus
   "Fahrten seit …" when the oldest trip is from another month), figures (km, badges x/total, CO₂ saved), badge grid
-  with three columns.
+  with three columns. "Netze": one card per network (`src/data/networks/`) with "x von y Linien", a
+  thin progress bar and every line as a pill – ridden lines as the normal line pill, missing ones as
+  a muted dashed outline of the same size.
 - **Trip detail:** full-screen map zoomed to the trip; a bottom sheet with line pill, operator, title,
   date and time (always, in the departure stop's time zone), figures and the list of stops.
 

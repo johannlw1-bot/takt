@@ -1,4 +1,6 @@
+import { wienUbahn } from '../data/networks/wienUbahn'
 import { VIENNA_UBAHN_LINES } from '../data/viennaUbahn'
+import { networkLine } from './networks'
 import { TRANSPORT_MODES, type Leg, type Station, type Trip } from '../types/transit'
 import { AUSTRIAN_STATES, austrianStateAt } from './austria'
 import { legKm, realTrips } from './stats'
@@ -58,9 +60,6 @@ export function isNightTrain(leg: Leg, trip: Trip, stations: Map<string, Station
   return dep.hour >= NIGHT_FROM_HOUR && arr.day > dep.day
 }
 
-/** "U 6", "u6" → "U6". */
-const normalizeLine = (line?: string) => line?.replace(/\s+/g, '').toUpperCase()
-
 export function computeBadges(trips: Trip[], stations: Map<string, Station>): BadgeStatus[] {
   const earned = new Map<BadgeId, string>()
   const earn = (id: BadgeId, at: string) => {
@@ -96,10 +95,9 @@ export function computeBadges(trips: Trip[], stations: Map<string, Station>): Ba
         const state = lookupState(stop.id, stop.lon, stop.lat)
         if (state) states.add(state)
       }
-      const line = normalizeLine(leg.line)
-      const from = stations.get(leg.fromId)
-      const inVienna = from && lookupState(from.id, from.lon, from.lat) === 'Wien'
-      if (leg.mode === 'metro' && inVienna && line && (VIENNA_UBAHN_LINES as readonly string[]).includes(line)) ubahn.add(line)
+      // The same rule as the networks in the profile, so badge and network never disagree.
+      const line = networkLine(wienUbahn, leg, stations)
+      if (line) ubahn.add(line)
     }
     for (const [id, goal] of Object.entries(KM_GOALS) as [BadgeId, number][]) if (km >= goal) earn(id, at)
     if (countries.size >= COUNTRY_GOAL) earn('border-crosser', at)

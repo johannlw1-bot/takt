@@ -7,6 +7,9 @@ Screenshot-Pfade, offene Punkte.
 
 - **Bangkok BTS als Zug oder Metro?** MOTIS meldet die BTS als `SUBURBAN` → Kategorie *Zug*. Gefühlt ist sie eine
   Metro (Hochbahn). Soll ich Linien wie BTS/MRT/Skytrain per Namensliste zur Metro machen? (Heute Nacht nicht geändert.)
+- **Linienlisten prüfen:** `src/data/networks/*.ts` (Stand Dez. 2026 aus meinem Wissen): Wiener Straßenbahn
+  ohne die neuen Linien 12 und 27 (war mir unsicher, ob sie schon fahren), Graz nur Tageslinien 1/3/4/5/6/7,
+  S-Bahn Kärnten S1–S4. Bitte ergänzen/korrigieren – je Netz eine Datei.
 - **CO₂-Faktoren bitte gegenprüfen:** Ich habe die UBA-Werte 2024 (TREMOD 6.71B) nur aus Suchauszügen, nicht aus der
   PDF selbst (`docs/co2.md` verlinkt sie). Fähre (0,12) und Seilbahn (0,042) sind eigene Annahmen – ok so?
 
@@ -101,3 +104,12 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   Trackpunkte → Stack-Überlauf). Kam aus meinem Beschriftungs-Fix vorhin; jetzt eine Schleife.
 - **Tests:** `dayClock.test.ts` (Zeitzonen, über Mitternacht, Fahrtyp). 99 grün, Build/Lint grün. Mit 31 Testfahrten geprüft.
 - **Screenshots:** `docs/screenshots/nachtschicht/idea-dayclock-{light,dark}.png`
+
+### 00:30 – P1: Linien sammeln
+- **Was:** Netze als Daten (`src/data/networks/`, ein Netz = eine Datei + ein Eintrag in `index.ts`): Wiener U-Bahn,
+  Wiener Straßenbahn, Grazer Straßenbahn, S-Bahn Kärnten. Eine Fahrt zählt, wenn Verkehrsmittel und Liniencode passen
+  („STR 49“ → „49“) und Ein- oder Ausstieg im Gebiet liegt. Neue Profil-Sektion „Netze“: Fortschritt + alle Linien
+  als Pillen (gefahren / gestrichelt offen). Das U-Bahn-Abzeichen nutzt jetzt dieselbe Regel.
+- **Tests:** `networks.test.ts` (Liniencodes, Stadt/Modus-Abgrenzung, Münchner U3 zählt nicht für Wien). 102 grün.
+- **Screenshots:** `docs/screenshots/nachtschicht/networks-profile-{light,dark}.png`
+- **Offen:** Linienlisten prüfen (Fragen oben); Netzansicht könnte später eine eigene Seite mit Netzplan bekommen.
