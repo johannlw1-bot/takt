@@ -252,3 +252,10 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   Label auf die Außenseite zurück. Jetzt bekommen Punkte im äußeren Viertel des Ausschnitts nie die Außenseite (lieber
   oben/unten oder gar nicht als halb). Dazu: `useLab` übersteht einen kaputten gespeicherten Labor-Wert.
 - **Screenshot:** `docs/screenshots/nachtschicht/labels-edge-{light,dark}.png`
+
+### 00:41 – Pause: Nutzungslimit erreicht
+- **Stand:** Alles bis hierher ist committet und gepusht (letzter Commit: Labels am Kartenrand). P0 und P1 sind
+  komplett. Nicht begonnen: Idee 81 „Betreibernamen aufräumen“ (nur Anzeige in `TripSummary`, z. B. „OEBB
+  Personenverkehr AG Kundenservice“ → „ÖBB“).
+- **Als Nächstes:** 81 Betreiber, 82 Verkehrsmittel raten, dann P2 (Fahrten bearbeiten, Favoriten in der Suche,
+  Onboarding, Barrierefreiheit). Ab 10:00 MORGENBERICHT.md und Draft-PR.
