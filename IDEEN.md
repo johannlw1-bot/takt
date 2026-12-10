@@ -104,3 +104,51 @@ Nach den ersten Runden: Was fehlt, wenn man die App eine Woche lang wirklich ben
 ## Favoriten Runde 2
 **56 Persistenter Speicher** (klein, schützt Nutzerdaten – sofort), **54 Undo nach Löschen**, **48 Erste Male**,
 **53 Duplikat-Warnung**, **60 Zeitraffer aller Fahrten (Labor)**, **35 Umstiegs-Ampel**, **40 Grenzübertritte**.
+
+## Runde 3 (11. Dez. 2026, 00:38)
+
+Jetzt, wo es Check-in und Live-Fahrt gibt: Was macht das Unterwegssein schöner?
+
+### Live unterwegs
+65. **Umstieg live** – bei Check-in mit Umstieg: zweite Fahrt direkt aus der Live-Karte („Anschluss in Bruck, 7 min, Gleis…"). Lust 5 · M · mittel
+66. **Ausstiegs-Erinnerung** 🧪 – Benachrichtigung 3 min vor dem gewählten Halt (Notification API, nur lokal, nur mit Erlaubnis). Lust 4 · M · mittel
+67. **Verspätung in der Live-Karte** – Echtzeit nachladen (sparsam, alle 2 min, nur wenn sichtbar), „+6“ neben der Zeit. Lust 4 · M · mittel (Fair Use)
+68. **Live-Karte auf der Karte** – Position laut Fahrplan als Punkt auf der Übersichtskarte (interpoliert entlang Track). Lust 5 · M · niedrig
+69. **„Heute schon gefahren"** – Tagesstreifen unter der Live-Karte: alle heutigen Fahrten als Kette. Lust 3 · S · niedrig
+70. **Check-in-Verlauf an der Haltestelle** – zuletzt genutzte Halte oben in „In deiner Nähe" (Favoriten, P2). Lust 4 · S · niedrig
+
+### Erzählen
+71. **Strecken-Steckbrief** – im Detail: Länge, höchster Halt, längster Abschnitt ohne Halt, „Tunnel-Anteil" später. Lust 4 · S · niedrig
+72. **Monatsbrief** – am Monatsende eine ruhige Zusammenfassung im Pass („Dein November"). Lust 4 · S · niedrig
+73. **Fahrt-Etiketten** – frei wählbare Wörter („Arbeit", „Urlaub"); Filter im Pass. Lust 4 · M · niedrig (Schema? nein, Feld im Trip)
+74. **Reise statt Fahrt** – mehrere Fahrten zu einer Reise bündeln („Wien-Wochenende"), eigene Karte. Lust 5 · L · mittel
+75. **Fahrt-Foto** 🧪 – ein Bild pro Fahrt lokal speichern (Größe begrenzen!). Lust 4 · M · mittel (Speicher)
+76. **Kilometer-Meilensteine** – „Heute hast du die 10.000 km überschritten – einmal bis Tokio". Lust 4 · S · niedrig
+
+### Karte
+77. **Netz-Heatmap** – oft gefahrene Abschnitte dicker. Lust 4 · M · niedrig
+78. **Länder färben** – besuchte Länder ganz leicht getönt auf der Weltkarte. Lust 4 · M · niedrig
+79. **Karte nach Jahr** – Jahreswahl auch auf der Übersichtskarte. Lust 3 · S · niedrig
+80. **Bahnhofs-Punkte nach Besuchen** – größer je öfter. Lust 3 · S · niedrig
+
+### Qualität
+81. **Liniennamen aufräumen** – „OEBB Personenverkehr AG Kundenservice" → „ÖBB" (kleine Betreiber-Tabelle). Lust 4 · S · niedrig
+82. **Verkehrsmittel raten** – manuelle Fahrt: Bus vorauswählen, wenn beide Halte nur Busse kennen. Lust 4 · S · niedrig
+83. **Japanische Bezirksnamen** – „千代田区" in der Suche durch Stadtnamen ersetzen. Lust 3 · S · niedrig
+84. **Leerer Pass, schöner** – statt Nullen eine Einladung mit Beispiel. Lust 3 · S · niedrig
+85. **Tastatur-Kürzel am Desktop** – „n" = neue Fahrt, „/" = Suche. Lust 2 · S · niedrig
+86. **Fehlerseite** – wenn die App selbst crasht: ruhige Seite mit „Daten sind sicher" + Export-Knopf. Lust 5 · S · niedrig
+
+### Labor 🧪
+87. **Abfahrts-Ton** – kurzer Zwei-Ton-Gong beim Einchecken (WebAudio, leise, aus per Default). Lust 3 · S · niedrig
+88. **Zeitraffer des Jahres** – Übersichtskarte spielt alle Fahrten nacheinander ab (baut auf Fahrt abspielen auf). Lust 5 · M · niedrig
+89. **Sternbild-Modus** – nur Halte als Punkte, verbunden wie ein Sternbild, dunkler Hintergrund. Lust 3 · S · niedrig
+90. **Bahnhofsuhr** – Live-Karte mit Sekundenzeiger-Stopp (die berühmte Minuten-Pause), nur als Spielerei. Lust 3 · S · niedrig
+91. **Geräusch der Stadt** – verworfen: Audio-Aufnahmen = Datenschutz + Speicher. Lust 2 · – · hoch
+92. **Gesprächige Statistik** – Wetterbericht-Ton (Nr. 30) als zufällige Fußnote. Lust 2 · S · niedrig
+93. **Offline-Tafel** – verworfen fürs Erste: Fahrpläne offline wären groß und schnell veraltet. Lust 3 · – · hoch
+94. **Pendler-Kalender** – Kalender-Heatmap des Jahres (wie GitHub). Lust 4 · S · niedrig
+
+## Favoriten Runde 3
+**86 Fehlerseite** (schützt Vertrauen), **82 Verkehrsmittel raten** und **81 Betreiber aufräumen** (Bug-Hunt-Funde),
+**68 Live-Punkt auf der Karte**, **94 Pendler-Kalender**, **88 Zeitraffer (Labor)**, **35 Umstiegszeit**.

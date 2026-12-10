@@ -231,3 +231,8 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Screenshots:** `docs/screenshots/nachtschicht/live-{before,choose,riding,saved}-{light,dark}.png`
 - **Frage:** Wer zwischen zwei Halten „Aussteigen“ tippt, bekommt den nächsten erreichbaren Halt gespeichert (man kann
   nicht zwischen Halten aussteigen; meist tippt man kurz vor dem Halt). Passt das so?
+
+### 00:38 – Ideen-Ritual, Runde 3
+- 30 neue Ideen (Nr. 65–94) in `IDEEN.md`, rund um Live-Fahrt, Erzählen, Karte, Qualität, Labor; zwei verworfen
+  (Audio-Aufnahmen, Offline-Fahrpläne). Favoriten: Fehlerseite, Verkehrsmittel raten, Betreiber aufräumen,
+  Live-Punkt auf der Karte, Pendler-Kalender, Zeitraffer (Labor).
