@@ -1,0 +1,268 @@
+[
+  {
+    "case": "Villach Hbf → Budapest-Keleti",
+    "search": {
+      "from": [
+        "Villach Hbf (Villach, AT; transitous+osm)",
+        "Villach Hbf Autoreisezug (Villach, AT; osm)",
+        "Villach Hbf. (FlixBus) (Villach, AT; osm)"
+      ],
+      "to": [
+        "Budapest-Keleti (Budapest, HU; transitous+osm)"
+      ],
+      "failed": []
+    },
+    "fromOk": true,
+    "toOk": true,
+    "timetable": {
+      "connections": 5,
+      "first": "2026-12-15T06:36:00Z → 2026-12-15T13:35:00Z",
+      "legs": [
+        "HIGHSPEED_RAIL RJ 857 Villach Hauptbahnhof → Wien Hauptbahnhof",
+        "HIGHSPEED_RAIL RJX 61 Wien Hauptbahnhof → Budapest-Keleti"
+      ],
+      "pages": {
+        "earlier": true,
+        "later": true
+      }
+    },
+    "shape": [
+      "train: timetable (8011 pts, 13 stops)",
+      "train: timetable (3003 pts, 5 stops)"
+    ],
+    "shapeWithoutTrack": [
+      "train: stops",
+      "train: stops"
+    ]
+  },
+  {
+    "case": "Döbriach → Spittal (bus)",
+    "search": {
+      "from": [
+        "Döbriach Seezentrum (Radenthein, AT; transitous+osm)"
+      ],
+      "to": [
+        "Spittal-Millstättersee Bahnhof (Spittal an der Drau, AT; transitous+osm)"
+      ],
+      "failed": []
+    },
+    "fromOk": true,
+    "toOk": true,
+    "timetable": {
+      "connections": 5,
+      "first": "2026-12-15T06:29:00Z → 2026-12-15T06:59:00Z",
+      "legs": [
+        "BUS 180 Döbriach Seezentrum → Spittal-Millstätter See Bahnhof"
+      ],
+      "pages": {
+        "earlier": true,
+        "later": true
+      }
+    },
+    "shape": [
+      "bus: timetable (928 pts, 19 stops)"
+    ],
+    "shapeWithoutTrack": [
+      "bus: road"
+    ]
+  },
+  {
+    "case": "Wien U1",
+    "search": {
+      "from": [
+        "Stephansplatz (Wien, AT; osm+transitous)",
+        "U Stephansplatz (Hamburg, DE; transitous+osm)",
+        "Stephansplatz (München, DE; transitous+osm)"
+      ],
+      "to": [
+        "Kagran (Wien, AT; transitous+osm)",
+        "Kagraner Platz (Wien, AT; transitous+osm)",
+        "Wien Kagraner Anger (Wien, AT; transitous)"
+      ],
+      "failed": []
+    },
+    "fromOk": true,
+    "toOk": true,
+    "timetable": {
+      "connections": 5,
+      "first": "2026-12-15T08:01:00Z → 2026-12-15T08:11:00Z",
+      "legs": [
+        "SUBWAY U1 Wien Stephansplatz → Wien Kagran"
+      ],
+      "pages": {
+        "earlier": true,
+        "later": true
+      }
+    },
+    "shape": [
+      "metro: timetable (149 pts, 9 stops)"
+    ],
+    "shapeWithoutTrack": [
+      "metro: stops"
+    ]
+  },
+  {
+    "case": "Tokyo → Kyoto (Shinkansen)",
+    "search": {
+      "from": [
+        "Tōkyō (千代田区, JP; transitous+osm)",
+        "Tokyo Teleport Station (Tokio, JP; osm+transitous)",
+        "Tokyo Skytree (Tokio, JP; osm+transitous)"
+      ],
+      "to": [
+        "Kyoto Station (南区, JP; transitous+osm)",
+        "Kyoto Station (Kyōto, JP; osm)"
+      ],
+      "failed": []
+    },
+    "fromOk": true,
+    "toOk": true,
+    "timetable": {
+      "connections": 5,
+      "first": "2026-12-15T00:00:00Z → 2026-12-15T02:15:00Z",
+      "legs": [
+        "HIGHSPEED_RAIL のぞみ243号 東京 → 京都"
+      ],
+      "pages": {
+        "earlier": true,
+        "later": true
+      }
+    },
+    "shape": [
+      "train: timetable (6489 pts, 5 stops)"
+    ],
+    "shapeWithoutTrack": [
+      "train: stops"
+    ]
+  },
+  {
+    "case": "New York Penn → Washington Union",
+    "search": {
+      "from": [
+        "New York Penn Station (Manhattan, US; transitous+osm)"
+      ],
+      "to": [
+        "Washington Union Station (Washington, US; osm+transitous)"
+      ],
+      "failed": []
+    },
+    "fromOk": true,
+    "toOk": true,
+    "timetable": {
+      "connections": 5,
+      "first": "2026-12-15T13:20:00Z → 2026-12-15T16:27:00Z",
+      "legs": [
+        "HIGHSPEED_RAIL 2109 Ny Moynihan Train Hall At Penn Station → Washington Union Station"
+      ],
+      "pages": {
+        "earlier": true,
+        "later": true
+      }
+    },
+    "shape": [
+      "train: timetable (2067 pts, 6 stops)"
+    ],
+    "shapeWithoutTrack": [
+      "train: stops"
+    ]
+  },
+  {
+    "case": "Lisboa Cais do Sodré → Cacilhas (ferry)",
+    "search": {
+      "from": [
+        "Cais do Sodré (Misericórdia, PT; transitous+osm)"
+      ],
+      "to": [
+        "Cacilhas (Almada, Cova da Piedade, Pragal e Cacilhas, PT; transitous+osm)",
+        "Cacilhas (C Morais) (Oeiras e São Julião da Barra, Paço de Arcos e Caxias, PT; transitous+osm)",
+        "CACILHAS (AV 25 ABRIL N30) (Almada, Cova da Piedade, Pragal e Cacilhas, PT; transitous)"
+      ],
+      "failed": []
+    },
+    "fromOk": true,
+    "toOk": true,
+    "timetable": {
+      "connections": 5,
+      "first": "2026-12-15T09:12:00Z → 2026-12-15T09:23:00Z",
+      "legs": [
+        "FERRY CA Cais do Sodré → Cacilhas"
+      ],
+      "pages": {
+        "earlier": true,
+        "later": true
+      }
+    },
+    "shape": [
+      "ferry: timetable (5 pts, 2 stops)"
+    ],
+    "shapeWithoutTrack": [
+      "ferry: arc"
+    ]
+  },
+  {
+    "case": "Bangkok BTS",
+    "search": {
+      "from": [
+        "Siam (Bangkok, TH; osm)",
+        "Siam (Adeje, ES; transitous+osm)",
+        "Siam (Brest, FR; transitous+osm)"
+      ],
+      "to": [
+        "Mo Chit (Bangkok, TH; osm)",
+        "Chit Baragaon (Mohammadabad, IN; osm)"
+      ],
+      "failed": []
+    },
+    "fromOk": true,
+    "toOk": true,
+    "timetable": {
+      "connections": 5,
+      "first": "2026-12-15T02:02:00Z → 2026-12-15T02:18:00Z",
+      "legs": [
+        "SUBURBAN Sukhumvit BTS สยาม;BTS Siam → BTS หมอชิต;BTS Mo Chit"
+      ],
+      "pages": {
+        "earlier": true,
+        "later": true
+      }
+    },
+    "shape": [
+      "train: timetable (42 pts, 8 stops)"
+    ],
+    "shapeWithoutTrack": [
+      "train: stops"
+    ]
+  },
+  {
+    "case": "Lima (bus)",
+    "search": {
+      "from": [
+        "Estación Central (Cercado de Lima, PE; osm)"
+      ],
+      "to": [
+        "Naranjal (Los Olivos, PE; osm)",
+        "Valle Naranjal (Ventura County, US; transitous)"
+      ],
+      "failed": []
+    },
+    "fromOk": true,
+    "toOk": true,
+    "timetable": "no connection"
+  },
+  {
+    "case": "Cape Town",
+    "search": {
+      "from": [
+        "Cape Town (Kapstadt, ZA; osm)",
+        "Bus Station To Cape Town (George, ZA; osm)"
+      ],
+      "to": [
+        "Simon's Town (Simon's Town, ZA; osm)"
+      ],
+      "failed": []
+    },
+    "fromOk": true,
+    "toOk": true,
+    "timetable": "no connection"
+  }
+]

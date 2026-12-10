@@ -5,7 +5,8 @@ Screenshot-Pfade, offene Punkte.
 
 ## Fragen an Johann
 
-_(noch keine)_
+- **Bangkok BTS als Zug oder Metro?** MOTIS meldet die BTS als `SUBURBAN` → Kategorie *Zug*. Gefühlt ist sie eine
+  Metro (Hochbahn). Soll ich Linien wie BTS/MRT/Skytrain per Namensliste zur Metro machen? (Heute Nacht nicht geändert.)
 
 ## Runden
 
@@ -35,3 +36,21 @@ _(noch keine)_
 - **GitHub-Repo heißt noch `takt`** – Umbenennen macht Johann (Link in „Über“ zeigt weiter aufs Repo).
 - **Tests:** neuer `src/db/backup.test.ts` (Dateiname, Formatkennung, Hin-und-zurück, Duplikate, Fehler). Build, Lint, 80 Tests grün.
 - **Screenshots:** `docs/screenshots/nachtschicht/rename-settings-{light,dark}.png`, `rename-icon.png`.
+
+### 23:40 – P0: Testmatrix + `docs/coverage.md`
+- **Was:** Johanns Live-Test zu einer gemeinsamen Matrix (`src/providers/coverageMatrix.ts`) umgebaut. `npm run test:live`
+  fragt die echten Dienste (≤ 1 Anfrage/s, neutraler User-Agent) und nimmt alle Antworten als Fixtures auf
+  (`src/providers/__fixtures__/coverage/`, 0,4 MB gz). `npm test` spielt sie offline nach (`coverage.node.test.ts`).
+  Ergebnis und Erklärung in `docs/coverage.md`.
+- **Gefundene und behobene Bugs:**
+  1. „Tokyo Station“ → *Tokyo Disneyland Station* (Fahrt begann in Maihama). Jetzt: Tōkyō, direkte Nozomi.
+  2. „Cape Town Station“ → Busstation in *George* (400 km weg). Jetzt: Cape Town.
+  3. „Estación Central Lima“ hätte nach Fix 1 eine U-Bahn-Station „Lima“ in Mailand gewählt → Name + Stadt zählt jetzt stark.
+  4. Busse bekamen nie Valhalla (FOSSGIS erlaubt max. 10 Wegpunkte, wir schickten 20 → HTTP 400 → Auto-Routing).
+  5. Derselbe Bahnhof doppelt in der Suche (Duplikate nur über den Hauptnamen verglichen).
+  6. Namen in Versalien („TOKYO“, „SIAM“) werden normal geschrieben, wenn eine Quelle den Namen so kennt.
+- **Offen:** Lima und Kapstadt haben keine offenen Fahrpläne in Transitous → manuelle Eingabe (funktioniert).
+  Bangkok BTS wird als *Zug* gespeichert (MOTIS liefert `SUBURBAN`) – siehe Frage unten.
+- **Tests:** 91 grün (neu: Ranking-, Duplikat-, Valhalla- und 9 Wiedergabe-Tests). Build/Lint grün. Live-Matrix 4× gelaufen
+  (je ~70 Anfragen, gedrosselt).
+- **Screenshots:** `docs/screenshots/nachtschicht/coverage-search-tokyo-{light,dark}.png`

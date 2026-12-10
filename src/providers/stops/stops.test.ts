@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { StopCandidate, StopSearchProvider } from '../types'
 import { isDuplicate, mergeStops, rankStops } from './merge'
-import { normalizeName, similarNames, textMatch } from './normalize'
+import { nameWithCityMatch, normalizeName, similarNames, textMatch } from './normalize'
 import { searchStops } from './searchStops'
 
 const stop = (over: Partial<StopCandidate> & Pick<StopCandidate, 'id' | 'name' | 'lat' | 'lon'>): StopCandidate => ({
@@ -30,9 +30,21 @@ describe('normalizeName', () => {
 
   it('scores how well a name matches the query', () => {
     expect(textMatch('wien hbf', 'Wien Hauptbahnhof')).toBe(1)
-    expect(textMatch('Kyoto', 'Kyoto Station')).toBe(0.8)
+    expect(textMatch('Kyoto', 'Kyoto Station')).toBe(0.9)
+    expect(textMatch('Tokyo Station', 'TOKYO')).toBe(0.9)
+    expect(textMatch('Cape Town Station', 'Cape Town')).toBe(0.9)
+    expect(textMatch('Tokyo Station', 'Tokyo Disneyland Station')).toBe(0.6)
+    expect(textMatch('Wien Ka', 'Wien Karlsplatz')).toBe(0.8)
     expect(textMatch('keleti budapest', 'Budapest-Keleti')).toBe(0.6)
     expect(textMatch('xyz', 'Budapest-Keleti')).toBe(0.3)
+  })
+
+  it('accepts the city typed after or before a generic stop name', () => {
+    expect(nameWithCityMatch('Estación Central Lima', 'Estación Central', 'Cercado de Lima')).toBe(0.95)
+    expect(nameWithCityMatch('Lima Estacion Central', 'Estación Central', 'Cercado de Lima')).toBe(0.95)
+    expect(nameWithCityMatch('Estación Central Lima', 'Lima', 'Mailand')).toBe(0)
+    expect(nameWithCityMatch('Cape Town Station', 'Maitland Station', 'Cape Town')).toBe(0)
+    expect(nameWithCityMatch('Wien', 'Wien Mitte', 'Wien')).toBe(0)
   })
 })
 
@@ -44,6 +56,10 @@ describe('mergeStops', () => {
   it('removes duplicates by name and distance < 300 m, keeping the timetable id', () => {
     expect(isDuplicate(keletiT, keletiO)).toBe(true)
     expect(isDuplicate(keletiT, nyugati)).toBe(false)
+    // One station under different scripts: "TOKYO" (alt "Tōkyō") and "東京" (alt "Tokyo"), 120 m apart.
+    const tokyoT = stop({ id: 'T:tokyo', name: 'TOKYO', altNames: ['Tōkyō'], lat: 35.68096, lon: 139.76799 })
+    const tokyoO = stop({ id: 'osm:N3', name: '東京', altNames: ['Tokyo'], lat: 35.68125, lon: 139.76671, sources: ['osm'] })
+    expect(isDuplicate(tokyoT, tokyoO)).toBe(true)
     const merged = mergeStops([[keletiT], [keletiO, nyugati]])
     expect(merged).toHaveLength(2)
     expect(merged[0]).toMatchObject({ id: 'T:keleti', transitousId: 'T:keleti', name: 'Budapest-Keleti', city: 'Budapest', kind: 'major', tz: 'Europe/Budapest' })

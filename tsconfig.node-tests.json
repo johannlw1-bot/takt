@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node-tests.tsbuildinfo",
+    "types": ["vite/client", "node"]
+  },
+  /* Vitest files that run in Node: live coverage (npm run test:live) and its offline replay. */
+  "include": ["src/**/*.live.ts", "src/**/*.node.test.ts"],
+  "exclude": []
+}

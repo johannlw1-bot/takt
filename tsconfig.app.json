@@ -23,6 +23,6 @@
     "noFallthroughCasesInSwitch": true
   },
   "include": ["src"],
-  /* Live tests run under Vitest in Node (npm run test:live), not in the app bundle. */
-  "exclude": ["src/**/*.live.ts"]
+  /* Tests that need Node (files, zlib) are checked by tsconfig.node-tests.json. */
+  "exclude": ["src/**/*.live.ts", "src/**/*.node.test.ts"]
 }

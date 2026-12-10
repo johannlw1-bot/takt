@@ -1,4 +1,5 @@
-import { isDuplicate, mergeStops, rankStops } from './merge'
+import { isDuplicate, mergeStops, nameMatch, rankStops } from './merge'
+import { normalizeName, placeWords } from './normalize'
 import { photonStops } from './photonStops'
 import { transitousStopsNear, transitousStops } from './transitousStops'
 import type { StopCandidate, StopSearchContext, StopSearchProvider } from '../types'
@@ -36,12 +37,29 @@ export async function searchStops(
   providers: StopSearchProvider[] = STOP_PROVIDERS,
   timeoutMs = SOURCE_TIMEOUT_MS,
 ): Promise<StopSearchResult> {
-  const settled = await Promise.allSettled(providers.map((p) => withTimeout(p.search(text, ctx, signal), timeoutMs)))
-  const lists = settled.flatMap((r) => (r.status === 'fulfilled' ? [r.value] : []))
-  const failed = providers.filter((_, i) => settled[i].status === 'rejected').map((p) => p.source)
-  if (lists.length === 0) throw (settled[0] as PromiseRejectedResult).reason
-  return { stops: rankStops(mergeStops(lists), text, ctx.near).slice(0, MAX_RESULTS), failed }
+  const ask = async (query: string) => {
+    const settled = await Promise.allSettled(providers.map((p) => withTimeout(p.search(query, ctx, signal), timeoutMs)))
+    const lists = settled.flatMap((r) => (r.status === 'fulfilled' ? [r.value] : []))
+    const failed = providers.filter((_, i) => settled[i].status === 'rejected').map((p) => p.source)
+    return { lists, failed, reason: (settled.find((r) => r.status === 'rejected') as PromiseRejectedResult | undefined)?.reason }
+  }
+  const first = await ask(text)
+  if (first.lists.length === 0) throw first.reason
+  let lists = first.lists
+  // "Tokyo Station" finds "Tokyo Disneyland Station" and bus stops named "… Station", but not Tokyo's
+  // main station, whose name is just "Tokyo". When nothing is named like the place, ask once more
+  // with only the place words (one extra request per source, only in this case).
+  const place = placeWords(text)
+  const hasPlace = lists.flat().some((s) => nameMatch(s, text) >= PLACE_MATCH)
+  if (place && place !== normalizeName(text) && !hasPlace) {
+    const second = await ask(place)
+    lists = [...lists, ...second.lists]
+  }
+  return { stops: rankStops(mergeStops(lists), text, ctx.near).slice(0, MAX_RESULTS), failed: first.failed }
 }
+
+/** A name that is the place itself, with or without "station" (see textMatch). */
+const PLACE_MATCH = 0.9
 
 /**
  * Before a stop is used: a stop only OpenStreetMap knows gets the nearest Transitous stop as its
