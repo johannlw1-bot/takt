@@ -1,9 +1,12 @@
+import type { Map as MapLibreMap } from 'maplibre-gl'
 import { lazy, Suspense, useState } from 'react'
 import { useI18n } from '../../i18n/context'
+import { useLab } from '../../settings/lab'
 import type { Station, Trip } from '../../types/transit'
 import { ConfirmDialog } from '../ConfirmDialog/ConfirmDialog'
 import { Icon } from '../Icon/Icon'
 import type { StopPick } from '../TripMap/TripMap'
+import { TripReplay } from '../TripReplay/TripReplay'
 import { TripSheet } from '../TripSheet/TripSheet'
 import { StopCallout } from './StopCallout'
 import './TripDetail.css'
@@ -27,6 +30,8 @@ export function TripDetail({ trips, stations, tripId, onBack, backLabel, onDelet
   const { t } = useI18n()
   const [confirming, setConfirming] = useState(false)
   const [picked, setPicked] = useState<StopPick | null>(null)
+  const [map, setMap] = useState<MapLibreMap | null>(null)
+  const replayOn = useLab('replay')
   const trip = trips.find((tr) => tr.id === tripId)
   const pickedStop = picked && trip?.legs[picked.leg]?.stops?.[picked.stop]
   return (
@@ -39,17 +44,21 @@ export function TripDetail({ trips, stations, tripId, onBack, backLabel, onDelet
           padding={{ top: DETAIL_HEADER, bottom: SHEET_PEEK + 16, left: 64, right: 80 }}
           zoomButtons
           onSelectStop={setPicked}
+          onMap={setMap}
         />
       </Suspense>
       <div className="trip-detail__bar">
         <button type="button" className="icon-btn trip-detail__button" onClick={onBack} aria-label={backLabel ?? t('detail.back')} title={backLabel ?? t('detail.back')}>
           <Icon name="back" />
         </button>
-        {onDelete && (
-          <button type="button" className="icon-btn trip-detail__button" onClick={() => setConfirming(true)} aria-label={t('ticket.delete')} title={t('ticket.delete')}>
-            <Icon name="trash" />
-          </button>
-        )}
+        <div className="trip-detail__actions">
+          {replayOn && trip && <TripReplay map={map} trip={trip} stations={stations} />}
+          {onDelete && (
+            <button type="button" className="icon-btn trip-detail__button" onClick={() => setConfirming(true)} aria-label={t('ticket.delete')} title={t('ticket.delete')}>
+              <Icon name="trash" />
+            </button>
+          )}
+        </div>
       </div>
       {pickedStop && <StopCallout stop={pickedStop} tz={stations.get(trip.originId)?.tz} onClose={() => setPicked(null)} />}
       {trip && <TripSheet trip={trip} stations={stations} peekHeight={SHEET_PEEK} />}

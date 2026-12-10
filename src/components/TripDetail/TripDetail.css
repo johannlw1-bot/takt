@@ -76,3 +76,8 @@
   width: 16px;
   height: 16px;
 }
+
+.trip-detail__actions {
+  display: flex;
+  gap: var(--space-2);
+}

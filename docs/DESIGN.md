@@ -214,3 +214,11 @@ Calm and short. Always honor `prefers-reduced-motion: reduce` (tokens drop to 0 
 - Mobile-first (375 px), desktop gets more space, not more features. Content max width 560 px.
 - Touch targets at least 44 × 44 px. Respect safe-area insets.
 - Every user-facing string through i18n (en + de).
+
+## Lab
+
+Settings → "Labor": experiments, each with a name, one sentence and an Aus/An segmented control,
+all off by default (`src/settings/lab.ts`). "Fahrt abspielen": a play button next to delete in
+the trip detail; the trip line fades to 25 %, the ridden part is drawn over it in the text color
+with a dot (text color, surface ring) under the labels, and a floating pill shows the clock and km.
+8 s, ease in and out, camera stays still; hidden with reduced motion.

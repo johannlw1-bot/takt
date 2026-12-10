@@ -33,6 +33,8 @@ interface TripMapProps {
   zoomButtons?: boolean
   onSelectTrip?: (tripId: number) => void
   onSelectStop?: (pick: StopPick) => void
+  /** The map once its style is loaded (and again after a theme change), for overlays like the replay. */
+  onMap?: (map: MapLibreMap) => void
 }
 
 /** Tap tolerance in px, finger-sized. */
@@ -43,7 +45,7 @@ const HIT = 12
  * in the "Stein" style. Works offline for the routes (tiles fail gracefully). See docs/DESIGN.md → Map.
  */
 export function TripMap(props: TripMapProps) {
-  const { trips, stations, focusTripId = null, flyTo, padding, cooperative, zoomButtons, onSelectTrip, onSelectStop } = props
+  const { trips, stations, focusTripId = null, flyTo, padding, cooperative, zoomButtons, onSelectTrip, onSelectStop, onMap } = props
   const { t, locale } = useI18n()
   const { theme } = useSettings()
   const containerRef = useRef<HTMLDivElement>(null)
@@ -146,6 +148,10 @@ export function TripMap(props: TripMapProps) {
     }
     setFocus(map, focusTripId)
   }, [styleVersion, trips, stations, focusTripId])
+
+  useEffect(() => {
+    if (mapRef.current && styleVersion) onMap?.(mapRef.current)
+  }, [styleVersion, onMap])
 
   // Label language follows the UI language.
   useEffect(() => {

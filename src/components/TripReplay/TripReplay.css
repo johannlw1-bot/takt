@@ -1,0 +1,27 @@
+.trip-replay__button {
+  pointer-events: auto;
+  box-shadow: var(--shadow-float);
+}
+
+/* Clock and km while the replay runs: a small floating pill under the top buttons. */
+.trip-replay__clock {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + var(--space-3) + var(--size-icon-button) + var(--space-3));
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 6px var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-float);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.trip-replay__clock span + span {
+  color: var(--color-text-muted);
+}

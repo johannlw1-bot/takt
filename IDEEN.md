@@ -23,7 +23,7 @@ Umgesetzte Ideen werden mit ✅ und Commit markiert. 🧪 = gehört ins Labor.
 12. **Bingo-Karte des Jahres** 🧪 – 5×5 Felder (Nachtzug, Fähre, Grenze, Seilbahn, 6 Uhr früh …). Lust 3 · M · niedrig
 
 ### Karte & Bewegung
-13. **Fahrt abspielen** – Kamera fliegt die echte Strecke ab, ein Punkt zieht die Linie, Uhr läuft im Zeitraffer mit (reduzierte Bewegung: aus). Lust 5 · M · mittel
+13. ✅ **Fahrt abspielen** – Kamera fliegt die echte Strecke ab, ein Punkt zieht die Linie, Uhr läuft im Zeitraffer mit (reduzierte Bewegung: aus). Lust 5 · M · mittel
 14. **Netz-Schattenriss** – alle eigenen Strecken als reine Linienzeichnung ohne Karte, wie ein U-Bahn-Plan aus dem eigenen Leben; als Bild teilbar. Lust 5 · M · niedrig
 15. **Tag/Nacht-Linie** – Fahrten, die durch die Nacht gingen, auf der Karte gestrichelt-fein statt durchgezogen. Lust 2 · S · mittel (Design)
 16. **Höhenprofil** – bei Bergbahnen/Alpenstrecken ein feines Höhenprofil aus vorhandenen Daten (offline nicht möglich ohne DEM → nur wenn Quelle frei). Lust 3 · L · mittel

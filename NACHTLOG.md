@@ -113,3 +113,12 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Tests:** `networks.test.ts` (Liniencodes, Stadt/Modus-Abgrenzung, Münchner U3 zählt nicht für Wien). 102 grün.
 - **Screenshots:** `docs/screenshots/nachtschicht/networks-profile-{light,dark}.png`
 - **Offen:** Linienlisten prüfen (Fragen oben); Netzansicht könnte später eine eigene Seite mit Netzplan bekommen.
+
+### 00:45 – Eigene Idee: Fahrt abspielen (IDEEN Nr. 13) + Labor
+- **Labor:** Neue Einstellungs-Sektion „Labor“ (`src/settings/lab.ts`): Experimente einzeln schaltbar, alle standardmäßig
+  aus, gespeichert in den bestehenden Einstellungen (kein Schema-Wechsel nötig, die Tabelle ist Key/Value).
+- **Fahrt abspielen (Labor):** Play-Knopf in der Fahrtansicht. Ein Punkt fährt die echte Strecke in 8 Sekunden ab
+  (sanft anfahren, sanft bremsen), die gefahrene Strecke wird über die blasse Linie gezeichnet, Uhrzeit und km laufen
+  mit. Kamera bleibt ruhig; bei „Bewegung reduzieren“ ausgeblendet. Stop stellt alles wieder her.
+- **Tests:** `replay.test.ts` (Position nach Distanz, Teilstrecke, Easing). Im Browser durchgeklickt, hell + dunkel.
+- **Screenshots:** `docs/screenshots/nachtschicht/lab-{light,dark}.png`, `replay-{mid,end}-{light,dark}.png`
