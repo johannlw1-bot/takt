@@ -22,5 +22,7 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src"]
+  "include": ["src"],
+  /* Live tests run under Vitest in Node (npm run test:live), not in the app bundle. */
+  "exclude": ["src/**/*.live.ts"]
 }
