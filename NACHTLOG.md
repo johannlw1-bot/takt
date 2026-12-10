@@ -78,7 +78,7 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Beobachtet, nicht geändert:** Im manuellen Formular ist „Zug“ vorausgewählt, auch wenn beide Halte Bushaltestellen sind.
   Betreiber heißen teils sperrig („OEBB Personenverkehr AG Kundenservice“, aus den GTFS-Daten).
 
-### 23:58 – P0: Bug-Jagd, Teil 2 (P0 damit erledigt)
+### 23:55 – P0: Bug-Jagd, Teil 2 (P0 damit erledigt)
 - Einstellungen (Englisch, Meilen, Dunkel), ungültiger Import (klare Fehlermeldung ✓), Passport + Kategorie-Ansicht,
   Profil mit Abzeichen, „Ich fahre jetzt“ durchgeklickt.
 - **Behoben:** Profil zeigte „241 mi“ mit der Unterschrift „Kilometer“. Passport-Ring sagte bei Meilen „noch 381 mi bis
@@ -86,7 +86,7 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Kein Bug, aber vermerkt:** „Ich fahre jetzt“ öffnet bisher dasselbe Formular wie „Nachtragen“ → wird mit P1 Check-in echt.
 - **Screenshots:** `docs/screenshots/nachtschicht/bugs-passport-miles-dark.png`, `bugs-profile-miles-dark.png`, `bugs-bad-import-light.png`
 
-### 00:05 – P1: CO₂-Bilanz
+### 23:57 – P1: CO₂-Bilanz
 - **Was:** Faktoren auf Umweltbundesamt 2024 umgestellt (vorher grobe Werte ohne Quelle), Zug/Bus nach Nah-/Fernverkehr
   (> 50 km). Neue Passport-Karte „CO₂-Bilanz“: Auto vs. deine Fahrten als zwei feine Balken, „53 kg gespart – 84 %
   weniger“. Detail und Profil nutzen dieselbe Rechnung. Quellen und Annahmen: `docs/co2.md`, Design in DESIGN.md.
@@ -95,7 +95,7 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Screenshots:** `docs/screenshots/nachtschicht/co2-passport-{light,dark}.png`
 - **Offen:** Faktoren gegen die UBA-PDF prüfen (siehe Fragen).
 
-### 00:15 – Eigene Idee: Tageszeit-Uhr (IDEEN Nr. 32)
+### 00:00 – Eigene Idee: Tageszeit-Uhr (IDEEN Nr. 32)
 - **Was:** Neue Passport-Karte „Wann du fährst“: 24-h-Zifferblatt, jede Fahrt ein halbtransparenter Bogen von Abfahrt bis
   Ankunft (Ortszeit am Abfahrtshalt), viel befahrene Stunden werden dunkler. In der Mitte der Fahrtyp: Frühaufsteher,
   Morgenmensch, Tagfahrer, Abendfahrer oder Nachteule, mit kurzer Erklärung. Logik in `src/lib/dayClock.ts`.
@@ -105,7 +105,7 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Tests:** `dayClock.test.ts` (Zeitzonen, über Mitternacht, Fahrtyp). 99 grün, Build/Lint grün. Mit 31 Testfahrten geprüft.
 - **Screenshots:** `docs/screenshots/nachtschicht/idea-dayclock-{light,dark}.png`
 
-### 00:30 – P1: Linien sammeln
+### 00:03 – P1: Linien sammeln
 - **Was:** Netze als Daten (`src/data/networks/`, ein Netz = eine Datei + ein Eintrag in `index.ts`): Wiener U-Bahn,
   Wiener Straßenbahn, Grazer Straßenbahn, S-Bahn Kärnten. Eine Fahrt zählt, wenn Verkehrsmittel und Liniencode passen
   („STR 49“ → „49“) und Ein- oder Ausstieg im Gebiet liegt. Neue Profil-Sektion „Netze“: Fortschritt + alle Linien
@@ -114,7 +114,7 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Screenshots:** `docs/screenshots/nachtschicht/networks-profile-{light,dark}.png`
 - **Offen:** Linienlisten prüfen (Fragen oben); Netzansicht könnte später eine eigene Seite mit Netzplan bekommen.
 
-### 00:45 – Eigene Idee: Fahrt abspielen (IDEEN Nr. 13) + Labor
+### 00:07 – Eigene Idee: Fahrt abspielen (IDEEN Nr. 13) + Labor
 - **Labor:** Neue Einstellungs-Sektion „Labor“ (`src/settings/lab.ts`): Experimente einzeln schaltbar, alle standardmäßig
   aus, gespeichert in den bestehenden Einstellungen (kein Schema-Wechsel nötig, die Tabelle ist Key/Value).
 - **Fahrt abspielen (Labor):** Play-Knopf in der Fahrtansicht. Ein Punkt fährt die echte Strecke in 8 Sekunden ab
@@ -123,7 +123,7 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Tests:** `replay.test.ts` (Position nach Distanz, Teilstrecke, Easing). Im Browser durchgeklickt, hell + dunkel.
 - **Screenshots:** `docs/screenshots/nachtschicht/lab-{light,dark}.png`, `replay-{mid,end}-{light,dark}.png`
 
-### 01:00 – P1: Teilbare Fahrt-Karte
+### 00:11 – P1: Teilbare Fahrt-Karte
 - **Was:** Teilen-Knopf in der Fahrtansicht → Vorschau → „Teilen“ (System-Teilen mit Bilddatei) bzw. „Bild sichern“
   (Download, wo Dateien-Teilen fehlt). Das Bild (1080×1350) wird offline per Canvas gezeichnet: Strecke auf ruhiger
   Fläche, Endpunkte mit Namen, Linien-Pillen, „A → B“, km/Dauer/CO₂, Quellenzeile. Farben aus den Tokens, hell/dunkel
