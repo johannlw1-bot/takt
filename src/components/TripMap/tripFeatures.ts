@@ -20,6 +20,8 @@ export interface PointProps {
   /** Index of the leg and of the stop within it (for tapping a stop). */
   leg: number
   stop: number
+  /** Longitude, so labels can turn towards the middle of the framed trips (setLabelSides). */
+  lon: number
 }
 
 /** One line per leg. Unknown track geometry → a dashed arc. */
@@ -55,7 +57,7 @@ export function pointFeatures(trips: Trip[], stations: Map<string, Station>): Fe
       place = city
       labeled.add(city)
     }
-    features.push({ type: 'Feature', properties: { tripId, kind, name, place, leg, stop }, geometry: { type: 'Point', coordinates: [lon, lat] } })
+    features.push({ type: 'Feature', properties: { tripId, kind, name, place, leg, stop, lon }, geometry: { type: 'Point', coordinates: [lon, lat] } })
   }
 
   for (const trip of byDate) {
@@ -71,3 +73,4 @@ export function pointFeatures(trips: Trip[], stations: Map<string, Station>): Fe
   }
   return { type: 'FeatureCollection', features }
 }
+

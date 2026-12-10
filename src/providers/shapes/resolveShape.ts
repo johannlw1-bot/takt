@@ -50,6 +50,8 @@ export async function resolveLegShape(
         return { ...leg, geometry: line, geometrySource: provider.source, distanceKm }
       } catch (err) {
         if (signal?.aborted) break
+        // Offline is expected (the trip is drawn through its stops), not worth a warning.
+        if (globalThis.navigator?.onLine === false) continue
         console.warn(`Route shape from ${provider.id} failed`, err)
       }
     }

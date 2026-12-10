@@ -54,3 +54,21 @@ Screenshot-Pfade, offene Punkte.
 - **Tests:** 91 grün (neu: Ranking-, Duplikat-, Valhalla- und 9 Wiedergabe-Tests). Build/Lint grün. Live-Matrix 4× gelaufen
   (je ~70 Anfragen, gedrosselt).
 - **Screenshots:** `docs/screenshots/nachtschicht/coverage-search-tokyo-{light,dark}.png`
+
+### 23:55 – P0: Bug-Jagd, Teil 1
+Alle Abläufe per Playwright durchgeklickt (Fahrt suchen + speichern, manuell nachtragen, Detail, Zurück, Passport, Profil,
+Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + Service Worker). Alles lief durch. Gefunden und behoben:
+1. **Offline ließ sich keine Fahrt eintragen** – auch nicht manuell, weil die Haltestellensuche offline nichts fand.
+   Neu: eigene Stationen als lokale Quelle (`localStops.ts`). Sie erscheinen sofort beim Tippen, offline als einzige
+   Quelle mit Hinweis „Offline: nur Haltestellen aus deinen Fahrten“ und werden online leicht bevorzugt.
+2. **Falsche Fehlermeldung bei älteren Fahrten:** „Details nachladen“ für einen Tag außerhalb des Fahrplanfensters
+   meldete „Fahrplan nicht erreichbar“ statt „Fahrpläne reichen nur ein paar Wochen voraus“ (+ Konsolenwarnung).
+3. **Haltestellennamen liefen über den Kartenrand** („Rade…“, „Wien Hauptbahnh…“). Beschriftungen zeigen jetzt zur Mitte
+   des Ausschnitts und weichen nach oben/unten aus, bevor sie die Seite wechseln.
+4. **Nach einem Import blieb die Übersichtskarte auf den Beispielfahrten** (New York–Tokio) stehen.
+5. Offline keine Warnungen mehr von der Streckensuche (Fahrt wird über die Halte gezeichnet).
+- **Tests:** 96 grün (neu: localStops, enrich). Build/Lint grün.
+- **Screenshots:** `docs/screenshots/nachtschicht/bugs-offline-search-{light,dark}.png`, `bugs-labels-home-light.png`,
+  `bugs-labels-detail-{light,dark}.png`
+- **Beobachtet, nicht geändert:** Im manuellen Formular ist „Zug“ vorausgewählt, auch wenn beide Halte Bushaltestellen sind.
+  Betreiber heißen teils sperrig („OEBB Personenverkehr AG Kundenservice“, aus den GTFS-Daten).

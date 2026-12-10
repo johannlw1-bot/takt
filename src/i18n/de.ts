@@ -36,6 +36,7 @@ export const de: Record<TranslationKey, string> = {
   'add.searching': 'Suche…',
   'add.noStations': 'Keine Haltestelle gefunden',
   'add.offline': 'Keine Verbindung. Die Stationssuche braucht Internet.',
+  'add.offlineLocal': 'Offline: nur Haltestellen aus deinen Fahrten.',
   'add.error': 'Etwas ist schiefgelaufen. Bitte nochmal versuchen.',
   'add.connections': 'Abfahrten',
   'add.save': 'Diese Fahrt hinzufügen',

@@ -4,11 +4,11 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import { useI18n } from '../../i18n/context'
 import { tripPoints } from '../../lib/tripGeometry'
 import { useSettings } from '../../settings/context'
-import type { Station, Trip } from '../../types/transit'
+import type { LonLat, Station, Trip } from '../../types/transit'
 import { Icon } from '../Icon/Icon'
 import { fitPoints, globeView } from './camera'
 import { createMapStyle, LABEL_LAYERS, labelText } from './mapStyle'
-import { addTripLayers, LINE_LAYERS, setFocus, setTripData, STOP_LAYERS } from './tripLayers'
+import { addTripLayers, LINE_LAYERS, setFocus, setLabelSides, setTripData, STOP_LAYERS } from './tripLayers'
 import { useAttribution } from './useAttribution'
 import './TripMap.css'
 
@@ -117,6 +117,16 @@ export function TripMap(props: TripMapProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [theme])
 
+  // Labels turn towards the middle of what the camera frames (see setLabelSides).
+  const middleLon = useRef(0)
+  const frame = (map: MapLibreMap, points: LonLat[], opts: { maxZoom: number; animate: boolean }) => {
+    if (points.length < 2) return
+    const lons = points.map((p) => p[0])
+    middleLon.current = (Math.min(...lons) + Math.max(...lons)) / 2
+    setLabelSides(map, middleLon.current)
+    fitPoints(map, points, padding, opts)
+  }
+
   // Trip layers after every style load; data updates in place.
   const layersVersion = useRef(0)
   useEffect(() => {
@@ -124,7 +134,7 @@ export function TripMap(props: TripMapProps) {
     if (!map || !styleVersion) return
     if (layersVersion.current !== styleVersion) {
       layersVersion.current = styleVersion
-      addTripLayers(map, trips, stations, styledTheme.current)
+      addTripLayers(map, trips, stations, styledTheme.current, middleLon.current)
     } else {
       setTripData(map, trips, stations)
     }
@@ -143,12 +153,14 @@ export function TripMap(props: TripMapProps) {
   useEffect(() => {
     const map = mapRef.current
     if (!map || !styleVersion) return
-    const key = focusTripId == null ? `all:${allPoints.length > 0}` : `trip:${focusTripId}`
+    // Demo trips give way to real ones (first trip, import): frame those anew.
+    const demo = trips.some((trip) => trip.source === 'demo')
+    const key = focusTripId == null ? `all:${allPoints.length > 0}:${demo}` : `trip:${focusTripId}`
     if (framedFor.current === key) return
     const first = framedFor.current === null
     framedFor.current = key
-    if (focusTripId != null) fitPoints(map, focusPoints, padding, { maxZoom: 15, animate: !first })
-    else fitPoints(map, allPoints, padding, { maxZoom: 6.5, animate: true })
+    if (focusTripId != null) frame(map, focusPoints, { maxZoom: 15, animate: !first })
+    else frame(map, allPoints, { maxZoom: 6.5, animate: true })
     // Padding is applied with the next framing, not on its own.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [styleVersion, focusTripId, focusPoints, allPoints])
@@ -160,7 +172,7 @@ export function TripMap(props: TripMapProps) {
     const trip = trips.find((tr) => tr.id === flyTo?.tripId)
     if (!map || !styleVersion || !trip || !flyTo || flownTo.current === flyTo.nonce) return
     flownTo.current = flyTo.nonce
-    fitPoints(map, tripPoints(trip, stations), padding, { maxZoom: 12, animate: true })
+    frame(map, tripPoints(trip, stations), { maxZoom: 12, animate: true })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [styleVersion, flyTo, trips, stations])
 

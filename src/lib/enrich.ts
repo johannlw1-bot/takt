@@ -1,4 +1,6 @@
 import { placeParam, planTrip } from '../api/transitous'
+import { HttpError } from '../providers/http'
+import { parseWindowError } from '../providers/timetable/timeLogic'
 import type { Station, Trip } from '../types/transit'
 import { matchItinerary, mergeDetails } from './matchItinerary'
 
@@ -30,6 +32,8 @@ export async function enrichTrip(trip: Trip, stations: Map<string, Station>, sig
     return it ? { status: 'ok', trip: mergeDetails(trip, it, stations) } : { status: 'not-found' }
   } catch (err) {
     if (signal?.aborted) return { status: 'error' }
+    // A day outside the loaded timetables is an answer, not a failure: there is nothing to match.
+    if (err instanceof HttpError && err.status === 400 && parseWindowError(err.body) !== null) return { status: 'not-found' }
     console.warn('Loading trip details failed', err)
     return { status: navigator.onLine ? 'error' : 'offline' }
   }

@@ -8,7 +8,8 @@ import type { GeometrySource, LonLat, TransportMode } from '../types/transit'
 
 // --- Stops ---------------------------------------------------------------------------------
 
-export type StopSource = 'transitous' | 'osm'
+/** 'local': a station from the user's own trips (see stops/localStops.ts). */
+export type StopSource = 'transitous' | 'osm' | 'local'
 
 /** Big stations first, then other stations/terminals, then simple stops. */
 export type StopKind = 'major' | 'station' | 'stop'

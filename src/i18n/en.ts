@@ -34,6 +34,7 @@ export const en = {
   'add.searching': 'Searching…',
   'add.noStations': 'No stops found',
   'add.offline': 'No connection. Station search needs the internet.',
+  'add.offlineLocal': 'Offline: only stops from your trips.',
   'add.error': 'Something went wrong. Please try again.',
   'add.connections': 'Departures',
   'add.save': 'Add this trip',

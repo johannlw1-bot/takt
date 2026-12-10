@@ -81,7 +81,9 @@ export function stopScore(stop: StopCandidate, query: string, near?: { lat: numb
   }
   // Found by both sources: a little more trustworthy.
   const agreement = stop.sources.length > 1 ? 0.05 : 0
-  return relevance + 0.2 * KIND_RANK[stop.kind] + 0.2 * proximity + agreement
+  // A station from your own trips: you are likely to pick it again.
+  const yours = stop.sources.includes('local') ? 0.1 : 0
+  return relevance + 0.2 * KIND_RANK[stop.kind] + 0.2 * proximity + agreement + yours
 }
 
 /** All capitals, as some timetables write names ("TOKYO DISNEYLAND STATION"). */

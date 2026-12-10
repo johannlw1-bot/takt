@@ -13,7 +13,7 @@ interface StationSearchProps {
   onChange: (station: StopCandidate | null) => void
 }
 
-/** Text field with live stop suggestions from Transitous and OpenStreetMap. */
+/** Text field with live stop suggestions from Transitous and OpenStreetMap, and your own stations. */
 export function StationSearch({ label, value, onChange }: StationSearchProps) {
   const { t, locale } = useI18n()
   const id = useId()
@@ -34,7 +34,7 @@ export function StationSearch({ label, value, onChange }: StationSearchProps) {
 
   const message =
     status === 'loading' && results.length === 0 ? t('add.searching')
-    : status === 'offline' ? t('add.offline')
+    : status === 'offline' ? t(results.length > 0 ? 'add.offlineLocal' : 'add.offline')
     : status === 'error' ? t('add.error')
     : status === 'done' && results.length === 0 ? t('add.noStations')
     : null

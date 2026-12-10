@@ -20,7 +20,8 @@ const lineWidth = (extra = 0): ExpressionSpecification => ['interpolate', ['line
  * Trips on the map: lines in the text color with a light casing, start/end as dark dots with a light
  * core, stops in between as small light dots with a dark ring. See docs/DESIGN.md → Map.
  */
-export function addTripLayers(map: MapLibreMap, trips: Trip[], stations: Map<string, Station>, theme: Theme) {
+/** `middleLon`: longitude of the middle of the framed points (labels turn towards it). */
+export function addTripLayers(map: MapLibreMap, trips: Trip[], stations: Map<string, Station>, theme: Theme, middleLon = 0) {
   const c = readTokens(['--color-text', '--color-surface', '--map-land'], theme)
   const ink = c['--color-text']
   const paper = c['--color-surface']
@@ -106,8 +107,7 @@ export function addTripLayers(map: MapLibreMap, trips: Trip[], stations: Map<str
       'icon-allow-overlap': true,
       'text-font': FONT_MEDIUM,
       'text-size': 12,
-      'text-variable-anchor': ['left', 'right', 'top', 'bottom'],
-      'text-radial-offset': 0.9,
+      'text-variable-anchor-offset': labelSides(middleLon),
       'text-justify': 'auto',
       'text-optional': true,
       'text-max-width': 9,
@@ -116,6 +116,23 @@ export function addTripLayers(map: MapLibreMap, trips: Trip[], stations: Map<str
     },
     paint: { 'text-color': ink, 'text-halo-color': c['--map-land'], 'text-halo-width': 1.5 },
   })
+}
+
+// Anchor and offset (in ems) pairs: "right" means the text ends at the dot, i.e. sits left of it.
+// When that side is taken, above or below (centred, half as wide) before the far side.
+const EAST_FIRST = ['right', [-0.9, 0], 'top', [0, 0.9], 'bottom', [0, -0.9], 'left', [0.9, 0]]
+const WEST_FIRST = ['left', [0.9, 0], 'top', [0, 0.9], 'bottom', [0, -0.9], 'right', [-0.9, 0]]
+
+/**
+ * Labels beside their dot, towards the middle of what the camera frames: points east of it try
+ * the left side first, the others the right. So a name never runs off a tightly framed map.
+ */
+function labelSides(middleLon: number): ExpressionSpecification {
+  return ['case', ['>', ['get', 'lon'], middleLon], ['literal', EAST_FIRST], ['literal', WEST_FIRST]]
+}
+
+export function setLabelSides(map: MapLibreMap, middleLon: number) {
+  if (map.getLayer('trip-label')) map.setLayoutProperty('trip-label', 'text-variable-anchor-offset', labelSides(middleLon))
 }
 
 export function setTripData(map: MapLibreMap, trips: Trip[], stations: Map<string, Station>) {
