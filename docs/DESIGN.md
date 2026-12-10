@@ -261,3 +261,12 @@ then the stop search. Step 2: the departure board as rows separated by 1 px `--c
 (tabular, semibold; a changed time shows the plan struck through above the new one), line pill,
 headsign; gone or cancelled rows in muted text. Step 3 "Wo steigst du aus?": the following stops
 with their arrival times. A text link to search a connection or enter by hand, then attribution.
+
+## Live ride
+
+The ride you're checked in to, on the start screen above the actions: one card with "Eingecheckt"
+in `--color-live` with a small solid dot, the line pill and "→ headsign" (muted); the headline
+(1.25rem semibold: "Abfahrt in 7 min", "Nächster Halt: Salzburg", "Angekommen in Linz"); a muted
+line with the arrival; a 4 px progress bar filled in `--color-live`; "Ausstieg wählen" (secondary)
+and "Aussteigen" (primary); "Check-in verwerfen" as a small text link. The live color stays on the
+status, the progress and nothing else.

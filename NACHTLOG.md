@@ -217,3 +217,17 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Tests:** `onThisDay.test.ts` (jüngstes Jahr, heutiger Tag zählt nicht, Ortszeit über Mitternacht). 132 grün.
 - **Screenshot:** `docs/screenshots/nachtschicht/on-this-day-{light,dark}.png`
 - **Gesehen, offen:** Auf der Übersichtskarte wird „Spittal an der Drau“ am linken Rand abgeschnitten → nächste Bug-Runde.
+
+### 00:38 – P1: Check-in, Teil 2 – die aktive Fahrt (P1 damit komplett)
+- **Was:** Ein Tipp auf die Abfahrt = eingecheckt. Auf der Startseite erscheint die Live-Karte: „Eingecheckt“ (Akzentfarbe,
+  wie DESIGN.md sie für Live vorsieht), Linie → Ziel, „Abfahrt in 7 min“ / „Nächster Halt: Salzburg“ / „Angekommen in
+  Linz“, Ankunftszeit und Restzeit, Fortschrittsbalken. „Ausstieg wählen/ändern“ (Halteliste), „Aussteigen“ speichert
+  den gefahrenen Abschnitt (am gewählten Halt, sonst am Halt, an dem der Zug laut Fahrplan gerade steht bzw. zuletzt
+  war), „Check-in verwerfen“. Countdown läuft alle 30 s weiter.
+- **Neustart-fest:** Die aktive Fahrt liegt im Dexie-Einstellungsspeicher (Key/Value, kein Schema-Wechsel). Im Test:
+  eingecheckt, Ausstieg gewählt, Seite neu geladen, Uhr 1 h 22 min vorgespult → Karte zeigt den richtigen Halt.
+- **Tests:** `liveRide.test.ts` (Countdown, nächster Halt, Fortschritt, Aussteigen im Bahnhof / zwischen Halten / vor
+  Abfahrt). Browser mit simulierter Uhr und Standort, hell + dunkel. 135 grün.
+- **Screenshots:** `docs/screenshots/nachtschicht/live-{before,choose,riding,saved}-{light,dark}.png`
+- **Frage:** Wer zwischen zwei Halten „Aussteigen“ tippt, bekommt den nächsten erreichbaren Halt gespeichert (man kann
+  nicht zwischen Halten aussteigen; meist tippt man kurz vor dem Halt). Passt das so?

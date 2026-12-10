@@ -7,6 +7,7 @@ import { useSettings } from '../../settings/context'
 import type { Station, Trip } from '../../types/transit'
 import { HomeActions } from '../HomeActions/HomeActions'
 import { Icon } from '../Icon/Icon'
+import { LiveRide } from '../LiveRide/LiveRide'
 import { MapCard } from '../MapCard/MapCard'
 import { Page, PageHeader, PageSection } from '../Page/Page'
 import { StatsRow } from '../StatsRow/StatsRow'
@@ -26,13 +27,15 @@ interface TripsHomeProps {
   map: ReactNode
   onOpenTrip: (tripId: number) => void
   onRideNow: () => void
+  /** A live ride was saved (got off). */
+  onRideSaved: (tripId: number) => void
   onLogPast: () => void
   onOpenSettings: () => void
 }
 
 /** Start screen: greeting, map, this year's figures, actions and the recent trips. */
 export function TripsHome(props: TripsHomeProps) {
-  const { trips, stations, isDemo, visible, map, onOpenTrip, onRideNow, onLogPast, onOpenSettings } = props
+  const { trips, stations, isDemo, visible, map, onOpenTrip, onRideNow, onRideSaved, onLogPast, onOpenSettings } = props
   const { t, locale } = useI18n()
   const { name, units } = useSettings().settings
   const [showAll, setShowAll] = useState(false)
@@ -67,6 +70,7 @@ export function TripsHome(props: TripsHomeProps) {
           { label: t('home.countries'), value: formatNumber(total.countries, locale) },
         ]}
       />
+      <LiveRide onSaved={onRideSaved} />
       <HomeActions onRideNow={onRideNow} onLogPast={onLogPast} />
       {memory && (
         <PageSection title={memory.yearsAgo === 1 ? t('home.onThisDay.one') : t('home.onThisDay.other').replace('{count}', String(memory.yearsAgo))}>

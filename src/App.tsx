@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { lazy, Suspense, useMemo, useState } from 'react'
+import { lazy, Suspense, useCallback, useMemo, useState } from 'react'
 import { AddTripPanel, type AddMode } from './components/AddTrip/AddTripPanel'
 import { BadgeToast } from './components/BadgeToast/BadgeToast'
 import { CheckInPanel } from './components/CheckIn/CheckInPanel'
@@ -48,6 +48,11 @@ function App() {
     detail.open(tripId)
   }
   const openSettings = () => setSettingsOpen(true)
+  const checkedIn = useCallback(() => {
+    setCheckingIn(false)
+    detail.close()
+    setTab('trips')
+  }, [detail])
   const saved = (id: number) => {
     setAdding(null)
     setCheckingIn(false)
@@ -68,6 +73,7 @@ function App() {
           visible={tab === 'trips' && !detailTrip}
           onOpenTrip={openTrip}
           onRideNow={() => setCheckingIn(true)}
+          onRideSaved={saved}
           onLogPast={() => setAdding('past')}
           onOpenSettings={openSettings}
           map={
@@ -128,7 +134,7 @@ function App() {
       {checkingIn && (
         <CheckInPanel
           onClose={() => setCheckingIn(false)}
-          onSaved={saved}
+          onCheckedIn={checkedIn}
           onSearch={() => {
             setCheckingIn(false)
             setAdding('now')

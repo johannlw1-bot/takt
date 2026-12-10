@@ -1,4 +1,5 @@
 import type { KlimaTicket } from '../lib/klimaTicket'
+import type { ActiveRide } from '../lib/liveRide'
 import type { LabFlags } from './lab'
 
 export type LanguageSetting = 'system' | 'en' | 'de'
@@ -18,6 +19,8 @@ export interface Settings {
   memberSince: string
   /** The user's KlimaTicket for the "paid off?" card; null: switched off. */
   klimaTicket: KlimaTicket | null
+  /** The ride you're checked in to (survives a restart); null: none. */
+  activeRide: ActiveRide | null
   /** Experiments switched on in the lab (see lab.ts); all off by default. */
   lab: LabFlags
 }
@@ -30,6 +33,7 @@ export const DEFAULT_SETTINGS: Settings = {
   home: '',
   memberSince: '',
   klimaTicket: null,
+  activeRide: null,
   lab: {},
 }
 

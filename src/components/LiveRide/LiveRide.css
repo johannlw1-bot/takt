@@ -1,0 +1,78 @@
+.live-ride {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+}
+
+.live-ride__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* "Eingecheckt" with a small solid dot: the live color marks the live state, nothing else. */
+.live-ride__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-live);
+}
+
+.live-ride__status::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-live);
+}
+
+.live-ride__headsign {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.live-ride__headline {
+  margin: var(--space-2) 0 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.live-ride__detail {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.live-ride__track {
+  height: 4px;
+  margin: var(--space-2) 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-2);
+}
+
+.live-ride__track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-live);
+}
+
+.live-ride__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.live-ride__discard {
+  justify-self: center;
+  font-size: 0.8125rem;
+}

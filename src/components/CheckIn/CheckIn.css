@@ -94,3 +94,7 @@
 .check-in__row--stop {
   grid-template-columns: minmax(0, 1fr) auto;
 }
+
+.check-in__row--chosen .check-in__main {
+  font-weight: 700;
+}
