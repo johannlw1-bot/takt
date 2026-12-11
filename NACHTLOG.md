@@ -916,3 +916,10 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - Der Import wandelt alte Dateien schon um (alte Modi → Kategorien, fehlende Halte ergänzt). Bisher nur einzeln
   getestet – jetzt ein Test mit einer kompletten Datei im Stil der ersten Versionen („long-distance“/„regional“,
   keine Halte, keine Notiz, kein memberSince): 1 Fahrt importiert, Modus „train“, beide Halte ergänzt. Kein Fehler.
+
+### 09:08 – Bug-Runde: allererster Start (leere Datenbank)
+- Willkommensseiten → Start mit Beispielfahrten: keine „Bist du gefahren?“-Karte, keine Sicherungs-Erinnerung (gut:
+  Beispiele zählen nicht), leerer Pass ohne Untertitel, Speicher-Hinweis da. Keine Konsolenfehler, hell + dunkel.
+- Geprüft, ob die Linien-Vereinfachung (05:40) die Beispielfahrten verändert: nein – deren Strecke ist absichtlich
+  ein Großkreisbogen (`src/data/demoTrips.ts`), war schon immer gerade.
+- **Screenshots:** `docs/screenshots/nachtschicht/fresh-home-light.png`, `fresh-passport-dark.png`
