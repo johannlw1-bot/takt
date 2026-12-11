@@ -4,6 +4,7 @@ import { formatDecimal, formatDistance, formatNumber, formatTravelTime } from '.
 import { nextKmGoal } from '../../lib/milestones'
 import type { Summary } from '../../lib/stats'
 import { useSettings } from '../../settings/context'
+import { useCountUp } from '../../hooks/useCountUp'
 import { ProgressRing } from '../ProgressRing/ProgressRing'
 import { StatsRow } from '../StatsRow/StatsRow'
 import './PassportHero.css'
@@ -13,7 +14,9 @@ export function PassportHero({ summary }: { summary: Summary }) {
   const { t, locale } = useI18n()
   const { units } = useSettings().settings
   const goal = nextKmGoal(summary.km)
-  const [value, unit] = splitUnit(formatDistance(summary.km, units, locale))
+  // The big figure counts up once when the passport opens (instant with reduced motion).
+  const counted = useCountUp(summary.km)
+  const [value, unit] = splitUnit(formatDistance(counted, units, locale))
   const toGo = formatDistance(Math.ceil(goal.goal - summary.km), units, locale)
   const comparison = useComparisonText(summary.km)
   const time = formatTravelTime(summary.minutes, { days: t('unit.days'), hours: t('unit.hours'), minutes: t('unit.minutes') })

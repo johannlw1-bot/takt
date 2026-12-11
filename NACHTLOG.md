@@ -481,3 +481,10 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Tests:** `backupReminder.test.ts` (2). Browser: nach Import still; mit alter Sicherung Karte → Download
   `transitly-trips-2026-12-11.json` → weg; „Später“ → weg – hell + dunkel.
 - **Screenshot:** `docs/screenshots/nachtschicht/backup-reminder-{light,dark}.png`
+
+### 04:48 – Bug-Rundgang + Eigene Idee: Rollender Zähler (IDEEN Nr. 134)
+- **Rundgang** (31 Fahrten, Pass und Profil komplett gescrollt, hell + dunkel): keine optischen Brüche gefunden.
+- **Was:** Die große km-Zahl im Pass zählt beim Öffnen in 0,9 s hoch (sanft beschleunigt/abgebremst), danach folgt sie
+  direkt (Zeitraum wechseln springt). Reduzierte Bewegung: sofort der Endwert. `src/hooks/useCountUp.ts`.
+- **Browser:** nach 350 ms „1.884“, am Ende „6.183“; mit reduzierter Bewegung sofort „6.183“ – hell + dunkel.
+- **Screenshot:** `docs/screenshots/nachtschicht/count-up-{light,dark}.png` (Zwischenstand)
