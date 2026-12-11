@@ -17,6 +17,7 @@ const trips = [
     departure: '2026-03-02T06:33:00Z',
     arrival: '2026-03-02T10:07:00Z',
     note: 'Fensterplatz, "Ruhe"',
+    distanceKm: 374.6,
     legs: [{ line: 'RJX 638', fromId: 'vil', toId: 'wien' }],
   },
   { source: 'demo', mode: 'bus', originId: 'vil', destinationId: 'wien', departure: '2026-01-01T06:00:00Z', legs: [] },
@@ -25,8 +26,8 @@ const trips = [
 describe('tripsToCsv', () => {
   it('writes local dates and times, quotes where needed, skips demo trips', () => {
     const csv = tripsToCsv(trips, stations)
-    expect(csv.startsWith('﻿date,from,to,departure,arrival,mode,line,note\r\n')).toBe(true)
-    expect(csv).toContain('2026-03-02,Villach Hbf,Wien Hbf,07:33,11:07,train,RJX 638,"Fensterplatz, ""Ruhe"""')
+    expect(csv.startsWith('﻿date,from,to,departure,arrival,mode,line,note,distance_km,minutes\r\n')).toBe(true)
+    expect(csv).toContain('2026-03-02,Villach Hbf,Wien Hbf,07:33,11:07,train,RJX 638,"Fensterplatz, ""Ruhe""",375,214')
     expect(csv.trim().split('\r\n')).toHaveLength(2)
   })
 

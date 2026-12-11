@@ -854,3 +854,8 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   CSV-Import. Einen zusätzlichen Hinweis im Detail angefangen und **wieder verworfen** (kaum Nutzen; dabei kurz die
   bestehende `src/lib/duplicates.ts` überschrieben und sofort aus Git wiederhergestellt – nichts committet).
 - **Screenshots:** `docs/screenshots/nachtschicht/en-missed-plan-light.png`, `en-search-weekday-dark.png`
+
+### 08:53 – Eigene Idee: CSV-Export mit km und Minuten (IDEEN Nr. 260)
+- Zwei Spalten mehr am Ende: `distance_km`, `minutes` – ganze Zahlen, damit Excel kein Komma/Punkt falsch liest.
+  Der CSV-Import überspringt sie (Rundlauf-Test grün). Browser: Datei mit 32 Zeilen, „…,12,29“.
+- Keine sichtbare Änderung an der Oberfläche (Screenshot wie bei Nr. 240).

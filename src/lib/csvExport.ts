@@ -2,7 +2,8 @@ import type { Station, Trip } from '../types/transit'
 import { realTrips } from './stats'
 import { zonedParts } from './timezone'
 
-const HEADER = ['date', 'from', 'to', 'departure', 'arrival', 'mode', 'line', 'note']
+/** The import's columns first; distance and minutes for your own sums (the import skips them). */
+const HEADER = ['date', 'from', 'to', 'departure', 'arrival', 'mode', 'line', 'note', 'distance_km', 'minutes']
 
 /** A field as CSV: quoted when it holds a comma, quote or line break. */
 const field = (value: string) => (/[",\r\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value)
@@ -28,6 +29,9 @@ export function tripsToCsv(trips: Trip[], stations: Map<string, Station>): strin
         trip.mode,
         lines,
         trip.note ?? '',
+        // Whole numbers: no decimal comma/point for spreadsheets to misread.
+        trip.distanceKm != null ? String(Math.round(trip.distanceKm)) : '',
+        trip.arrival ? String(Math.round((Date.parse(trip.arrival) - Date.parse(trip.departure)) / 60_000)) : '',
       ]
     })
   // A BOM, so spreadsheet apps read the umlauts as UTF-8.
