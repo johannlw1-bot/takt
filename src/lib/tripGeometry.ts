@@ -19,3 +19,20 @@ export function legPath(leg: Leg, stations: Map<string, Station>): { path: LonLa
 export function tripPoints(trip: Trip, stations: Map<string, Station>): LonLat[] {
   return trip.legs.flatMap((leg) => legPath(leg, stations)?.path ?? [])
 }
+
+/** Points per leg that are plenty to frame it: a full rail track has thousands. */
+const FRAME_POINTS_PER_LEG = 64
+
+/**
+ * A trip's points for framing the camera: each leg's ends and evenly spaced points along it, at most
+ * 64 per leg. With hundreds of full-resolution tracks, bounds and centre over every vertex took
+ * seconds; the sample frames the same view.
+ */
+export function framingPoints(trip: Trip, stations: Map<string, Station>): LonLat[] {
+  return trip.legs.flatMap((leg) => {
+    const path = legPath(leg, stations)?.path ?? []
+    if (path.length <= FRAME_POINTS_PER_LEG) return path
+    const step = (path.length - 1) / (FRAME_POINTS_PER_LEG - 1)
+    return Array.from({ length: FRAME_POINTS_PER_LEG }, (_, i) => path[Math.round(i * step)])
+  })
+}

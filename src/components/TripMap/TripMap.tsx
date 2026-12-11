@@ -3,7 +3,7 @@ import type { Map as MapLibreMap, PaddingOptions } from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { useI18n } from '../../i18n/context'
 import { mapSummary, summaryText } from '../../lib/mapSummary'
-import { tripPoints } from '../../lib/tripGeometry'
+import { framingPoints } from '../../lib/tripGeometry'
 import { useSettings } from '../../settings/context'
 import type { Station, Trip } from '../../types/transit'
 import { Icon } from '../Icon/Icon'
@@ -57,9 +57,9 @@ export function TripMap(props: TripMapProps) {
     handlers.current = { onSelectTrip, onSelectStop }
   }, [onSelectTrip, onSelectStop])
 
-  const allPoints = useMemo(() => trips.flatMap((trip) => tripPoints(trip, stations)), [trips, stations])
+  const allPoints = useMemo(() => trips.flatMap((trip) => framingPoints(trip, stations)), [trips, stations])
   const focusTrip = trips.find((trip) => trip.id === focusTripId)
-  const focusPoints = useMemo(() => (focusTrip ? tripPoints(focusTrip, stations) : []), [focusTrip, stations])
+  const focusPoints = useMemo(() => (focusTrip ? framingPoints(focusTrip, stations) : []), [focusTrip, stations])
 
   // Create the map once, looking at the globe.
   useEffect(() => {
@@ -103,11 +103,14 @@ export function TripMap(props: TripMapProps) {
   useEffect(() => {
     const map = mapRef.current
     if (!map || !styleVersion) return
+    // The detail draws only its trip: sending every other full track (hidden there anyway) to the
+    // map's worker took over a second with hundreds of trips.
+    const drawn = focusTripId == null ? trips : trips.filter((trip) => trip.id === focusTripId)
     if (layersVersion.current !== styleVersion) {
       layersVersion.current = styleVersion
-      addTripLayers(map, trips, stations, styledTheme.current, spanRef.current)
+      addTripLayers(map, drawn, stations, styledTheme.current, spanRef.current)
     } else {
-      setTripData(map, trips, stations)
+      setTripData(map, drawn, stations)
     }
     setFocus(map, focusTripId)
   }, [styleVersion, trips, stations, focusTripId])

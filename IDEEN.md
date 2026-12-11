@@ -327,7 +327,7 @@ Favoriten: 199 Kommende Fahrten oben, 215 Import-Meldung, 220 Altfahrten-Robusth
 241. **Barrierefreiheit: Diagramme als Tabelle** – Wochentag-/Tageszeit-Daten als sr-only Tabelle.
 242. **Kontrast prüfen** – muted Text auf surface-2 in dunkel messen (WCAG AA).
 243. **Lange Listen virtualisieren?** – bei 1000 Fahrten Performance messen.
-244. **1000-Fahrten-Test** – Startzeit/Scrollen mit großer Datenmenge messen.
+244. ✅ **1000-Fahrten-Test** – Startzeit/Scrollen mit großer Datenmenge messen.
 245. **Fehler-Logbuch lokal** – letzte 20 Fehler in den Einstellungen anzeigen (für Bug-Reports).
 246. **Version + Build-Datum in „Über“** – hilft bei Rückmeldungen.
 247. **„Was ist neu“** – nach Update einmalig kurze Liste.

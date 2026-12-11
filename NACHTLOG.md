@@ -735,3 +735,17 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   Stunden unter einem Tag, sonst Kalendertage („morgen“, „in 3 Tagen“) über `Intl.RelativeTimeFormat` in der
   App-Sprache. Keine Live-Farbe (das bleibt der laufenden Fahrt vorbehalten). `untilDeparture()` + Test.
 - **Screenshot:** `docs/screenshots/nachtschicht/coming-up-{light,dark}.png` (aktualisiert)
+
+### 05:38 – Bug-Runde: 1.000 Fahrten (IDEEN Nr. 244)
+- **Test:** 1.000 Fahrten mit vollem Streckenverlauf (99 MB, 4,1 Mio. Punkte) importiert. Pass 0,45 s, Profil 0,7 s,
+  „Alle anzeigen“ 0,4 s, Suche 0,2 s – gut. Aber: Start bis zur ersten Zeile ~2 s, und **jedes Öffnen einer Fahrt
+  blockierte 1,2–1,5 s**.
+- **CPU-Profil:** (1) meine Kamera rechnete Mittelpunkt und Rahmen über alle 4 Mio. Punkte (~0,6 s); (2) die
+  Detailkarte schickte alle 1.000 Strecken an MapLibre, obwohl dort nur eine sichtbar ist (~1,3 s Serialisierung).
+- **Behoben:** `framingPoints()` – höchstens 64 Punkte je Teilstrecke fürs Rahmen (gleiche Ansicht, Test); die
+  Detailkarte bekommt nur noch ihre Fahrt. Ergebnis: Öffnen einer Fahrt **ohne lange Tasks** (vorher 1,2–1,5 s),
+  erste Zeile 1,7 s statt 2,1 s. Detail optisch unverändert (Screenshot-Vergleich), Halt-Tipp/Callout geprüft.
+- **Offen (nicht nachts angefasst):** Restzeit beim Start ist (a) Dexie, das jede Live-Abfrage tief kopiert (~0,6 s;
+  Dexie-Option `cache: 'immutable'` würde das sparen, braucht aber Prüfung, dass nichts Ergebnisse verändert) und
+  (b) die Übersichtskarte, die alle vollen Strecken serialisiert (~1 s; Abhilfe: vereinfachte Linien nur für die
+  Übersicht, gecacht). Bei realistischen 100–300 Fahrten kaum spürbar. Frage an Johann, ob das Priorität hat.

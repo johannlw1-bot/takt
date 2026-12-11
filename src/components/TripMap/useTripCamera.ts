@@ -1,6 +1,6 @@
 import type { Map as MapLibreMap, PaddingOptions } from 'maplibre-gl'
 import { useEffect, useRef, type RefObject } from 'react'
-import { tripPoints } from '../../lib/tripGeometry'
+import { framingPoints } from '../../lib/tripGeometry'
 import type { LonLat, Station, Trip } from '../../types/transit'
 import { fitPoints } from './camera'
 import { setLabelSides, type LonSpan } from './tripLayers'
@@ -77,7 +77,7 @@ export function useTripCamera(
     const trip = trips.find((tr) => tr.id === flyTo?.tripId)
     if (!map || !styleVersion || !trip || !flyTo) return
     // Again once the trip's stations are there (more points), never twice for the same view.
-    const points = tripPoints(trip, stations)
+    const points = framingPoints(trip, stations)
     const key = `${flyTo.nonce}:${points.length}`
     if (points.length < 2 || flownTo.current === key) return
     flownTo.current = key
