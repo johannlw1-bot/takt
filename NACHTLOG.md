@@ -500,3 +500,13 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   **Frage an Johann:** Österreichische Datumsnamen für alle deutschsprachigen Nutzer ok – oder lieber eine Einstellung
   „Deutsch (Österreich/Deutschland)“? Zurückdrehen ist eine Zeile (`DATE_LOCALE` in `format.ts`).
 - **Screenshot:** `docs/screenshots/nachtschicht/jaenner-{light,dark}.png`
+
+### 04:51 – Eigene Idee: „Was dieses Gerät verlässt“ (IDEEN Nr. 182)
+- **Was:** Unter „Über Transitly“ eine aufklappbare, ehrliche Liste: alles liegt lokal; welcher Dienst wann was bekommt
+  (OpenFreeMap: Kacheln; Transitous: Suchbegriffe, Halte/Datum/Zeit; Photon: Suchbegriffe; FOSSGIS: Halte einer
+  Busfahrt fürs Straßenrouting); IP-Adresse sehen sie wie jede Website; kein eigener Server. Gegen den Code geprüft
+  (Netzaufrufe: `http.ts`, `roadShapes.ts`, `photonStops.ts`, `transitous.ts`, Kartenstil).
+- `src/components/PrivacyNote/*`, Texte en + de.
+- **Frage an Johann:** Formulierung „es gibt keinen eigenen Server“ – stimmt, solange es kein Hosting mit Logs gibt.
+  Beim Hosten (z. B. GitHub Pages) evtl. ergänzen.
+- **Screenshot:** `docs/screenshots/nachtschicht/privacy-{light,dark}.png`

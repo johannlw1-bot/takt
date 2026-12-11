@@ -253,7 +253,7 @@ Favoriten: 133 Strecke für alle ergänzen (macht den CSV-Import rund), 129 Schw
 179. **Ländergrenzen gequert** – Anzahl Grenzübertritte.
 180. **Höchster Punkt** – aus Seilbahn-Stationen.
 181. **Fahrt zusammenführen** – zwei manuelle Teilfahrten zu einer mit Umstieg.
-182. **Datenschutz-Seite** – in Über: was liegt wo, welche Dienste werden wann gefragt.
+182. ✅ **Datenschutz-Seite** – in Über: was liegt wo, welche Dienste werden wann gefragt.
 183. **Schneller Start** – Startseite ohne Karte rendern, Karte nachladen (schon lazy) – messen.
 184. **Fehlerseite testen** – Unit-Test für ErrorBoundary.
 185. ✅ **Dexie-Export enthält Notizen?** – prüfen (note-Feld neu).
