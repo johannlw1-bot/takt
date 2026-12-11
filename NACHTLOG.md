@@ -580,3 +580,18 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   Zeitraum des Passes.
 - **Browser:** Sonntag → 3 Fahrten → Tipp öffnet die Fahrt – hell + dunkel.
 - **Screenshot:** `docs/screenshots/nachtschicht/weekday-pick-{light,dark}.png`
+
+### 05:07 – Bug-Runde: Tastatur und Fokus
+- **Geprüft:** Tab-Reihenfolge der Startseite ist logisch (Einstellungen → Karte → Quellen-Links → Aktionen → Fahrten →
+  „Alle anzeigen“ → Tab-Leiste). Einstellungen: Escape schließt, Fokus kommt zurück.
+- **Bug 1:** Nach dem Öffnen einer Fahrt lag der Fokus im Nichts (`body`). Jetzt startet er auf „Zurück“.
+- **Bug 2:** Escape schloss das Fahrt-Detail nicht. Jetzt: Escape schließt erst einen angetippten Halt, dann das
+  Detail – nicht, solange ein Dialog/Panel darüber liegt (Teilen, Bearbeiten, Löschen-Bestätigung).
+- **Bug 3:** Nach dem Schließen landete der Fokus nicht wieder auf der Fahrt, die man geöffnet hatte – jetzt schon
+  (geprüft: 3. Zeile geöffnet → Escape → Fokus auf 3. Zeile).
+- **Bug 4:** Die Karten-Leinwand hieß für Screenreader auch auf Deutsch „Map“ (MapLibre-Text) – jetzt
+  „Karte deiner Fahrten“ / „Map of your trips“.
+- `src/components/TripDetail/useDetailKeyboard.ts`.
+- **Offen:** Die Vollbild-Panels (Nachtragen, Bearbeiten, Einchecken) schließen nicht mit Escape – bewusst nicht
+  angefasst (dort gehen Eingaben verloren; bräuchte eine Rückfrage). Frage an Johann.
+- **Screenshot:** `docs/screenshots/nachtschicht/detail-focus-light.png`

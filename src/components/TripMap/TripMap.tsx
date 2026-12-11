@@ -69,7 +69,7 @@ export function TripMap(props: TripMapProps) {
       style: createMapStyle(locale, theme),
       view: globeView(focusPoints.length ? focusPoints : allPoints),
       cooperative,
-      help: { mobile: t('map.twoFingers'), windows: t('map.ctrlScroll'), mac: t('map.cmdScroll') },
+      help: { mobile: t('map.twoFingers'), windows: t('map.ctrlScroll'), mac: t('map.cmdScroll'), title: t('map.label') },
       onStyleLoad: () => setStyleVersion((v) => v + 1),
       handlers,
     })

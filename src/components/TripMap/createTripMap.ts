@@ -11,8 +11,8 @@ interface CreateOptions {
   style: StyleSpecification
   view: { center: [number, number]; zoom: number }
   cooperative?: boolean
-  /** "Use two fingers" and friends, in the UI language. */
-  help: { mobile: string; windows: string; mac: string }
+  /** "Use two fingers" and friends, and the canvas's name for screen readers, in the UI language. */
+  help: { mobile: string; windows: string; mac: string; title: string }
   onStyleLoad: () => void
   /** Read on every tap, so the map never holds stale callbacks. */
   handlers: RefObject<{ onSelectTrip?: (tripId: number) => void; onSelectStop?: (pick: StopPick) => void }>
@@ -35,6 +35,7 @@ export function createTripMap({ container, style, view, cooperative, help, onSty
       'CooperativeGesturesHandler.MobileHelpText': help.mobile,
       'CooperativeGesturesHandler.WindowsHelpText': help.windows,
       'CooperativeGesturesHandler.MacHelpText': help.mac,
+      'Map.Title': help.title,
     },
   })
   map.touchZoomRotate.disableRotation()

@@ -11,6 +11,7 @@ import { ShareCard } from '../ShareCard/ShareCard'
 import { TripReplay } from '../TripReplay/TripReplay'
 import { TripSheet } from '../TripSheet/TripSheet'
 import { StopCallout } from './StopCallout'
+import { useDetailKeyboard } from './useDetailKeyboard'
 import './TripDetail.css'
 
 // MapLibre is only needed here, so it loads on first use instead of with the app shell.
@@ -40,6 +41,7 @@ export function TripDetail({ trips, stations, tripId, onBack, backLabel, onDelet
   const [editing, setEditing] = useState(false)
   const trip = trips.find((tr) => tr.id === tripId)
   const pickedStop = picked && trip?.legs[picked.leg]?.stops?.[picked.stop]
+  const backRef = useDetailKeyboard(onBack, picked ? () => setPicked(null) : undefined)
   return (
     <div className="trip-detail">
       <Suspense fallback={null}>
@@ -54,7 +56,7 @@ export function TripDetail({ trips, stations, tripId, onBack, backLabel, onDelet
         />
       </Suspense>
       <div className="trip-detail__bar">
-        <button type="button" className="icon-btn trip-detail__button" onClick={onBack} aria-label={backLabel ?? t('detail.back')} title={backLabel ?? t('detail.back')}>
+        <button ref={backRef} type="button" className="icon-btn trip-detail__button" onClick={onBack} aria-label={backLabel ?? t('detail.back')} title={backLabel ?? t('detail.back')}>
           <Icon name="back" />
         </button>
         <div className="trip-detail__actions">
