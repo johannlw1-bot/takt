@@ -325,7 +325,7 @@ Favoriten: 199 Kommende Fahrten oben, 215 Import-Meldung, 220 Altfahrten-Robusth
 239. **Import aus Zwischenablage** – CSV direkt einfügen statt Datei.
 240. ✅ **CSV-Export** – für Tabellen (Gegenstück zum Import).
 241. **Barrierefreiheit: Diagramme als Tabelle** – Wochentag-/Tageszeit-Daten als sr-only Tabelle.
-242. **Kontrast prüfen** – muted Text auf surface-2 in dunkel messen (WCAG AA).
+242. ✅ **Kontrast prüfen** – muted Text auf surface-2 in dunkel messen (WCAG AA).
 243. **Lange Listen virtualisieren?** – bei 1000 Fahrten Performance messen.
 244. ✅ **1000-Fahrten-Test** – Startzeit/Scrollen mit großer Datenmenge messen.
 245. **Fehler-Logbuch lokal** – letzte 20 Fehler in den Einstellungen anzeigen (für Bug-Reports).

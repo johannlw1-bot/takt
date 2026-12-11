@@ -769,3 +769,10 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   „linename“/„line_name“.
 - **Browser:** Download `transitly-trips-2026-12-11.csv`, 31 Fahrten + Kopfzeile – hell + dunkel.
 - **Screenshot:** `docs/screenshots/nachtschicht/csv-export-{light,dark}.png`
+
+### 05:42 – Bug-Runde: Kontrast (IDEEN Nr. 242)
+- Alle Text-Tokens gegen alle Flächen nach WCAG gerechnet (hell + dunkel). Durchgefallen nur: helles
+  `--color-text-muted` auf `--color-surface-2` (4,25:1, nötig 4,5:1) – z. B. Linienschilder, Kalender, Netze.
+- **Fix:** `--color-text-muted` hell von #6E6C66 auf #6A6862 (vier Stufen dunkler, kaum sichtbar) → 4,51:1 auf
+  surface-2, 4,98 auf bg. DESIGN.md-Tabelle angepasst. Dunkel war überall ≥ 5,4:1.
+- **Screenshot:** `docs/screenshots/nachtschicht/contrast-calendar-light.png`

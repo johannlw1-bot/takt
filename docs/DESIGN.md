@@ -34,7 +34,7 @@ user picks *System / Light / Dark* in the settings. The resolved theme is always
 | `--color-surface-2`   | `#E9E7E2` | `#262624` | Secondary fills: pills, tracks, inactive bars  |
 | `--color-border`      | `#E6E4DF` | `#2A2A27` | 1 px card borders, hairlines                   |
 | `--color-text`        | `#1B1B19` | `#F1F0EC` | Text, icons, primary buttons, routes on the map |
-| `--color-text-muted`  | `#6E6C66` | `#9C9A93` | Secondary text, captions                       |
+| `--color-text-muted`  | `#6A6862` | `#9C9A93` | Secondary text, captions (AA 4.5:1 on every surface) |
 | `--color-on-text`     | `#FFFFFF` | `#121211` | Text on a fill in `--color-text`               |
 | `--color-live`        | `#E0663F` | `#E0663F` | Live state only (see above)                    |
 | `--color-danger`      | `#B3402A` | `#E08470` | Destructive links ("Delete")                   |
