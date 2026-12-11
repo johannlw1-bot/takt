@@ -344,7 +344,7 @@ Favoriten: 240 CSV-Export, 244 1000-Fahrten-Test, 242 Kontrast, 230/231 Suche na
 253. **Startbild ohne Karte** – Liste zuerst zeichnen, Karte danach (gefühlt schneller).
 254. **Verpasste Planung: „Nein“ = löschen mit Rückgängig** – nach Johanns Antwort.
 255. **Geplante Fahrten getrennt zählen** – „davon 2 geplant“ im Pass.
-256. **Suche: „von wien“ / „nach graz“** – Richtung als Suchwort.
+256. ✅ **Suche: „von wien“ / „nach graz“** – Richtung als Suchwort.
 257. **Suche: Notiz hervorheben** – Treffer im Notiztext fett.
 258. ✅ **Suche: Wochentag** – „samstag“ findet alle Samstagsfahrten.
 259. **Suche: Länge** – „>300 km“ als Filter.

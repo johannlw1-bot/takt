@@ -41,16 +41,31 @@ function haystack(trip: Trip, stations: Map<string, Station>): string {
 /** Built once per trip object: typing then only compares strings (time zones and names cost). */
 const texts = new WeakMap<Trip, string>()
 
-/** The trips matching every word of the query (in any order); all of them for an empty query. */
+/** "von wien", "from vienna", "ab graz" / "nach graz", "to graz": the word after names that end. */
+const DIRECTION = /(?:^|\s)(von|from|ab|nach|to)\s+(\S+)/g
+const FROM_WORDS = new Set(['von', 'from', 'ab'])
+
+/**
+ * The trips matching every word of the query (in any order); all of them for an empty query.
+ * "von X" / "nach X" (also from/ab/to) must match where the trip starts / ends.
+ */
 export function searchTrips(trips: Trip[], stations: Map<string, Station>, query: string): Trip[] {
-  const words = fold(query).split(/\s+/).filter(Boolean)
-  if (words.length === 0) return trips
+  const ends: { from: boolean; word: string }[] = []
+  const rest = fold(query).replace(DIRECTION, (_, dir: string, word: string) => {
+    ends.push({ from: FROM_WORDS.has(dir), word })
+    return ' '
+  })
+  const words = rest.split(/\s+/).filter(Boolean)
+  if (words.length === 0 && ends.length === 0) return trips
   return trips.filter((trip) => {
     let text = texts.get(trip)
     if (text == null) {
       text = haystack(trip, stations)
       texts.set(trip, text)
     }
-    return words.every((w) => text.includes(w))
+    return (
+      words.every((w) => text.includes(w)) &&
+      ends.every(({ from, word }) => fold(stations.get(from ? trip.originId : trip.destinationId)?.name ?? '').includes(word))
+    )
   })
 }

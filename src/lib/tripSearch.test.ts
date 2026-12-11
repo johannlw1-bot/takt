@@ -38,6 +38,16 @@ describe('searchTrips', () => {
     expect(searchTrips(list, stations, 'monday bus')).toEqual([bus])
   })
 
+  it('reads "von"/"nach" (from/to) as where a trip starts and ends', () => {
+    const back = trip('wien', 'vil')
+    const list = [a, b, back]
+    expect(searchTrips(list, stations, 'nach wien')).toEqual([b])
+    expect(searchTrips(list, stations, 'von wien')).toEqual([back])
+    expect(searchTrips(list, stations, 'from villach to wien')).toEqual([b])
+    expect(searchTrips(list, stations, 'wien')).toEqual([b, back])
+    expect(searchTrips(list, stations, 'ab villach rjx')).toEqual([b])
+  })
+
   it('needs every word, in any order; empty finds all', () => {
     expect(searchTrips(trips, stations, 'wien villach')).toEqual([b])
     expect(searchTrips(trips, stations, 'wien klagenfurt')).toEqual([])

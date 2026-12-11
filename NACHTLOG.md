@@ -859,3 +859,14 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - Zwei Spalten mehr am Ende: `distance_km`, `minutes` – ganze Zahlen, damit Excel kein Komma/Punkt falsch liest.
   Der CSV-Import überspringt sie (Rundlauf-Test grün). Browser: Datei mit 32 Zeilen, „…,12,29“.
 - Keine sichtbare Änderung an der Oberfläche (Screenshot wie bei Nr. 240).
+
+### 08:55 – Bug-Runde: Produktions-Build offline (neue Teile)
+- Vorschau-Build, Service Worker aktiv, offline neu geladen: 7 Zeilen, Kennzahlen, „Bist du gefahren?“-Karte,
+  3 Notiz-Zeichen, Suche „samstag“ (4), „Deine Strecken“, Pass – alles da. Kein Fehler.
+
+### 08:55 – Eigene Idee: Suche mit Richtung (IDEEN Nr. 256)
+- „von X“ / „ab X“ / „from X“ sucht nur im Starthalt, „nach X“ / „to X“ nur im Ziel; kombinierbar
+  („von villach nach wien rjx“). Ohne Richtungswort wie bisher überall. Test (5 Fälle).
+- **Browser:** „nach spittal“ 15, „von spittal“ keine, „spittal“ 15, „von villach nach wien“ 16 – per Skript
+  gegengezählt (15 nach Spittal, 0 ab Spittal).
+- **Screenshot:** `docs/screenshots/nachtschicht/search-direction-{light,dark}.png`
