@@ -4,6 +4,7 @@ import { computeStats, filterByPeriod, type StationIndex } from './stats'
 export interface YearCompare {
   year: number
   km: number
+  trips: number
   /** Only the part of that year up to today's date (when comparing the running year). */
   toDate: boolean
 }
@@ -21,5 +22,6 @@ export function yearCompare(trips: Trip[], stations: StationIndex, year: number,
     cutoff.setFullYear(year - 1)
     prev = prev.filter((t) => Date.parse(t.departure) <= cutoff.getTime())
   }
-  return { year: year - 1, km: computeStats(prev, stations).summary.km, toDate }
+  const { km, trips: count } = computeStats(prev, stations).summary
+  return { year: year - 1, km, trips: count, toDate }
 }

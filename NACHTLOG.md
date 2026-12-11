@@ -687,3 +687,7 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   gesetzt ist) tauscht beide – für jede Suche. Neues Icon `swap` im Linien-Stil. DESIGN.md: „Swap button“.
 - **Browser:** „Villach Hbf → Wien Hauptbahnhof“ → Tipp → „Wien Hauptbahnhof → Villach Hbf“ – hell + dunkel.
 - **Screenshots:** `docs/screenshots/nachtschicht/swap-{light,dark}.png`
+
+### 05:22 – Kleinigkeit: Jahresvergleich mit Fahrten-Zahl (IDEEN Nr. 203)
+- „2025 bis zum selben Tag: 1.306 km · 18 Fahrten“ (Einzahl/Mehrzahl). Test angepasst.
+- **Screenshot:** `docs/screenshots/nachtschicht/year-compare-{light,dark}.png` (aktualisiert)

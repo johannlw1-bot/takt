@@ -24,5 +24,6 @@ export function usePeriodCaption(trips: Trip[], stations: StationIndex, period: 
     return t(prev.toDate ? 'passport.prevYearToDate' : 'passport.prevYear')
       .replace('{year}', String(prev.year))
       .replace('{km}', formatDistance(prev.km, units, locale))
+      .replace('{trips}', t(prev.trips === 1 ? 'passport.prevTrips.one' : 'passport.prevTrips.other').replace('{count}', String(prev.trips)))
   }, [trips, stations, period, t, locale, units])
 }
