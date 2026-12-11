@@ -681,3 +681,9 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - Offene Fragen gesammelt in den Einträgen: Jänner für alle?, Escape in Panels, Meilen-Ziel, geplante Fahrten in
   Statistik, „kein eigener Server“, Träwelling-Format, Undo vs. Löschdialog.
 - Nächste Kandidaten: IDEEN 195 (⇄ an „Deine Strecken“), 196 (Callout → Suche), 208 (Länderliste), 203.
+
+### 05:21 – Eigene Idee: Von/Nach tauschen (IDEEN Nr. 195, allgemeiner gelöst)
+- **Was:** Statt nur „Deine Strecken“ umzudrehen: ein runder ⇅-Knopf auf der Linie zwischen Von und Nach (sobald eines
+  gesetzt ist) tauscht beide – für jede Suche. Neues Icon `swap` im Linien-Stil. DESIGN.md: „Swap button“.
+- **Browser:** „Villach Hbf → Wien Hauptbahnhof“ → Tipp → „Wien Hauptbahnhof → Villach Hbf“ – hell + dunkel.
+- **Screenshots:** `docs/screenshots/nachtschicht/swap-{light,dark}.png`

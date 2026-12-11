@@ -14,6 +14,7 @@ export const de: Record<TranslationKey, string> = {
   'add.close': 'Schließen',
   'add.back': 'Zurück',
   'add.yourRoutes': 'Deine Strecken',
+  'add.swap': 'Von und Nach tauschen',
   'add.from': 'Von',
   'add.to': 'Nach',
   'add.date': 'Datum',

@@ -12,6 +12,7 @@ export const en = {
   'add.close': 'Close',
   'add.back': 'Back',
   'add.yourRoutes': 'Your routes',
+  'add.swap': 'Swap from and to',
   'add.from': 'From',
   'add.to': 'To',
   'add.date': 'Date',
