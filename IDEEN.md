@@ -301,3 +301,39 @@ Favoriten: 185/186 Notizen im Export (Datensicherheit!), 182 Datenschutz-Seite, 
 
 Favoriten: 199 Kommende Fahrten oben, 215 Import-Meldung, 220 Altfahrten-Robustheit, 218 lange Namen, 219 Meilen,
 206 Haltestellen-Sammlung, 209 Halte tippbar.
+
+## Runde 8 (Nachtschicht, 05:29)
+
+221. **Sammel-Kalenderexport** – alle „Demnächst“-Fahrten als eine .ics.
+222. **Geplante Fahrt: „Jetzt einchecken“** – 15 min vor Abfahrt in der Demnächst-Zeile ein Knopf → Live-Fahrt.
+223. **Verpasste Planung** – geplante Fahrt liegt in der Vergangenheit, nie eingecheckt: „Bist du gefahren?“ (ja/löschen).
+224. **Stadt-Karte** – im Halt-Callout die Gemeinde (aus Photon) zeigen.
+225. **Halte-Liste A–Z-Umschalter** in „Deine Halte“.
+226. **Länder: erste Fahrt** – „seit 11. Nov. 2026“ je Land.
+227. **Wochentag × Monat** – welcher Monat welcher Wochentag (Labor).
+228. **„Heute vor 1 Monat“** – zusätzlich zu „vor einem Jahr“.
+229. **Suchvorschläge** – unter dem Suchfeld die 3 häufigsten Halte als Pillen.
+230. **Suche nach Datum** – „dezember“ oder „2025“ findet Fahrten des Monats/Jahres.
+231. **Suche nach Verkehrsmittel** – „bus“, „zug“ findet die Kategorie.
+232. **Treffer hervorheben** – Suchbegriff in der Zeile fett.
+233. **Rekord „Meiste Umstiege“** – Fahrt mit den meisten Teilstrecken.
+234. **Rekord „Schnellste Fahrt“** – höchste Durchschnittsgeschwindigkeit (km/h).
+235. **CO₂ je Monat** – kleine Balken im Pass.
+236. **„Deine Strecken“ im Pass** – häufigste Strecken mit ⇄ (gibt es als Highlight, nur eine).
+237. **Notiz-Vorschau in der Zeile** – ein Stift-Symbol, wenn eine Notiz existiert.
+238. **Fahrt duplizieren mit anderem Datum** – „Gleiche Strecke“ gibt es, Datum vorbelegen mit morgen?
+239. **Import aus Zwischenablage** – CSV direkt einfügen statt Datei.
+240. **CSV-Export** – für Tabellen (Gegenstück zum Import).
+241. **Barrierefreiheit: Diagramme als Tabelle** – Wochentag-/Tageszeit-Daten als sr-only Tabelle.
+242. **Kontrast prüfen** – muted Text auf surface-2 in dunkel messen (WCAG AA).
+243. **Lange Listen virtualisieren?** – bei 1000 Fahrten Performance messen.
+244. **1000-Fahrten-Test** – Startzeit/Scrollen mit großer Datenmenge messen.
+245. **Fehler-Logbuch lokal** – letzte 20 Fehler in den Einstellungen anzeigen (für Bug-Reports).
+246. **Version + Build-Datum in „Über“** – hilft bei Rückmeldungen.
+247. **„Was ist neu“** – nach Update einmalig kurze Liste.
+248. **Einstellungen durchsuchbar** – bei vielen Abschnitten. (noch nicht nötig)
+249. **Kurzbefehle-Hilfe** – „?“ zeigt Tastenkürzel (Desktop).
+250. **Schriftgröße** – respektiert System-Textgröße? prüfen (rem überall).
+
+Favoriten: 240 CSV-Export, 244 1000-Fahrten-Test, 242 Kontrast, 230/231 Suche nach Datum/Verkehrsmittel,
+223 verpasste Planung, 250 Textgröße, 237 Notiz-Symbol.
