@@ -219,6 +219,8 @@ export const en = {
   'passport.prevTrips.one': '{count} trip',
   'passport.prevTrips.other': '{count} trips',
   'passport.prevYearToDate': '{year} up to this day: {km} · {trips}',
+  'passport.planned.one': 'incl. 1 planned trip',
+  'passport.planned.other': 'incl. {count} planned trips',
   'passport.since': 'Since {date}',
   'dayClock.title': 'When you ride',
   'dayClock.type.early': 'Early bird',

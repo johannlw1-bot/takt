@@ -221,6 +221,8 @@ export const de: Record<TranslationKey, string> = {
   'passport.prevTrips.one': '{count} Fahrt',
   'passport.prevTrips.other': '{count} Fahrten',
   'passport.prevYearToDate': '{year} bis zum selben Tag: {km} · {trips}',
+  'passport.planned.one': 'inkl. 1 geplanter Fahrt',
+  'passport.planned.other': 'inkl. {count} geplanter Fahrten',
   'passport.since': 'Seit {date}',
   'dayClock.title': 'Wann du fährst',
   'dayClock.type.early': 'Frühaufsteher',

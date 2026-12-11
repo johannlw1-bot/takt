@@ -882,3 +882,10 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   geladen), wäre ein veralteter Text ohne Halt-Namen hängen geblieben. In der App praktisch kaum erreichbar
   (Halte werden immer zusammen mit Fahrten geschrieben), aber billig zu schließen: Cache jetzt pro Haltliste.
   Test, der vorher rot war, jetzt grün.
+
+### 08:58 – Bug-Runde: Kennzahlen bei normaler Schrift + Idee 255 (geplante Fahrten sichtbar)
+- **Regression-Check** meiner Umbruch-Änderung (08:43): auf Start, Pass und Profil bricht bei normaler Größe kein
+  Wert um (Skript misst Zeilenhöhe) – hell + dunkel.
+- **Idee 255, vorsichtige Variante:** Geplante Fahrten zählen weiter mit (offene Frage an Johann), aber der Pass
+  sagt es jetzt: „Seit 1. August 2026 · inkl. 2 geplanter Fahrten“ bzw. beim Jahr „inkl. …“. Zahlen unverändert.
+- **Screenshot:** `docs/screenshots/nachtschicht/planned-caption-{light,dark}.png`
