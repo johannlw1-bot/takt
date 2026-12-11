@@ -396,7 +396,7 @@ Favoriten: 278 persistenter Speicher (Datenschutz vor Verlust!), 277 Speicherbed
 300. **Startbild aus dem Cache** – letzte Kennzahlen sofort zeigen, dann aktualisieren.
 301. **Liste virtualisieren** – statt 100er-Seiten echtes Fenster-Scrollen.
 302. ✅ **Fokus nach „weitere anzeigen“** – auf die erste neue Zeile.
-303. **Tastenkürzel „/“** – springt in die Suche (Desktop).
+303. ✅ **Tastenkürzel „/“** – springt in die Suche (Desktop).
 304. ✅ **Escape leert die Suche** (nativ schon so, geprüft).
 305. ✅ **Ankündigung der Trefferzahl** – nur nach Tipp-Pause (weniger Geplapper).
 306. ✅ **Kontrast im Kartenstil** – Beschriftungen bei „Kontrast erhöhen“ dunkler.

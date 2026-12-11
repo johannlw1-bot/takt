@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useSettled } from '../../hooks/useSettled'
+import { useSlashToSearch } from '../../hooks/useSlashToSearch'
 import { useI18n } from '../../i18n/context'
 import { reducedMotion } from '../../lib/motion'
 import { searchTrips } from '../../lib/tripSearch'
@@ -53,6 +54,18 @@ export function RecentTrips({ trips, stations, onOpenTrip, now, search }: Recent
   useEffect(() => {
     if (handled != null) listRef.current?.scrollIntoView({ block: 'start', behavior: reducedMotion() ? 'auto' : 'smooth' })
   }, [handled])
+  // "/" opens the whole list and puts the cursor in its search (keyboard users).
+  const [slash, setSlash] = useState(0)
+  useSlashToSearch(
+    rowsRef,
+    useCallback(() => {
+      setShowAll(true)
+      setSlash((n) => n + 1)
+    }, []),
+  )
+  useEffect(() => {
+    if (slash) listRef.current?.querySelector('input')?.focus()
+  }, [slash])
   const recent = useMemo(() => (now ? trips.filter((trip) => hasLeft(trip, now)) : trips).slice(0, RECENT_COUNT), [trips, now])
   const found = useMemo(() => (showAll ? searchTrips(trips, stations, query) : recent), [showAll, trips, stations, query, recent])
 

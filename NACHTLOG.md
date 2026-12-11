@@ -990,3 +990,11 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Browser:** „villach“ Zeichen für Zeichen getippt → genau eine Ansage „16 gefunden“ (MutationObserver) – hell +
   dunkel; sichtbar unverändert.
 - **Screenshot:** `docs/screenshots/nachtschicht/search-count-{light,dark}.png`
+
+### 09:21 – Eigene Idee: „/“ springt in die Suche (IDEEN Nr. 303)
+- Auf der Startseite öffnet „/“ die ganze Liste und setzt den Cursor ins Suchfeld (wie auf vielen Websites). Nicht
+  beim Tippen in Feldern, nicht bei offenem Dialog, nicht auf anderen Tabs. `src/hooks/useSlashToSearch.ts`.
+  DESIGN.md: Kürzel notiert.
+- **Browser:** Start „/“ → Suchfeld fokussiert; im Feld „bus/“ getippt → Schrägstrich kommt an; im Pass „/“ → nichts
+  – hell + dunkel.
+- **Screenshot:** `docs/screenshots/nachtschicht/slash-search-{light,dark}.png`
