@@ -905,3 +905,9 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   weiter alle Treffer („516 gefunden“), zeigt aber auch zuerst 100. Neue Suche / Halt-Sprung setzt zurück.
 - **Messung (1.000 Fahrten):** „Alle anzeigen“ 0,16 s statt 0,41 s; erste Suche 0,17 s statt 0,31 s.
 - **Screenshot:** `docs/screenshots/nachtschicht/show-more-{light,dark}.png`
+
+### 09:04 – Bug-Runde: Übersetzungen und Komponentengrößen
+- en/de: je 454 Schlüssel, keine Lücke. Unbenutzte Schlüssel gesucht: 41 Kandidaten, davon 40 dynamisch genutzt
+  (`badge.${id}.name`, `welcome.${key}.title` …); ein echter Rest – „checkin.alight“, seit dem Live-Fahrt-Umbau
+  (00:38) tot – entfernt.
+- Komponenten: keine über ~150 Zeilen (größte Dateien sind Bibliotheks-/Stil-Code, unverändert).

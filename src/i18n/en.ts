@@ -316,7 +316,6 @@ export const en = {
   'checkin.loading': 'Loading departures…',
   'checkin.noDepartures': 'No departures in the next hour.',
   'checkin.cancelled': 'Cancelled',
-  'checkin.alight': 'Where do you get off?',
   'checkin.other': 'Search a connection or enter by hand',
   'home.onThisDay.one': 'A year ago today',
   'home.onThisDay.other': '{count} years ago today',

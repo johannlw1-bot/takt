@@ -318,7 +318,6 @@ export const de: Record<TranslationKey, string> = {
   'checkin.loading': 'Lade Abfahrten…',
   'checkin.noDepartures': 'In der nächsten Stunde fährt hier nichts.',
   'checkin.cancelled': 'Fällt aus',
-  'checkin.alight': 'Wo steigst du aus?',
   'checkin.other': 'Verbindung suchen oder manuell eintragen',
   'home.onThisDay.one': 'Heute vor einem Jahr',
   'home.onThisDay.other': 'Heute vor {count} Jahren',
