@@ -351,3 +351,12 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   Tage in Ortszeit der Abfahrtsstation. Statt GitHub-Streifen (53 Wochen wären auf 375 px 5 px klein).
 - **Tests:** `rideDays.test.ts` (Ortszeit über Mitternacht/Jahreswechsel, Montag-zuerst-Raster). Browser hell + dunkel.
 - **Screenshot:** `docs/screenshots/nachtschicht/calendar-{light,dark}.png`
+
+### 04:09 – P2: Performance – MapLibre wieder aus dem App-Shell
+- **Bug (von mir, Replay-Runde):** `TripReplay` importierte `reducedMotion` aus `TripMap/camera.ts` – das zog
+  MapLibre (~1 MB) statisch ins Haupt-Bundle, obwohl die Karte per `lazy()` geladen wird.
+- **Fix:** `reducedMotion` liegt jetzt in `src/lib/motion.ts`. Haupt-Bundle **1.592 kB → 562 kB** (gzip 451 → 177 kB);
+  MapLibre lädt erst mit der ersten Karte (eigener Chunk, 1.033 kB). Rest im Haupt-Bundle: v. a. react-dom und Dexie.
+- **Wächter:** `src/lib/bundle.test.ts` schlägt an, sobald Code außerhalb von `components/TripMap/` MapLibre zur
+  Laufzeit importiert (gegen den alten Stand geprüft: findet `TripReplay.tsx`).
+- **Browser:** Übersichts- und Detailkarte laden wie vorher (hell + dunkel).

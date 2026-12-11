@@ -1,8 +1,8 @@
 import maplibregl, { type Map as MapLibreMap, type PaddingOptions } from 'maplibre-gl'
+import { reducedMotion } from '../../lib/motion'
 import { sphericalCentroid } from '../../lib/geo'
 import type { LonLat } from '../../types/transit'
 
-export const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export function boundsOf(points: LonLat[]) {
   const bounds = new maplibregl.LngLatBounds(points[0], points[0])

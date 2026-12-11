@@ -66,7 +66,7 @@ Arbeite in kleinen, abgeschlossenen Schritten (max. ca. 45 min pro Aufgabe). Lie
 - [x] **Teilbare Fahrt-Karte**: einzelne Fahrt als schönes Bild (Karte + Linie + Eckdaten) teilen.
 
 ### P2 – Qualität
-- [ ] Performance: Startzeit, Bundle-Größe (MapLibre lazy laden), flüssiges Scrollen.
+- [x] Performance: Startzeit, Bundle-Größe (MapLibre lazy laden), flüssiges Scrollen.
 - [x] Barrierefreiheit: Kontraste, Fokus, Screenreader-Labels, reduzierte Bewegung.
 - [x] Onboarding beim ersten Start (2–3 ruhige Screens: was die App kann, Standort-Erklärung).
 - [x] Leere Zustände und Fehlermeldungen überall menschlich und hilfreich.
