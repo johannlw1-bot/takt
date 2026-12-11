@@ -547,3 +547,9 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   `usePeriodCaption` (Passport schlanker); Logik in `src/lib/yearCompare.ts` + Test (3).
 - **Browser:** Testdaten mit 18 Fahrten in 2025 – Zeile stimmt; bei 2025 (kein 2024) keine Zeile – hell + dunkel.
 - **Screenshot:** `docs/screenshots/nachtschicht/year-compare-{light,dark}.png`
+
+### 04:59 – Bug-Runde: alles auf Englisch
+- Sprache auf Englisch gestellt, Start, Pass, Profil und Einstellungen komplett gescrollt; automatisch geprüft, ob ein
+  Element über die 390 px hinausragt (Karte/Jahres-Chips ausgenommen): **nichts**. Optisch keine Brüche, Plurale
+  stimmen („31 trips“, „1 Country“ → „Countries“-Label ok).
+- **Screenshot:** `docs/screenshots/nachtschicht/english-passport-light.png`
