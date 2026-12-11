@@ -360,3 +360,6 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Wächter:** `src/lib/bundle.test.ts` schlägt an, sobald Code außerhalb von `components/TripMap/` MapLibre zur
   Laufzeit importiert (gegen den alten Stand geprüft: findet `TripReplay.tsx`).
 - **Browser:** Übersichts- und Detailkarte laden wie vorher (hell + dunkel).
+- **Nachtrag:** Der erste Commit dieser Runde (9ddff9b) ging durch, obwohl `npm run build` am neuen Test scheiterte
+  (`node:fs` ohne Node-Typen) – meine Befehlskette brach nicht ab. Sofort korrigiert: der Test liest die Quellen jetzt
+  per `import.meta.glob`. Commits hängen ab jetzt per `&&` an Build, Lint und Tests.
