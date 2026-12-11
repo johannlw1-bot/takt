@@ -38,8 +38,11 @@ function haystack(trip: Trip, stations: Map<string, Station>): string {
   return fold(parts.filter(Boolean).join(' '))
 }
 
-/** Built once per trip object: typing then only compares strings (time zones and names cost). */
-const texts = new WeakMap<Trip, string>()
+/**
+ * Built once per trip object and stations map: typing then only compares strings (time zones and
+ * names cost). A renamed station arrives as a new map, so its trips are read afresh.
+ */
+const textsByStations = new WeakMap<Map<string, Station>, WeakMap<Trip, string>>()
 
 /** "von wien", "from vienna", "ab graz" / "nach graz", "to graz": the word after names that end. */
 const DIRECTION = /(?:^|\s)(von|from|ab|nach|to)\s+(\S+)/g
@@ -57,11 +60,17 @@ export function searchTrips(trips: Trip[], stations: Map<string, Station>, query
   })
   const words = rest.split(/\s+/).filter(Boolean)
   if (words.length === 0 && ends.length === 0) return trips
+  let texts = textsByStations.get(stations)
+  if (!texts) {
+    texts = new WeakMap()
+    textsByStations.set(stations, texts)
+  }
+  const cache = texts
   return trips.filter((trip) => {
-    let text = texts.get(trip)
+    let text = cache.get(trip)
     if (text == null) {
       text = haystack(trip, stations)
-      texts.set(trip, text)
+      cache.set(trip, text)
     }
     return (
       words.every((w) => text.includes(w)) &&

@@ -876,3 +876,9 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   Mit `prefers-reduced-transparency: reduce` ist sie jetzt deckend. Per CDP-Emulation gemessen: Alpha 0,8 → deckend
   (hell + dunkel). Optisch kaum Unterschied – gewollt. DESIGN.md ergänzt.
 - **Screenshot:** `docs/screenshots/nachtschicht/reduced-transparency-{light,dark}.png`
+
+### 08:57 – Bug-Runde: Such-Cache (eigener Fehler von 05:43, vorbeugend behoben)
+- Der Suchtext-Cache hing nur am Fahrt-Objekt. Ändert sich nur die Haltliste (z. B. Fahrten vor den Halten
+  geladen), wäre ein veralteter Text ohne Halt-Namen hängen geblieben. In der App praktisch kaum erreichbar
+  (Halte werden immer zusammen mit Fahrten geschrieben), aber billig zu schließen: Cache jetzt pro Haltliste.
+  Test, der vorher rot war, jetzt grün.

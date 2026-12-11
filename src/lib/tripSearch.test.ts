@@ -48,6 +48,13 @@ describe('searchTrips', () => {
     expect(searchTrips(list, stations, 'ab villach rjx')).toEqual([b])
   })
 
+  it('finds a renamed station right away (the cache follows the stations)', () => {
+    const t = trip('vil', 'kla')
+    expect(searchTrips([t], stations, 'klagenfurt')).toEqual([t])
+    const renamed = new Map(stations).set('kla', { id: 'kla', name: 'Klagenfurt Lend', lat: 0, lon: 0 } as Station)
+    expect(searchTrips([t], renamed, 'lend')).toEqual([t])
+  })
+
   it('needs every word, in any order; empty finds all', () => {
     expect(searchTrips(trips, stations, 'wien villach')).toEqual([b])
     expect(searchTrips(trips, stations, 'wien klagenfurt')).toEqual([])
