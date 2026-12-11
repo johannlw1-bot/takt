@@ -91,7 +91,7 @@ function App() {
           />
         )}
         {tab === 'profile' && (
-          <ProfilePage trips={savedTrips} stations={savedStationsById} visible={!detailTrip} onOpenSettings={openSettings} />
+          <ProfilePage trips={savedTrips} stations={savedStationsById} visible={!detailTrip} onOpenSettings={openSettings} onOpenTrip={openTrip} />
         )}
         {detailTrip?.id != null && trips && (
           <TripDetail

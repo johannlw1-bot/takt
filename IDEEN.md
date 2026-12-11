@@ -156,7 +156,7 @@ Jetzt, wo es Check-in und Live-Fahrt gibt: Was macht das Unterwegssein schöner?
 ## Runde 4 (Nachtschicht, 03:49)
 
 95. ✅ **Umstiegszeit sichtbar** – im Fahrtblatt zwischen zwei Etappen „12 min Umstieg“, knapp (< 5 min) dezent markiert.
-96. **Rekorde** – längste Fahrt, früheste Abfahrt, höchster Halt, meiste Halte an einem Tag; Karte im Profil.
+96. ✅ **Rekorde** – längste Fahrt, früheste Abfahrt, höchster Halt, meiste Halte an einem Tag; Karte im Profil.
 97. **Bahnhofs-Stempel** – jede neue Station ein runder Stempel im Pass (Name + Datum), wie ein echtes Visum.
 98. **Rollender Zähler** – die km-Zahl auf der Startseite zählt beim Öffnen kurz hoch (respektiert reduced motion).
 99. **Wie gestern** – auf der Startseite „Wie gestern: Villach → Spittal 07:12“ mit einem Tipp nachtragen.

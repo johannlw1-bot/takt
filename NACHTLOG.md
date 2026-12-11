@@ -328,3 +328,10 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Browser:** reduzierte Bewegung emuliert (Panel in ~30 ms da), nur Tastatur, hell + dunkel.
 - **Offen/Frage:** Ein automatischer axe-Durchlauf bräuchte ein zusätzliches Paket – nicht installiert (vorsichtig).
 - **Screenshot:** `docs/screenshots/nachtschicht/a11y-focus-{light,dark}.png`
+
+### 04:05 – Eigene Idee: Rekorde (IDEEN Nr. 96)
+- **Was:** Neue Profil-Karte „Rekorde“: weiteste Fahrt, am längsten unterwegs, früheste und späteste Abfahrt
+  (Ortszeit der Abfahrtsstation, der Tag wechselt um 03:00 – ein Nachtbus um 00:40 ist „spät“), vollster Tag (ab 2
+  Fahrten). Tipp öffnet die Fahrt. Erst ab zwei echten Fahrten. `src/lib/records.ts`.
+- **Tests:** `records.test.ts` (3). Browser mit 50+ Fahrten, Tipp öffnet Villach → Wien – hell + dunkel.
+- **Screenshot:** `docs/screenshots/nachtschicht/records-{light,dark}.png`

@@ -1,0 +1,53 @@
+import { useI18n } from '../../i18n/context'
+import { dayMonthYear, formatDistance, formatMinutes, localDateLong, shortStationName } from '../../lib/format'
+import type { PersonalRecord } from '../../lib/records'
+import { useSettings } from '../../settings/context'
+import type { Station, Trip } from '../../types/transit'
+import './Records.css'
+
+interface RecordsProps {
+  records: PersonalRecord[]
+  stations: Map<string, Station>
+  onOpenTrip: (tripId: number) => void
+}
+
+/** Personal bests as a quiet list: what, the figure, and the trip that set it (tap to open). */
+export function Records({ records, stations, onOpenTrip }: RecordsProps) {
+  const { t, locale } = useI18n()
+  const { units } = useSettings().settings
+  const route = (trip: Trip) =>
+    [trip.originId, trip.destinationId].map((id) => shortStationName(stations.get(id)?.name ?? '')).join(' → ')
+  const when = (trip: Trip) => dayMonthYear(trip.departure, locale, stations.get(trip.originId)?.tz)
+
+  return (
+    <ul className="records card">
+      {records.map((r) => {
+        const value =
+          r.kind === 'longest' ? formatDistance(r.km, units, locale)
+          : r.kind === 'longestTime' ? formatMinutes(r.minutes, { hours: t('unit.hours'), minutes: t('unit.minutes') })
+          : r.kind === 'busiestDay' ? t('records.trips').replace('{count}', String(r.count))
+          : r.time
+        const meta = r.kind === 'busiestDay' ? localDateLong(`${r.date}T12:00:00Z`, locale, r.tz) : `${route(r.trip)} · ${when(r.trip)}`
+        const body = (
+          <>
+            <span className="records__label">{t(`records.${r.kind}`)}</span>
+            <span className="records__value">{value}</span>
+            <span className="records__meta">{meta}</span>
+          </>
+        )
+        const id = r.kind === 'busiestDay' ? undefined : r.trip.id
+        return (
+          <li key={r.kind}>
+            {id != null ? (
+              <button type="button" className="records__row" onClick={() => onOpenTrip(id)}>
+                {body}
+              </button>
+            ) : (
+              <div className="records__row">{body}</div>
+            )}
+          </li>
+        )
+      })}
+    </ul>
+  )
+}

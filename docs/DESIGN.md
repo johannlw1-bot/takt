@@ -283,3 +283,9 @@ Three full-screen pages in `--color-bg`, text at the bottom within thumb reach: 
 mode dots as the only picture), that data stays on the device, when location is asked. A step counter
 ("1 von 3"), primary "Weiter", ghost "Überspringen". Only shown while nothing is saved and `welcomedAt` is
 empty, never to people who already have trips.
+
+### Personal bests (profile)
+
+A card list between badges and first times: the record's name left in 600, the figure right
+(tabular, 1.125rem), the trip and date below in muted text on one line. Rows that belong to a trip are
+buttons and open it. No trophies, no colors: the figure is the reward.
