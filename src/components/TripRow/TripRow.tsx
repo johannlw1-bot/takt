@@ -44,7 +44,8 @@ export function TripRow({ trip, origin, destination, onSelect }: TripRowProps) {
         <span className="trip-row__meta">
           {meta.map((part, i) => (
             <Fragment key={i}>
-              {i > 0 && ' · '}
+              {/* No-break space: a wrapped line never starts with the dot. */}
+              {i > 0 && '\u00a0· '}
               <span className="trip-row__part">{part}</span>
             </Fragment>
           ))}

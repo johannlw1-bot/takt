@@ -144,7 +144,11 @@ Passport, Friends (hidden until it exists), Profile**. The active tab is a circl
 "Recent trips" are plain rows, not tickets: a round icon (mode) on the left, "Döbriach → Spittal"
 as the title, below it "Line · duration · date + time" muted, distance on the right. Rows are
 separated by hairlines inside one card. When the meta line doesn't fit, it breaks between its parts
-(never inside "15. Dez., 07:13") onto a second line rather than cutting the time off.
+(never inside "15. Dez., 07:13") onto a second line (a third with a large system text size) rather
+than cutting the time off; the "·" stays at the end of a line, never starts one.
+
+**Large text.** Sizes are in rem, so the system/browser text size scales the whole app. Stat values
+break before their unit ("6.183 / km") instead of ending in "…".
 
 ### Sheets & dialogs
 

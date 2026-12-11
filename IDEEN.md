@@ -333,7 +333,7 @@ Favoriten: 199 Kommende Fahrten oben, 215 Import-Meldung, 220 Altfahrten-Robusth
 247. **„Was ist neu“** – nach Update einmalig kurze Liste.
 248. **Einstellungen durchsuchbar** – bei vielen Abschnitten. (noch nicht nötig)
 249. **Kurzbefehle-Hilfe** – „?“ zeigt Tastenkürzel (Desktop).
-250. **Schriftgröße** – respektiert System-Textgröße? prüfen (rem überall).
+250. ✅ **Schriftgröße** – respektiert System-Textgröße? prüfen (rem überall).
 
 Favoriten: 240 CSV-Export, 244 1000-Fahrten-Test, 242 Kontrast, 230/231 Suche nach Datum/Verkehrsmittel,
 223 verpasste Planung, 250 Textgröße, 237 Notiz-Symbol.

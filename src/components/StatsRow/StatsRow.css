@@ -22,11 +22,11 @@
 
 .stats-row__value {
   margin: 0;
-  overflow: hidden;
   font-size: 1.25rem;
   font-weight: 600;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  line-height: 1.2;
+  /* With a large system text size "6.183 km" breaks before the unit rather than ending in "…". */
+  overflow-wrap: anywhere;
 }
 
 .stats-row__label {

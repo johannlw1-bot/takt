@@ -784,3 +784,16 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   Monat, Notiz …“. Test erweitert.
 - **Browser:** „november“ → 8 gefunden, alle im November; „zzz“ → „Keine Fahrt gefunden“ – hell + dunkel.
 - **Screenshot:** `docs/screenshots/nachtschicht/search-month-{light,dark}.png`
+
+### 08:43 – Bug-Runde: große Systemschrift (IDEEN Nr. 250)
+- (Pause ~05:45–08:40: Nutzungslimit erreicht, danach weiter.)
+- **Prüfung:** alle Schriftgrößen in rem (einzige px-Angabe ist SVG-intern in der Tageszeit-Uhr – skaliert mit).
+  Dann Start, Liste, Detail, Pass mit 150 % Schriftgröße – kein horizontales Scrollen.
+- **Gefunden + behoben:** (1) Kennzahlen wurden abgeschnitten („6.183 …“, „3 h 34 …“) → brechen jetzt vor der
+  Einheit um. (2) In Fahrtzeilen stand der Trennpunkt am Zeilenanfang („· 9. Dez.“) → geschütztes Leerzeichen,
+  Punkt bleibt am Zeilenende; Meta-Zeile darf dafür drei statt zwei Zeilen haben (bei normaler Größe unverändert
+  1–2). DESIGN.md ergänzt.
+- **Frage an Johann:** iOS-Safari skaliert rem nicht mit der Dynamic-Type-Einstellung (nur Browser-Zoom). Soll die
+  App das System-„Textgröße“ übernehmen (`font: -apple-system-body` am Root)? Verändert das Layout für alle mit
+  großer Schrift – daher nicht nachts entschieden.
+- **Screenshots:** `docs/screenshots/nachtschicht/large-text-{home-light,list-dark,detail-dark}.png`
