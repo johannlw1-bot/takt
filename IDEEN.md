@@ -374,7 +374,7 @@ Favoriten: 278 persistenter Speicher (Datenschutz vor Verlust!), 277 Speicherbed
 267 hoher Kontrast, 258 Wochentag-Suche, 270 Fokus-Ring.
 
 ## Runde 10 (Nachtschicht, 09:14) – kurz vor dem Morgen
-281. **Suchvorschläge als Chips** – die Beispiele im Tipp antippbar machen.
+281. ✅ **Suchvorschläge als Chips** – die Beispiele im Tipp antippbar machen.
 282. **Gespeicherte Suchen** – „nach wien >300“ als Filter merken.
 283. **Suche im Pass** – Zeitraum = Suchergebnis („alle Samstage“ als Statistik).
 284. **Wochentag-Muster** – „Du fährst meist dienstags“ im Profil.

@@ -16,10 +16,25 @@
   appearance: none;
 }
 
+/* Examples of what the search understands, one tap each (DESIGN.md → Shortcut pill). */
 .recent-trips__tip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
   margin: 0 0 var(--space-3);
-  font-size: 0.8125rem;
-  color: var(--color-text-muted);
+}
+
+.recent-trips__example {
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
 }
 
 /* Only there to find the rows (focus after "show more"); no box of its own. */

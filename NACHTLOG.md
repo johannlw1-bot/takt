@@ -958,3 +958,9 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   nur knapp ins Bild). Seiten haben jetzt `scroll-padding-bottom` in Leistenhöhe – gilt für jeden Tab-Durchlauf.
   DESIGN.md ergänzt.
 - **Screenshot:** `docs/screenshots/nachtschicht/more-focus-{light,dark}.png`
+
+### 09:17 – Eigene Idee: Such-Beispiele zum Antippen (IDEEN Nr. 281)
+- Der Text-Tipp von 09:12 ist jetzt eine Reihe Pillen („samstag“, „november 2025“, „nach wien“, „bus“, „>300“,
+  „notiz“) – ein Tipp setzt die Suche. Browser: „samstag“ → 4 gefunden – hell + dunkel. Die Bilder
+  `search-tip-*` zeigen jetzt die Pillen.
+- **Screenshot:** `docs/screenshots/nachtschicht/search-tip-{light,dark}.png`

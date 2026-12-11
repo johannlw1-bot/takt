@@ -71,7 +71,17 @@ export function RecentTrips({ trips, stations, onOpenTrip, now, search }: Recent
         </label>
       )}
       {/* The search understands more than names: show it while the field is empty. */}
-      {showAll && !query.trim() && <p className="recent-trips__tip">{t('home.searchTip')}</p>}
+      {showAll && !query.trim() && (
+        <div className="recent-trips__tip" role="group" aria-label={t('home.searchTip')}>
+          {t('home.searchExamples')
+            .split('|')
+            .map((example) => (
+              <button key={example} type="button" className="recent-trips__example" onClick={() => setQuery(example)}>
+                {example}
+              </button>
+            ))}
+        </div>
+      )}
       {showAll && query.trim() && (
         <p className="recent-trips__count" role="status">
           {found.length === 0 ? t('home.searchNone') : t('home.searchCount').replace('{count}', String(found.length))}
