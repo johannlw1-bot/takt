@@ -406,6 +406,9 @@ export const en = {
   'map.cmdScroll': 'Use ⌘ + scroll to zoom the map',
   'map.roadRouting': 'Road route',
   'map.fixTheMap': 'Improve the map',
+  'map.summaryEmpty': 'No trips yet.',
+  'map.summaryAll': '{trips} trips between {places} places. Every trip is also listed on this page.',
+  'map.summaryTrip': 'The route from {from} to {to}. Its stops are listed below.',
   'map.zoomIn': 'Zoom in',
   'map.zoomOut': 'Zoom out',
 } as const

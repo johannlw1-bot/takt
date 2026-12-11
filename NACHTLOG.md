@@ -529,3 +529,13 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   leert die Suche. Die Liste ist jetzt eine eigene Komponente `RecentTrips` (TripsHome kleiner).
 - **Tests:** `tripSearch.test.ts` (2). Browser: „spittal“ → 15 Treffer, „zzz“ → keine – hell + dunkel.
 - **Screenshot:** `docs/screenshots/nachtschicht/search-{light,dark}.png`
+
+### 04:55 – Bug-Runde Bundle + Eigene Idee: Karte in Worten (IDEEN Nr. 175)
+- **Bundle geprüft:** Haupt-Chunk 589 kB (185 kB gzip) – laut Sourcemap fast nur React-DOM und Dexie; eigener Code
+  klein, Daten winzig. MapLibre bleibt im eigenen Chunk. Kein lohnender Schnitt – keine Änderung.
+- **Karte für Screenreader:** Die Karte (eine stumme Leinwand) bekommt per `aria-describedby` einen Satz:
+  „31 Fahrten zwischen 4 Orten. Alle Fahrten stehen auch als Liste auf dieser Seite.“ bzw. im Detail „Die Strecke von
+  Villach Hbf nach Wien Hauptbahnhof. Ihre Halte stehen darunter als Liste.“ `src/lib/mapSummary.ts` + Test (2).
+  Im Browser geprüft (Beschreibung je Karte ausgelesen). Unsichtbar → kein Screenshot.
+- **Beobachtung (offen):** Unter der geöffneten Fahrt bleibt die Startseiten-Karte im Barrierefreiheitsbaum; ein
+  `inert` auf der Seite darunter wäre sauberer – Detail ist kein Dialog, daher nicht nebenbei geändert.

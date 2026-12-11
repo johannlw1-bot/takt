@@ -246,7 +246,7 @@ Favoriten: 133 Strecke für alle ergänzen (macht den CSV-Import rund), 129 Schw
 172. **Rückwärts-Replay** (Labor) – Fahrt rückwärts abspielen. Nein: wertlos. Gestrichen.
 173. **Sitzplatz-Feld** in der Bearbeitung.
 174. **Verspätung festhalten** – im Check-in echte Ankunft speichern, Pünktlichkeit im Pass.
-175. **Barrierefreiheit: Karten-Alternative** – Liste aller Fahrten der Karte für Screenreader (Kartenbereich mit Liste).
+175. ✅ **Barrierefreiheit: Karten-Alternative** – Liste aller Fahrten der Karte für Screenreader (Kartenbereich mit Liste).
 176. ✅ **Datumsformat Österreich** – „Jänner“ für de-AT. Prüfen, was Intl liefert.
 177. **Kilometer-Meilensteine als Toast** – „1.000 km!“ beim Speichern (Abzeichen existieren schon – Dopplung?).
 178. **Leere Karte schöner** – ohne Fahrten Globus langsam drehen (Labor; reduzierte Bewegung aus).

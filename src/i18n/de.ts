@@ -408,6 +408,9 @@ export const de: Record<TranslationKey, string> = {
   'map.cmdScroll': '⌘ + Scrollen zum Zoomen',
   'map.roadRouting': 'Straßenroute',
   'map.fixTheMap': 'Karte verbessern',
+  'map.summaryEmpty': 'Noch keine Fahrten.',
+  'map.summaryAll': '{trips} Fahrten zwischen {places} Orten. Alle Fahrten stehen auch als Liste auf dieser Seite.',
+  'map.summaryTrip': 'Die Strecke von {from} nach {to}. Ihre Halte stehen darunter als Liste.',
   'map.zoomIn': 'Hineinzoomen',
   'map.zoomOut': 'Herauszoomen',
 }

@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { Map as MapLibreMap, PaddingOptions } from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { useI18n } from '../../i18n/context'
+import { mapSummary, summaryText } from '../../lib/mapSummary'
 import { tripPoints } from '../../lib/tripGeometry'
 import { useSettings } from '../../settings/context'
 import type { Station, Trip } from '../../types/transit'
@@ -122,11 +123,15 @@ export function TripMap(props: TripMapProps) {
     for (const id of LABEL_LAYERS) map.setLayoutProperty(id, 'text-field', labelText(locale))
   }, [styleVersion, locale])
 
+  const descId = useId()
   useTripCamera(mapRef, styleVersion, spanRef, { trips, stations, focusTripId, focusPoints, allPoints, flyTo, padding })
 
   return (
     <div className="trip-map">
-      <div ref={containerRef} className="trip-map__canvas" role="region" aria-label={t('map.label')} />
+      <div ref={containerRef} className="trip-map__canvas" role="region" aria-label={t('map.label')} aria-describedby={descId} />
+      <p id={descId} className="sr-only">
+        {summaryText(t, mapSummary(trips, stations, focusTripId))}
+      </p>
       {zoomButtons && (
         <div className="trip-map__zoom" style={{ top: padding.top }}>
           <button type="button" className="icon-btn trip-map__zoom-button" onClick={() => mapRef.current?.zoomIn()} aria-label={t('map.zoomIn')} title={t('map.zoomIn')}>
