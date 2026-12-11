@@ -894,3 +894,8 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - Statt eigener Tagebuch-Seite: Suchwort „notiz“ / „note“ listet alle Fahrten mit Notiz (kombinierbar:
   „notiz 2026“). Test erweitert. Browser: 11 gefunden = 11 Fahrten mit Notiz in den Testdaten.
 - **Screenshot:** `docs/screenshots/nachtschicht/search-notes-{light,dark}.png`
+
+### 09:02 – Bug-Runde: Suche mit 1.000 Fahrten (nach den neuen Suchwörtern)
+- Erste Suche ~0,3 s (vorher 0,2 s), danach ~0,07 s. Gemessen: Die Suchfunktion selbst braucht ~30 ms für 1.000
+  Fahrten; der Rest ist das Zeichnen von 500+ Ergebniszeilen. Ein Datums-Cache brachte nichts → verworfen.
+- **Idee fürs Backlog:** Ergebnisliste ab ~100 Treffern stückweise zeichnen („weitere 100 anzeigen“).
