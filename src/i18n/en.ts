@@ -156,6 +156,7 @@ export const en = {
   'home.recent': 'Recent trips',
   'home.showAll': 'Show all {count} trips',
   'home.search': 'Search trips',
+  'home.hasNote': 'Has a note',
   'home.searchPlaceholder': 'Stop, line, month, note …',
   'home.searchCount': '{count} found',
   'home.searchNone': 'No trip found',

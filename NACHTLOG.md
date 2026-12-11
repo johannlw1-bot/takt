@@ -797,3 +797,10 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   App das System-„Textgröße“ übernehmen (`font: -apple-system-body` am Root)? Verändert das Layout für alle mit
   großer Schrift – daher nicht nachts entschieden.
 - **Screenshots:** `docs/screenshots/nachtschicht/large-text-{home-light,list-dark,detail-dark}.png`
+
+### 08:46 – Eigene Idee: Notiz-Zeichen in der Fahrtzeile (IDEEN Nr. 237)
+- **Was:** Fahrten mit Notiz zeigen ein kleines gedämpftes Zeichen (neues Icon `note`, drei Linien) unter der
+  Kilometerzahl, für Screenreader „Mit Notiz“. Liegt außerhalb des Flusses, damit die Kilometer in jeder Zeile
+  gleich hoch stehen. Statt Stift (der heißt im Detail „Bearbeiten“) bewusst ein Text-Symbol. DESIGN.md ergänzt.
+- **Browser:** Testdaten mit Notiz an jeder 3. Fahrt → Zeichen genau dort – hell + dunkel.
+- **Screenshot:** `docs/screenshots/nachtschicht/note-mark-{light,dark}.png`

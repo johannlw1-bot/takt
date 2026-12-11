@@ -51,7 +51,14 @@ export function TripRow({ trip, origin, destination, onSelect }: TripRowProps) {
           ))}
         </span>
       </span>
-      <span className="trip-row__km">{trip.distanceKm != null ? formatDistance(trip.distanceKm, units, locale) : ''}</span>
+      <span className="trip-row__end">
+        <span className="trip-row__km">{trip.distanceKm != null ? formatDistance(trip.distanceKm, units, locale) : ''}</span>
+        {trip.note?.trim() && (
+          <span className="trip-row__note" role="img" aria-label={t('home.hasNote')} title={t('home.hasNote')}>
+            <Icon name="note" size={14} />
+          </span>
+        )}
+      </span>
     </button>
   )
 }

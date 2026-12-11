@@ -48,6 +48,7 @@ const PATHS = {
   edit: <path d="M14.5 5.5l4 4M5 19l1-4.5L15.5 5a1.4 1.4 0 0 1 2 0l1.5 1.5a1.4 1.4 0 0 1 0 2L9.5 18z" />,
   play: <path d="M8.5 5.8v12.4L18.5 12z" />,
   stop: <rect x="7" y="7" width="10" height="10" rx="1.5" />,
+  note: <path d="M6 6.5h12M6 11.5h12M6 16.5h7.5" />,
   trash: <path d="M5 7h14M10 7V5h4v2M7 7l.8 12h8.4L17 7M10.5 10.5v5.5M13.5 10.5v5.5" />,
   // Transport categories.
   train: (

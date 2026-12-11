@@ -320,7 +320,7 @@ Favoriten: 199 Kommende Fahrten oben, 215 Import-Meldung, 220 Altfahrten-Robusth
 234. **Rekord „Schnellste Fahrt“** – höchste Durchschnittsgeschwindigkeit (km/h).
 235. **CO₂ je Monat** – kleine Balken im Pass.
 236. **„Deine Strecken“ im Pass** – häufigste Strecken mit ⇄ (gibt es als Highlight, nur eine).
-237. **Notiz-Vorschau in der Zeile** – ein Stift-Symbol, wenn eine Notiz existiert.
+237. ✅ **Notiz-Vorschau in der Zeile** – ein Stift-Symbol, wenn eine Notiz existiert.
 238. **Fahrt duplizieren mit anderem Datum** – „Gleiche Strecke“ gibt es, Datum vorbelegen mit morgen?
 239. **Import aus Zwischenablage** – CSV direkt einfügen statt Datei.
 240. ✅ **CSV-Export** – für Tabellen (Gegenstück zum Import).

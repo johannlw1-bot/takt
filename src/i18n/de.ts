@@ -158,6 +158,7 @@ export const de: Record<TranslationKey, string> = {
   'home.recent': 'Letzte Fahrten',
   'home.showAll': 'Alle {count} Fahrten anzeigen',
   'home.search': 'Fahrten durchsuchen',
+  'home.hasNote': 'Mit Notiz',
   'home.searchPlaceholder': 'Halt, Linie, Monat, Notiz …',
   'home.searchCount': '{count} gefunden',
   'home.searchNone': 'Keine Fahrt gefunden',
