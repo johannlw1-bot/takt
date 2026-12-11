@@ -666,3 +666,18 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Was:** Neuer Bestwert unter „Rekorde“: der Monat mit den meisten km („3.002 km · November 2026 · 8 Fahrten“),
   erst ab zwei Monaten mit Fahrten. Lokale Monate (Stationszeitzone). Test ergänzt (`records.test.ts`).
 - **Screenshot:** `docs/screenshots/nachtschicht/best-month-{light,dark}.png`
+
+### 05:20 – Bug-Runde: Leere Zustände mit genau einer Fahrt (IDEEN Nr. 217)
+- Start, Pass und Profil mit einer einzigen Fahrt durchgescrollt, keine Konsolenfehler. Gefunden: „Meistbesuchter
+  Bahnhof: Villach Hbf · 1ד – ein Superlativ aus einer Fahrt. Jetzt erst ab 2 Besuchen (wie „Meistgefahrene
+  Strecke“ schon). Rest (Rekorde erst ab 2 Fahrten, CO₂, Tageszeit-Uhr) wirkt mit einer Fahrt stimmig.
+- **Screenshot:** `docs/screenshots/nachtschicht/one-trip-passport-light.png`
+
+### 05:20 – Zwischenstand (Kontext-Sicherung)
+- Seit 04:45 committet: Labels/Rahmung, Backup-Erinnerung, Zähler, Jänner + Notiz-Export-Test, Datenschutz-Liste,
+  Halt-Besuche, Fahrtensuche, Karte für Screenreader, Jahresvergleich, „Deine Strecken“ (+ Haltesuche-Bug),
+  Text teilen, Wochentag tippbar, Tastatur/Fokus, .ics, Labor-Vibration, „Demnächst“, Import-Bericht, „Deine Halte“,
+  Halte im Blatt tippbar, Dauer-Format, „Bester Monat“, leere Zustände.
+- Offene Fragen gesammelt in den Einträgen: Jänner für alle?, Escape in Panels, Meilen-Ziel, geplante Fahrten in
+  Statistik, „kein eigener Server“, Träwelling-Format, Undo vs. Löschdialog.
+- Nächste Kandidaten: IDEEN 195 (⇄ an „Deine Strecken“), 196 (Callout → Suche), 208 (Länderliste), 203.

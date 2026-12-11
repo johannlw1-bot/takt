@@ -56,7 +56,7 @@ export function PassportHighlights({ stats, stations, onOpenTrip }: PassportHigh
           </span>
         </HighlightCard>
       )}
-      {topStation && (
+      {topStation && topStation.visits > 1 && (
         <HighlightCard
           label={t('passport.topStation')}
           detail={[times(topStation.visits), topStation.station.country?.toUpperCase()].filter(Boolean).join(' · ')}
