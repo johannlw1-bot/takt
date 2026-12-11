@@ -9,6 +9,8 @@ import './RecentTrips.css'
 
 /** Recent trips shown before "show all". */
 const RECENT_COUNT = 5
+/** Rows per page of the whole list. */
+const PAGE = 100
 
 interface RecentTripsProps {
   /** Newest first. */
@@ -26,12 +28,15 @@ export function RecentTrips({ trips, stations, onOpenTrip, now, search }: Recent
   const { t } = useI18n()
   const [showAll, setShowAll] = useState(false)
   const [query, setQuery] = useState('')
+  // The whole list draws in pages: hundreds of rows at once took a noticeable moment.
+  const [limit, setLimit] = useState(PAGE)
   const listRef = useRef<HTMLLabelElement>(null)
   const [handled, setHandled] = useState<number | undefined>(undefined)
   if (search && search.nonce !== handled) {
     setHandled(search.nonce)
     setShowAll(true)
     setQuery(search.query)
+    setLimit(PAGE)
   }
   // Bring the search into view once it's opened from elsewhere.
   useEffect(() => {
@@ -50,7 +55,10 @@ export function RecentTrips({ trips, stations, onOpenTrip, now, search }: Recent
             className="field-input"
             placeholder={t('home.searchPlaceholder')}
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value)
+              setLimit(PAGE)
+            }}
           />
         </label>
       )}
@@ -59,7 +67,12 @@ export function RecentTrips({ trips, stations, onOpenTrip, now, search }: Recent
           {found.length === 0 ? t('home.searchNone') : t('home.searchCount').replace('{count}', String(found.length))}
         </p>
       )}
-      <TripList trips={found} stations={stations} onSelect={onOpenTrip} />
+      <TripList trips={found.length > limit ? found.slice(0, limit) : found} stations={stations} onSelect={onOpenTrip} />
+      {found.length > limit && (
+        <button type="button" className="btn btn--ghost" onClick={() => setLimit(limit + PAGE)}>
+          {t('home.showMore').replace('{count}', String(Math.min(PAGE, found.length - limit)))}
+        </button>
+      )}
       {trips.length > recent.length && (
         <button
           type="button"
@@ -67,6 +80,7 @@ export function RecentTrips({ trips, stations, onOpenTrip, now, search }: Recent
           onClick={() => {
             setShowAll(!showAll)
             setQuery('')
+            setLimit(PAGE)
           }}
         >
           {showAll ? t('home.showLess') : t('home.showAll').replace('{count}', String(trips.length))}

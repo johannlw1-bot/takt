@@ -165,6 +165,7 @@ export const de: Record<TranslationKey, string> = {
   'home.searchPlaceholder': 'Halt, Linie, Monat, Notiz …',
   'home.searchCount': '{count} gefunden',
   'home.searchNone': 'Keine Fahrt gefunden',
+  'home.showMore': '{count} weitere anzeigen',
   'home.showLess': 'Weniger anzeigen',
   'passport.ringLabel': 'Fortschritt bis {km}',
   'passport.toGoal': 'Noch {rest} bis {goal}',

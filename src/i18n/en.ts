@@ -163,6 +163,7 @@ export const en = {
   'home.searchPlaceholder': 'Stop, line, month, note …',
   'home.searchCount': '{count} found',
   'home.searchNone': 'No trip found',
+  'home.showMore': 'Show {count} more',
   'home.showLess': 'Show less',
   'passport.ringLabel': 'Progress to {km}',
   'passport.toGoal': '{rest} to go until {goal}',

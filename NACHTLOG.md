@@ -899,3 +899,9 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - Erste Suche ~0,3 s (vorher 0,2 s), danach ~0,07 s. Gemessen: Die Suchfunktion selbst braucht ~30 ms für 1.000
   Fahrten; der Rest ist das Zeichnen von 500+ Ergebniszeilen. Ein Datums-Cache brachte nichts → verworfen.
 - **Idee fürs Backlog:** Ergebnisliste ab ~100 Treffern stückweise zeichnen („weitere 100 anzeigen“).
+
+### 09:04 – Eigene Idee (aus der Messung): ganze Liste seitenweise
+- „Alle anzeigen“ zeichnet zuerst 100 Fahrten, darunter „100 weitere anzeigen“ (bzw. den Rest). Suche zählt
+  weiter alle Treffer („516 gefunden“), zeigt aber auch zuerst 100. Neue Suche / Halt-Sprung setzt zurück.
+- **Messung (1.000 Fahrten):** „Alle anzeigen“ 0,16 s statt 0,41 s; erste Suche 0,17 s statt 0,31 s.
+- **Screenshot:** `docs/screenshots/nachtschicht/show-more-{light,dark}.png`
