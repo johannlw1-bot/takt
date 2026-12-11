@@ -301,3 +301,11 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   Textfarbe (nicht im Live-Akzent). Ohne bekannte Ankunft bleibt es beim alten Text. `src/lib/transfers.ts`.
 - **Tests:** `transfers.test.ts`. Browser: Bus 5110 → S1 mit 3 min Umstieg – hell + dunkel.
 - **Screenshot:** `docs/screenshots/nachtschicht/transfer-{light,dark}.png`
+
+### 03:52 – P2: Onboarding beim ersten Start
+- **Was:** Drei ruhige Seiten (Was die App kann · Bleibt auf dem Gerät, ohne Konto · Standort nur bei „Ich fahre
+  jetzt“). Text unten in Daumennähe, „Überspringen“ jederzeit. Erscheint nur, solange nichts gespeichert ist und die
+  neue Einstellung `welcomedAt` leer ist – wer schon Fahrten hat, sieht es nie. Neues `loaded` im Settings-Kontext
+  verhindert ein Aufblitzen, bevor IndexedDB antwortet.
+- **Browser:** Seite 1 und 3 hell + dunkel; nach „Los geht’s“ + Neuladen bleibt es zu.
+- **Screenshots:** `docs/screenshots/nachtschicht/welcome-{1,3}-{light,dark}.png`

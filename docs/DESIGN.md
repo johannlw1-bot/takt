@@ -276,3 +276,10 @@ status, the progress and nothing else.
 If the app itself crashes: a calm full page on `--color-bg`, vertically centered: title (1.5rem
 semibold), a muted sentence that the trips are safe on this device, "Neu laden" (primary) and
 "Fahrten exportieren" (secondary) full width, and the error message folded away under "Details".
+
+### Welcome (first start)
+
+Three full-screen pages in `--color-bg`, text at the bottom within thumb reach: what the app does (the six
+mode dots as the only picture), that data stays on the device, when location is asked. A step counter
+("1 von 3"), primary "Weiter", ghost "Überspringen". Only shown while nothing is saved and `welcomedAt` is
+empty, never to people who already have trips.

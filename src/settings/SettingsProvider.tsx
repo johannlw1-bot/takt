@@ -52,6 +52,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   }, [needsMemberSince])
 
   const theme = useTheme(settings.appearance)
-  const value = useMemo(() => ({ settings, updateSettings, theme }), [settings, updateSettings, theme])
+  const loaded = rows !== undefined
+  const value = useMemo(() => ({ settings, updateSettings, theme, loaded }), [settings, updateSettings, theme, loaded])
   return <SettingsContext.Provider value={value}>{children}</SettingsContext.Provider>
 }

@@ -68,7 +68,7 @@ Arbeite in kleinen, abgeschlossenen Schritten (max. ca. 45 min pro Aufgabe). Lie
 ### P2 – Qualität
 - [ ] Performance: Startzeit, Bundle-Größe (MapLibre lazy laden), flüssiges Scrollen.
 - [ ] Barrierefreiheit: Kontraste, Fokus, Screenreader-Labels, reduzierte Bewegung.
-- [ ] Onboarding beim ersten Start (2–3 ruhige Screens: was die App kann, Standort-Erklärung).
+- [x] Onboarding beim ersten Start (2–3 ruhige Screens: was die App kann, Standort-Erklärung).
 - [ ] Leere Zustände und Fehlermeldungen überall menschlich und hilfreich.
 - [x] Fahrten bearbeiten (Zeiten, Linie, Verkehrsmittel, Notiz).
 - [x] Favoriten/zuletzt genutzte Haltestellen in der Suche.

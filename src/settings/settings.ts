@@ -23,6 +23,8 @@ export interface Settings {
   activeRide: ActiveRide | null
   /** Experiments switched on in the lab (see lab.ts); all off by default. */
   lab: LabFlags
+  /** ISO time the welcome pages were closed; empty: not yet (first start). */
+  welcomedAt: string
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -35,6 +37,7 @@ export const DEFAULT_SETTINGS: Settings = {
   klimaTicket: null,
   activeRide: null,
   lab: {},
+  welcomedAt: '',
 }
 
 /** One row per setting in the Dexie `settings` table. */

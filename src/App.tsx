@@ -9,6 +9,7 @@ import { SettingsSheet } from './components/SettingsSheet/SettingsSheet'
 import { TabBar, type Tab } from './components/TabBar/TabBar'
 import { TripDetail } from './components/TripDetail/TripDetail'
 import { TripsHome } from './components/TripsHome/TripsHome'
+import { Welcome } from './components/Welcome/Welcome'
 import { demoStations, demoTrips } from './data/demoTrips'
 import { db, deleteTrip } from './db/db'
 import { useBadgeNotice } from './hooks/useBadgeNotice'
@@ -141,6 +142,7 @@ function App() {
           }}
         />
       )}
+      <Welcome firstRun={isDemo} />
       {settingsOpen && <SettingsSheet onClose={() => setSettingsOpen(false)} onDataCleared={() => setSettingsOpen(false)} />}
     </main>
   )
