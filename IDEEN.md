@@ -261,7 +261,7 @@ Favoriten: 133 Strecke für alle ergänzen (macht den CSV-Import rund), 129 Schw
 187. **„Wie gestern“-Knopf** – gestern gleiche Uhrzeit gefahren → heute mit einem Tipp.
 188. **Stille Stunden** – keine Backup-Erinnerung nachts. Überflüssig – sie ist nicht laut.
 189. **Haptik** – kurzer Vibrationsimpuls beim Einchecken (Labor, navigator.vibrate).
-190. **Wochentag-Diagramm tippbar** – zeigt Fahrten des Wochentags.
+190. ✅ **Wochentag-Diagramm tippbar** – zeigt Fahrten des Wochentags.
 
 Favoriten: 185/186 Notizen im Export (Datensicherheit!), 182 Datenschutz-Seite, 161 Halte-Detail, 176 „Jänner“,
 175 Karten-Alternative für Screenreader, 187 Wie gestern.

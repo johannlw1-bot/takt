@@ -12,10 +12,52 @@
 
 .weekday-chart__day {
   display: grid;
+  min-height: 0;
+}
+
+/* The whole column is the tap target. */
+.weekday-chart__pick {
+  display: grid;
   grid-template-rows: 1fr auto;
   justify-items: center;
   gap: var(--space-1);
   min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--space-2);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.weekday-chart__pick:disabled {
+  cursor: default;
+}
+
+/* Picked: the label is underlined, the bar outlined in the text color. */
+.weekday-chart__pick[aria-pressed='true'] .weekday-chart__label {
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.weekday-chart__pick[aria-pressed='true'] .weekday-chart__bar {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.weekday-chart__trips {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.weekday-chart__trips-title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
 /* Bars grow from the bottom; the count sits right on top of its bar. */
@@ -24,7 +66,8 @@
   flex-direction: column;
   justify-content: flex-end;
   align-items: center;
-  gap: 2px;
+  /* Room for the picked bar's outline below the count. */
+  gap: 6px;
   width: 100%;
   min-height: 0;
   padding-top: 1em;

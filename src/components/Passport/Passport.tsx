@@ -128,7 +128,7 @@ export function Passport({ trips, stations, visible, onOpenTrip, onAddTrip, onOp
               <DayClock arcs={arcs} />
             </PassportSection>
             <PassportSection title={t('passport.weekdays')}>
-              <WeekdayChart counts={stats.weekdays} />
+              <WeekdayChart counts={stats.weekdays} trips={periodTrips} stations={stationsById} onOpenTrip={onOpenTrip} />
             </PassportSection>
             <PassportSection title={t('calendar.title')}>
               <RideCalendar trips={real} stations={stationsById} year={period === 'all' ? years[0] : period} onOpenTrip={onOpenTrip} />

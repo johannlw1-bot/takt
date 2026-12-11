@@ -572,3 +572,11 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   Status „Kopiert“ bzw. „Kopieren nicht möglich“. `shareText()` + Test.
 - **Browser:** Zwischenablage ausgelesen, Text stimmt – hell + dunkel.
 - **Screenshot:** `docs/screenshots/nachtschicht/share-text-{light,dark}.png`
+
+### 05:04 – Eigene Idee: Wochentag-Diagramm tippbar (IDEEN Nr. 190)
+- **Was:** Jeder Balken in „Fahrten pro Wochentag“ ist ein Knopf (ganze Spalte, `aria-pressed`). Ein Tipp listet
+  darunter „Alle Fahrten an einem Sonntag“ (bei mehr als 10: „Die letzten 10 von 45 an einem Montag“); nochmal tippen
+  schließt. Gewählt: Balken umrandet, Kürzel unterstrichen – keine Farbe. Leere Tage sind nicht tippbar. Folgt dem
+  Zeitraum des Passes.
+- **Browser:** Sonntag → 3 Fahrten → Tipp öffnet die Fahrt – hell + dunkel.
+- **Screenshot:** `docs/screenshots/nachtschicht/weekday-pick-{light,dark}.png`

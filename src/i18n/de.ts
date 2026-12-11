@@ -400,6 +400,8 @@ export const de: Record<TranslationKey, string> = {
   'privacy.photon': 'Haltestellennamen, die du suchst (als zweite Quelle).',
   'privacy.fossgis': 'die Halte einer Busfahrt, um ihren Weg entlang der Straßen zu zeichnen.',
   'privacy.none': 'Wie jede Website sehen diese Dienste deine IP-Adresse. An uns geht nichts – es gibt keinen eigenen Server.',
+  'weekday.all': 'Alle Fahrten an einem {day}',
+  'weekday.latest': 'Die letzten {shown} von {count} an einem {day}',
   'co2.title': 'CO₂-Bilanz',
   'co2.byCar': 'Mit dem Auto',
   'co2.yours': 'Deine Fahrten',
