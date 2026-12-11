@@ -25,6 +25,16 @@ describe('searchTrips', () => {
     expect(searchTrips(trips, stations, 'nebel')).toEqual([b])
   })
 
+  it('finds by kind of transport, month (also Austrian) and year', () => {
+    const bus = trip('vil', 'kla', { mode: 'bus', departure: '2025-03-10T08:00:00Z' } as Partial<Trip>)
+    const list = [a, b, bus]
+    expect(searchTrips(list, stations, 'bus')).toEqual([bus])
+    expect(searchTrips(list, stations, 'märz')).toEqual([bus])
+    expect(searchTrips(list, stations, 'jänner')).toEqual([a, b])
+    expect(searchTrips(list, stations, 'march 2025')).toEqual([bus])
+    expect(searchTrips(list, stations, '2026')).toEqual([a, b])
+  })
+
   it('needs every word, in any order; empty finds all', () => {
     expect(searchTrips(trips, stations, 'wien villach')).toEqual([b])
     expect(searchTrips(trips, stations, 'wien klagenfurt')).toEqual([])

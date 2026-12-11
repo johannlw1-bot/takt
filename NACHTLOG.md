@@ -776,3 +776,11 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Fix:** `--color-text-muted` hell von #6E6C66 auf #6A6862 (vier Stufen dunkler, kaum sichtbar) → 4,51:1 auf
   surface-2, 4,98 auf bg. DESIGN.md-Tabelle angepasst. Dunkel war überall ≥ 5,4:1.
 - **Screenshot:** `docs/screenshots/nachtschicht/contrast-calendar-light.png`
+
+### 05:43 – Eigene Idee: Suche nach Monat, Jahr und Verkehrsmittel (IDEEN Nr. 230 + 231)
+- **Was:** Die Fahrtensuche findet jetzt auch „november“, „jänner“/„januar“/„january“, „2025“, „bus“, „bim“,
+  „u-bahn“, „fähre“ … – kombinierbar („märz 2025“). Monat in der Zeitzone des Starthalts. Suchtext wird pro Fahrt
+  einmal gebaut und gecacht (WeakMap), damit Tippen bei 1.000 Fahrten flott bleibt. Platzhalter: „Halt, Linie,
+  Monat, Notiz …“. Test erweitert.
+- **Browser:** „november“ → 8 gefunden, alle im November; „zzz“ → „Keine Fahrt gefunden“ – hell + dunkel.
+- **Screenshot:** `docs/screenshots/nachtschicht/search-month-{light,dark}.png`

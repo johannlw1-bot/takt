@@ -313,8 +313,8 @@ Favoriten: 199 Kommende Fahrten oben, 215 Import-Meldung, 220 Altfahrten-Robusth
 227. **Wochentag × Monat** – welcher Monat welcher Wochentag (Labor).
 228. **„Heute vor 1 Monat“** – zusätzlich zu „vor einem Jahr“.
 229. **Suchvorschläge** – unter dem Suchfeld die 3 häufigsten Halte als Pillen.
-230. **Suche nach Datum** – „dezember“ oder „2025“ findet Fahrten des Monats/Jahres.
-231. **Suche nach Verkehrsmittel** – „bus“, „zug“ findet die Kategorie.
+230. ✅ **Suche nach Datum** – „dezember“ oder „2025“ findet Fahrten des Monats/Jahres.
+231. ✅ **Suche nach Verkehrsmittel** – „bus“, „zug“ findet die Kategorie.
 232. **Treffer hervorheben** – Suchbegriff in der Zeile fett.
 233. **Rekord „Meiste Umstiege“** – Fahrt mit den meisten Teilstrecken.
 234. **Rekord „Schnellste Fahrt“** – höchste Durchschnittsgeschwindigkeit (km/h).
