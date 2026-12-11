@@ -691,3 +691,8 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 ### 05:22 – Kleinigkeit: Jahresvergleich mit Fahrten-Zahl (IDEEN Nr. 203)
 - „2025 bis zum selben Tag: 1.306 km · 18 Fahrten“ (Einzahl/Mehrzahl). Test angepasst.
 - **Screenshot:** `docs/screenshots/nachtschicht/year-compare-{light,dark}.png` (aktualisiert)
+
+### 05:22 – Bug-Runde: Story + Komponentengröße
+- „Dein 2026 als Story“ mit Daten aus zwei Jahren geöffnet: rendert, keine Fehler, hell + dunkel. Keine Änderung.
+- Regel „Komponenten < ~150 Zeilen“: alle `.tsx` darunter (größte TripMap 147, TripDetail 116). Über 150 nur
+  Logik/Daten (`stats.ts` 288, `mapStyle.ts`, `tripLayers.ts`, `format.ts`, i18n) – kein Handlungsbedarf.
