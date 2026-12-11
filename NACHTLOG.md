@@ -719,3 +719,7 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   wie bei den Halten (ein-, aus-, umsteigen; jede Fahrt einmal pro Land). Ländernamen über `Intl.DisplayNames` in der
   App-Sprache, keine Flaggen (Emoji-Verbot). `src/lib/countryCounts.ts` + Test, `components/CountryList/*`.
 - **Screenshot:** `docs/screenshots/nachtschicht/countries-{light,dark}.png`
+
+### 05:28 – Bug-Runde: Zeitzonen
+- Fahrt in New York um 23:40 Ortszeit (in UTC schon der nächste Tag). Zeile, Fahrtblatt, Halteliste, Wochentag-
+  Diagramm (Samstag) und Kalender (5. Dezember) zeigen übereinstimmend die Ortszeit. Keine Änderung nötig.
