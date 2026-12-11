@@ -889,3 +889,8 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Idee 255, vorsichtige Variante:** Geplante Fahrten zählen weiter mit (offene Frage an Johann), aber der Pass
   sagt es jetzt: „Seit 1. August 2026 · inkl. 2 geplanter Fahrten“ bzw. beim Jahr „inkl. …“. Zahlen unverändert.
 - **Screenshot:** `docs/screenshots/nachtschicht/planned-caption-{light,dark}.png`
+
+### 08:59 – Eigene Idee: „notiz“ findet alle Fahrten mit Notiz (IDEEN Nr. 263, leichte Variante)
+- Statt eigener Tagebuch-Seite: Suchwort „notiz“ / „note“ listet alle Fahrten mit Notiz (kombinierbar:
+  „notiz 2026“). Test erweitert. Browser: 11 gefunden = 11 Fahrten mit Notiz in den Testdaten.
+- **Screenshot:** `docs/screenshots/nachtschicht/search-notes-{light,dark}.png`

@@ -55,6 +55,11 @@ describe('searchTrips', () => {
     expect(searchTrips([t], renamed, 'lend')).toEqual([t])
   })
 
+  it('"notiz" / "note" finds the trips with a note', () => {
+    expect(searchTrips(trips, stations, 'notiz')).toEqual([b])
+    expect(searchTrips(trips, stations, 'note semmering')).toEqual([b])
+  })
+
   it('needs every word, in any order; empty finds all', () => {
     expect(searchTrips(trips, stations, 'wien villach')).toEqual([b])
     expect(searchTrips(trips, stations, 'wien klagenfurt')).toEqual([])

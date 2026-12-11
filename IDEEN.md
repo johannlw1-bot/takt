@@ -351,7 +351,7 @@ Favoriten: 240 CSV-Export, 244 1000-Fahrten-Test, 242 Kontrast, 230/231 Suche na
 260. ✅ **CSV-Export mit km und Dauer** – für eigene Auswertungen (Import ignoriert Zusatzspalten).
 261. **Export nach Jahr** – nur 2026 exportieren.
 262. **Notiz-Zeichen tippbar** – zeigt Notiz als Tooltip ohne Detail zu öffnen.
-263. **Notizen-Übersicht** – alle Fahrten mit Notiz als Tagebuch.
+263. ✅ **Notizen-Übersicht** (als Suchwort „notiz“) – alle Fahrten mit Notiz als Tagebuch.
 264. **Dynamic Type auf iOS** – `font: -apple-system-body` (Frage an Johann).
 265. **Kennzahlen kleiner statt umbrechen** – `clamp()` je nach Breite.
 266. ✅ **Reduzierte Transparenz** – `prefers-reduced-transparency` für die schwebende Leiste.

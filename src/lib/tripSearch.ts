@@ -14,6 +14,9 @@ const MODE_WORDS: Record<TransportMode, string> = {
   'cable-car': 'seilbahn gondel cable car',
 }
 
+/** "notiz" / "note" finds every trip with a note: a quick diary. */
+const NOTE_WORDS = 'notiz note'
+
 /** Month names in German (Austrian and German) and English, for "dezember", "jänner", "march". */
 const MONTH_FORMATS = ['de-AT', 'de-DE', 'en-US'].map((l) => new Intl.DateTimeFormat(l, { month: 'long', timeZone: 'UTC' }))
 
@@ -30,7 +33,7 @@ function whenWords(trip: Trip, stations: Map<string, Station>): string {
 
 /** Everything a trip can be found by: its stations and stops, lines, operator, note, kind and date words. */
 function haystack(trip: Trip, stations: Map<string, Station>): string {
-  const parts = [stations.get(trip.originId)?.name, stations.get(trip.destinationId)?.name, trip.line, trip.note, MODE_WORDS[trip.mode], whenWords(trip, stations)]
+  const parts = [stations.get(trip.originId)?.name, stations.get(trip.destinationId)?.name, trip.line, trip.note, trip.note?.trim() && NOTE_WORDS, MODE_WORDS[trip.mode], whenWords(trip, stations)]
   for (const leg of trip.legs) {
     parts.push(leg.line, leg.headsign, leg.operator, stations.get(leg.fromId)?.name, stations.get(leg.toId)?.name)
     for (const stop of leg.stops ?? []) parts.push(stop.name)
