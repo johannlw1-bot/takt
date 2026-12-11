@@ -154,6 +154,7 @@ export const de: Record<TranslationKey, string> = {
   'home.trips': 'Fahrten',
   'home.countries': 'Länder',
   'home.upcoming': 'Demnächst',
+  'home.nextTrip': 'Deine nächste Fahrt: {when}',
   'home.recent': 'Letzte Fahrten',
   'home.showAll': 'Alle {count} Fahrten anzeigen',
   'home.search': 'Fahrten durchsuchen',

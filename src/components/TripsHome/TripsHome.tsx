@@ -1,6 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { useI18n } from '../../i18n/context'
-import { formatDistance, formatNumber, localDateLong } from '../../lib/format'
+import { dateLocale, formatDistance, formatNumber, localDateLong } from '../../lib/format'
 import { onThisDay } from '../../lib/onThisDay'
 import { computeStats, filterByPeriod, realTrips } from '../../lib/stats'
 import { useSettings } from '../../settings/context'
@@ -10,7 +10,7 @@ import { HomeActions } from '../HomeActions/HomeActions'
 import { Icon } from '../Icon/Icon'
 import { LiveRide } from '../LiveRide/LiveRide'
 import { MapCard } from '../MapCard/MapCard'
-import { upcomingTrips } from '../../lib/upcoming'
+import { untilDeparture, upcomingTrips } from '../../lib/upcoming'
 import { RecentTrips } from '../RecentTrips/RecentTrips'
 import { RideNote } from '../RideNote/RideNote'
 import { Page, PageHeader, PageSection } from '../Page/Page'
@@ -55,6 +55,10 @@ export function TripsHome(props: TripsHomeProps) {
   // Demo trips have no past; only real ones are remembered.
   const memory = useMemo(() => (isDemo ? null : onThisDay(real, stations, today)), [isDemo, real, stations, today])
   const upcoming = useMemo(() => (isDemo ? [] : upcomingTrips(trips, today)), [isDemo, trips, today])
+  const relative = (iso: string) => {
+    const { value, unit } = untilDeparture(iso, today)
+    return new Intl.RelativeTimeFormat(dateLocale(locale), { numeric: 'auto' }).format(value, unit)
+  }
   const greeting = name.trim() ? t('home.greeting').replace('{name}', name.trim()) : t('home.greetingAnonymous')
 
   return (
@@ -87,6 +91,7 @@ export function TripsHome(props: TripsHomeProps) {
       {!isDemo && <BackupReminder trips={trips} />}
       {upcoming.length > 0 && (
         <PageSection title={t('home.upcoming')}>
+          <p className="trips-home__hint">{t('home.nextTrip').replace('{when}', relative(upcoming[0].departure))}</p>
           <TripList trips={upcoming} stations={stations} onSelect={onOpenTrip} />
         </PageSection>
       )}

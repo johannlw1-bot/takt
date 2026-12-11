@@ -152,6 +152,7 @@ export const en = {
   'home.trips': 'Trips',
   'home.countries': 'Countries',
   'home.upcoming': 'Coming up',
+  'home.nextTrip': 'Your next trip: {when}',
   'home.recent': 'Recent trips',
   'home.showAll': 'Show all {count} trips',
   'home.search': 'Search trips',

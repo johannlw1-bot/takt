@@ -729,3 +729,9 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   „370 Tage · zwischen 28. Oktober 2025 und 3. November 2026“. Tippen öffnet die Fahrt, mit der die Pause endete.
   Test ergänzt.
 - **Screenshot:** `docs/screenshots/nachtschicht/longest-pause-{light,dark}.png`
+
+### 05:29 – Eigene Idee: „Deine nächste Fahrt: in 3 Tagen“ (IDEEN Nr. 200)
+- **Was:** Unter „Demnächst“ eine leise Zeile mit dem Abstand zur nächsten Fahrt – Minuten unter einer Stunde,
+  Stunden unter einem Tag, sonst Kalendertage („morgen“, „in 3 Tagen“) über `Intl.RelativeTimeFormat` in der
+  App-Sprache. Keine Live-Farbe (das bleibt der laufenden Fahrt vorbehalten). `untilDeparture()` + Test.
+- **Screenshot:** `docs/screenshots/nachtschicht/coming-up-{light,dark}.png` (aktualisiert)
