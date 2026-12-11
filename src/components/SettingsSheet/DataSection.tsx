@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { clearAllData, exportData, ImportError, importData } from '../../db/backup'
 import { useI18n } from '../../i18n/context'
 import { isDataKept, keepData } from '../../lib/persist'
+import { BulkRoutes } from '../BulkRoutes/BulkRoutes'
 import { ConfirmDialog } from '../ConfirmDialog/ConfirmDialog'
 import { CsvImport } from '../CsvImport/CsvImport'
 
@@ -63,6 +64,7 @@ export function DataSection({ onCleared }: { onCleared: () => void }) {
         </p>
       )}
       {kept !== null && <p className="settings__hint">{t(kept ? 'settings.data.kept' : 'settings.data.notKept')}</p>}
+      <BulkRoutes />
       <button type="button" className="btn btn--link settings__delete" onClick={() => setConfirming(true)}>
         {t('settings.data.delete')}
       </button>

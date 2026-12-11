@@ -391,3 +391,17 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   Beispieldatei? Dann ergänze ich die Spaltennamen. Bis dahin: allgemeines CSV.
 - **Beobachtung:** Im dunklen Lauf lag der Spittal-Punkt nach dem Import knapp am Kartenrand (Label aber ganz).
 - **Screenshots:** `docs/screenshots/nachtschicht/csv-{pick,preview,done,home}-{light,dark}.png`
+
+### 04:24 – Ideen-Ritual Runde 5 + Eigene Idee: Strecken für alle ergänzen (IDEEN Nr. 133)
+- **Ritual:** Backlog P0–P2 ist komplett. 32 neue Ideen (129–160), Favoriten: Strecken für alle, Schwenk beim
+  Einchecken, Tag-Ansicht im Kalender, Schnellnotiz nach dem Aussteigen, Offline-Starttest, Fahrt duplizieren.
+- **Was:** Einstellungen → Daten: „{n} Fahrten sind noch gestrichelt gezeichnet · Strecken ergänzen“. Nacheinander,
+  **eine Fahrt pro Sekunde**: erst der Fahrplan (Halte + Gleis), sonst die Straßenroute; jede Verbesserung wird sofort
+  gespeichert; „Anhalten“ jederzeit; ohne Netz Stopp mit ehrlicher Meldung. Macht den CSV-Import rund.
+  `src/lib/enrichAll.ts`, `components/BulkRoutes/BulkRoutes.tsx`.
+- **Tests:** `enrichAll.test.ts` (3). Browser mit echtem Fahrplan: CSV mit 2 Fahrten nächste Woche → „Fertig: 2 Strecken
+  ergänzt“; mit März-Daten → 0 ergänzt, ehrliche Erklärung (Transitous antwortet 400 außerhalb des Fensters – das
+  erscheint als Netzwerkfehler in der Browser-Konsole, wie schon beim einzelnen „Strecke ergänzen“).
+- **Beobachtung:** Die Suche nach „Spittal-Millstättersee“ traf eine FlixBus-Haltestelle statt des Bahnhofs (Such-
+  Ranking, nicht neu). Für den CSV-Import wäre „Bahnhof bevorzugen, wenn Verkehrsmittel Zug“ eine Verbesserung.
+- **Screenshots:** `docs/screenshots/nachtschicht/bulk-routes-{offer,done}-{light,dark}.png`

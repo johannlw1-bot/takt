@@ -191,3 +191,41 @@ Jetzt, wo es Check-in und Live-Fahrt gibt: Was macht das Unterwegssein schöner?
 128. **Distanz-Vergleiche** – „du bist einmal rund um den Wörthersee × 40 gefahren“.
 
 Favoriten dieser Runde: 95 Umstiegszeit, 113 Onboarding, 112 Leere Zustände, 111 Rückfahrt, 96 Rekorde, 101 Notiz-Suche.
+
+## Runde 5 (Nachtschicht, 04:19) – Backlog leer, jetzt Feinschliff und Mut
+
+129. **Karte beim Einchecken auf die Fahrt schwenken** – Live-Punkt sofort im Blick.
+130. **Notiz-Suche/Filter** in „Alle Fahrten“ (Text, Linie, Halt).
+131. **Station-Detail** – Tipp auf einen Halt: wie oft, zuletzt, Fahrten von/zu hier.
+132. **Fahrt duplizieren** („gleiche Fahrt, anderer Tag“) im Fahrtblatt.
+133. ✅ **Strecke für alle ergänzen** – nach CSV-Import: alle gestrichelten Fahrten nacheinander (1/s) mit Fahrplan anreichern.
+134. **Rollender Zähler** – km auf der Startseite zählen beim Öffnen hoch (reduced motion: sofort).
+135. **Wochenrückblick** – sonntags eine leise Karte „Diese Woche: 6 Fahrten, 84 km“.
+136. **Pünktlichkeit** – geplante vs. echte Ankunft (Check-in kennt beide), Quote im Pass.
+137. **Tastaturkürzel am Desktop** – n = neue Fahrt, Esc schließt.
+138. **Druck-Pass** – print-CSS für den Pass (A4).
+139. **Jahresziel** – km-Ziel in den Einstellungen, ruhiger Balken im Pass.
+140. **Distanz-Vergleiche** – „so weit wie Wien–Paris“ unter der Gesamtstrecke.
+141. **Linienfarbe aus dem Feed** – Transitous liefert routeColor; als kleiner Punkt am Linienschild.
+142. **Halte-Zähler** – „87 verschiedene Halte“ im Profil.
+143. **Tag-Ansicht** – Tipp auf einen Kalendertag zeigt die Fahrten des Tages.
+144. **Export als GPX** – eine Fahrt als Track für andere Apps.
+145. **Backup-Erinnerung** – nach 20 neuen Fahrten ohne Export ein leiser Hinweis.
+146. **Mehrere Etappen manuell** – Umstieg im Formular eintragen.
+147. **Fahrt aufteilen** – lange Fahrt an einem Halt teilen (Umstieg nachträglich).
+148. **Höhenmeter** (Labor) – aus offenen Höhendaten, nur Bergbahnen.
+149. **Lieblingsplatz** – Fenster/Gang als Notiz-Chip.
+150. **Wiederkehrende Fahrt** – Pendelstrecke mit einem Tipp für heute nachtragen.
+151. **Kartenstil „Papier“** (Labor) – noch ruhigerer Stil für Screenshots.
+152. **Datenschutz-Seite in der App** – was wo liegt, welche Dienste wann gefragt werden.
+153. **Undo statt Löschdialog** – (Frage an Johann offen).
+154. **Leerlauf-Test offline** – automatischer Test: App startet ohne Netz mit Daten.
+155. **Länderflaggen als Stein-Stempel** – nein, Emoji-frei: Länderkürzel im Kreis.
+156. **Verkehrsmittel-Wechsel-Statistik** – wie oft Bus→Zug usw.
+157. **„Erste Fahrt mit…“-Toast** beim Speichern (aus firsts.ts).
+158. **Schnellnotiz nach dem Aussteigen** – Live-Fahrt endet mit optionaler Notiz.
+159. **Abfahrtstafel merkt sich den Halt** – zuletzt eingecheckter Halt oben.
+160. **Statistik pro Linie** – Tipp auf Top-Linie: alle Fahrten dieser Linie.
+
+Favoriten: 133 Strecke für alle ergänzen (macht den CSV-Import rund), 129 Schwenk beim Einchecken,
+143 Tag-Ansicht, 158 Schnellnotiz, 154 Offline-Starttest, 132 Fahrt duplizieren.
