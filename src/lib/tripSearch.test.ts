@@ -33,6 +33,9 @@ describe('searchTrips', () => {
     expect(searchTrips(list, stations, 'jänner')).toEqual([a, b])
     expect(searchTrips(list, stations, 'march 2025')).toEqual([bus])
     expect(searchTrips(list, stations, '2026')).toEqual([a, b])
+    // 10 March 2025 was a Monday.
+    expect(searchTrips(list, stations, 'montag')).toEqual([bus])
+    expect(searchTrips(list, stations, 'monday bus')).toEqual([bus])
   })
 
   it('needs every word, in any order; empty finds all', () => {

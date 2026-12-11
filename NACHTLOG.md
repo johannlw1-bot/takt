@@ -834,3 +834,8 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   oben/unten sichtbar); ebenso Kartenfläche und Quellen-Links. Dort liegt der Ring jetzt 2 px innen. DESIGN.md:
   Abschnitt „Keyboard focus“.
 - **Screenshot:** `docs/screenshots/nachtschicht/focus-row-{light,dark}.png`
+
+### 08:50 – Eigene Idee: Suche nach Wochentag (IDEEN Nr. 258)
+- „samstag“, „sunday“, „montag bus“ … – Wochentag in der Zeitzone des Starthalts. Test erweitert.
+- **Browser:** „samstag“ → 4 gefunden; per Skript gegengerechnet: genau 4 Samstagsfahrten in den Testdaten.
+- **Screenshot:** `docs/screenshots/nachtschicht/search-weekday-{light,dark}.png`

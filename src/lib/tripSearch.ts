@@ -17,14 +17,18 @@ const MODE_WORDS: Record<TransportMode, string> = {
 /** Month names in German (Austrian and German) and English, for "dezember", "jänner", "march". */
 const MONTH_FORMATS = ['de-AT', 'de-DE', 'en-US'].map((l) => new Intl.DateTimeFormat(l, { month: 'long', timeZone: 'UTC' }))
 
-/** "2026-12" and the month's names, in the station's time zone. */
+/** Weekday names in German and English, for "samstag", "sunday". */
+const WEEKDAY_FORMATS = ['de-AT', 'en-US'].map((l) => new Intl.DateTimeFormat(l, { weekday: 'long', timeZone: 'UTC' }))
+
+/** The year, the month's and the weekday's names, in the station's time zone. */
 function whenWords(trip: Trip, stations: Map<string, Station>): string {
   const { date } = zonedParts(trip.departure, stations.get(trip.originId)?.tz)
   const month = new Date(`${date.slice(0, 7)}-15T12:00:00Z`)
-  return [date.slice(0, 4), ...MONTH_FORMATS.map((f) => f.format(month))].join(' ')
+  const day = new Date(`${date}T12:00:00Z`)
+  return [date.slice(0, 4), ...MONTH_FORMATS.map((f) => f.format(month)), ...WEEKDAY_FORMATS.map((f) => f.format(day))].join(' ')
 }
 
-/** Everything a trip can be found by: its stations and stops, lines, operator, note, kind and month. */
+/** Everything a trip can be found by: its stations and stops, lines, operator, note, kind and date words. */
 function haystack(trip: Trip, stations: Map<string, Station>): string {
   const parts = [stations.get(trip.originId)?.name, stations.get(trip.destinationId)?.name, trip.line, trip.note, MODE_WORDS[trip.mode], whenWords(trip, stations)]
   for (const leg of trip.legs) {

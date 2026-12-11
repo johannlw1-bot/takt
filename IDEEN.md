@@ -346,7 +346,7 @@ Favoriten: 240 CSV-Export, 244 1000-Fahrten-Test, 242 Kontrast, 230/231 Suche na
 255. **Geplante Fahrten getrennt zählen** – „davon 2 geplant“ im Pass.
 256. **Suche: „von wien“ / „nach graz“** – Richtung als Suchwort.
 257. **Suche: Notiz hervorheben** – Treffer im Notiztext fett.
-258. **Suche: Wochentag** – „samstag“ findet alle Samstagsfahrten.
+258. ✅ **Suche: Wochentag** – „samstag“ findet alle Samstagsfahrten.
 259. **Suche: Länge** – „>300 km“ als Filter.
 260. **CSV-Export mit km und Dauer** – für eigene Auswertungen (Import ignoriert Zusatzspalten).
 261. **Export nach Jahr** – nur 2026 exportieren.
