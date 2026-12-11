@@ -964,3 +964,9 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   „notiz“) – ein Tipp setzt die Suche. Browser: „samstag“ → 4 gefunden – hell + dunkel. Die Bilder
   `search-tip-*` zeigen jetzt die Pillen.
 - **Screenshot:** `docs/screenshots/nachtschicht/search-tip-{light,dark}.png`
+
+### 09:17 – Bug-Runde: Regressionslauf über die Abnahme-Skripte der Nacht
+- 23 frühere Browser-Skripte erneut laufen lassen (je hell + dunkel): e2e, e2e2, flow, flow2, Check-in, Live-Fahrt,
+  Kalender, Halt-Tipp, Halt-Besuche, Englisch, Wrapped, Teilen, Bearbeiten, CSV, Rückfahrt, Nochmal, Tauschen,
+  Deine Strecken, Willkommen, Rekorde, Wochentage, Demnächst, Tastatur. **Kein Fehlschlag, keine Konsolenfehler**
+  – die Änderungen seit 08:40 haben nichts Früheres kaputt gemacht.
