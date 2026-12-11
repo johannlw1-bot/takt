@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useI18n } from '../../i18n/context'
-import { dayMonthYear } from '../../lib/format'
+import { dateLocale, dayMonthYear } from '../../lib/format'
 import { monthCells, rideDays } from '../../lib/rideDays'
 import { zonedParts } from '../../lib/timezone'
 import type { Station, Trip } from '../../types/transit'
@@ -22,7 +22,7 @@ const level = (count: number) => Math.min(count, 3)
 export function RideCalendar({ trips, stations, year, onOpenTrip }: RideCalendarProps) {
   const { t, locale } = useI18n()
   const days = useMemo(() => rideDays(trips, stations, year), [trips, stations, year])
-  const monthName = new Intl.DateTimeFormat(locale, { month: 'short', timeZone: 'UTC' })
+  const monthName = new Intl.DateTimeFormat(dateLocale(locale), { month: 'short', timeZone: 'UTC' })
   // A ridden day you tapped: its trips show below the calendar.
   const [picked, setPicked] = useState<string | null>(null)
   const dayTrips = useMemo(

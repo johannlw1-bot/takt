@@ -56,3 +56,11 @@ describe('board duration', () => {
     expect(duration('2026-12-11T05:00:00Z', '2026-12-11T06:00:00Z')).toBe('1h00')
   })
 })
+
+describe('Austrian dates', () => {
+  it('names January "Jänner" in German, keeps "6.183" for numbers', async () => {
+    const { formatNumber } = await import('./format')
+    expect(monthYear('2026-01-15T10:00:00Z', 'de', 'Europe/Vienna')).toBe('Jänner 2026')
+    expect(formatNumber(6183, 'de')).toBe('6.183')
+  })
+})

@@ -488,3 +488,15 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   direkt (Zeitraum wechseln springt). Reduzierte Bewegung: sofort der Endwert. `src/hooks/useCountUp.ts`.
 - **Browser:** nach 350 ms „1.884“, am Ende „6.183“; mit reduzierter Bewegung sofort „6.183“ – hell + dunkel.
 - **Screenshot:** `docs/screenshots/nachtschicht/count-up-{light,dark}.png` (Zwischenstand)
+
+### 04:50 – Ideen-Ritual 6 (Nr. 161–190) + Notizen im Export + „Jänner“
+- **Ritual:** 30 Ideen nach dem Rundgang in IDEEN.md (Runde 6). Favoriten: Notizen im Export, Datenschutz-Seite,
+  Halte-Detail, „Jänner“, Karten-Alternative für Screenreader, „Wie gestern“.
+- **Notizen im Export (Datensicherheit):** geprüft – Export/Import übernehmen ganze Fahrt-Objekte, `note` und
+  `editedAt` gehen mit. Jetzt durch einen Rundlauf-Test abgesichert (`backup.test.ts`).
+- **„Jänner“:** Deutsche Datumsangaben jetzt österreichisch (`de-AT`: „Jänner“, „Jän.“) – passt zu „Servus!“.
+  Zahlen bleiben `de-DE` („6.183“; `de-AT` würde „6 183“ schreiben). Monats-/Wochentagsnamen in Kalender,
+  Wochentag-Diagramm und Rückblick laufen über `dateLocale()`. Test.
+  **Frage an Johann:** Österreichische Datumsnamen für alle deutschsprachigen Nutzer ok – oder lieber eine Einstellung
+  „Deutsch (Österreich/Deutschland)“? Zurückdrehen ist eine Zeile (`DATE_LOCALE` in `format.ts`).
+- **Screenshot:** `docs/screenshots/nachtschicht/jaenner-{light,dark}.png`

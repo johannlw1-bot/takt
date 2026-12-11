@@ -229,3 +229,39 @@ Favoriten dieser Runde: 95 Umstiegszeit, 113 Onboarding, 112 Leere Zustände, 11
 
 Favoriten: 133 Strecke für alle ergänzen (macht den CSV-Import rund), 129 Schwenk beim Einchecken,
 143 Tag-Ansicht, 158 Schnellnotiz, 154 Offline-Starttest, 132 Fahrt duplizieren.
+
+## Runde 6 (Nachtschicht, 04:49) – nach dem Rundgang
+
+161. **Halte-Detail** – Tipp auf einen Halt im Fahrtblatt: wie oft dort, zuletzt, alle Fahrten von/zu hier.
+162. **Linie-Detail** – Tipp auf eine Top-Linie: alle Fahrten dieser Linie, km, erste/letzte.
+163. **Suche in „Alle Fahrten“** – Text über Halt, Linie, Notiz.
+164. **Jahresvergleich** – im Pass: 2026 vs. 2025 (km, Fahrten) als zwei ruhige Balken.
+165. **Mehr Netze** – Linz, Innsbruck, Salzburg (Obus!) als gebündelte Netzlisten.
+166. **Obus als eigenes Verkehrsmittel?** – Salzburg/Linz; erst Johann fragen (Kategorie-Änderung).
+167. **Wiederholte Pendelstrecke erkennen** – „Villach ⇄ Spittal 12× – als Favorit anheften?“
+168. **Heute-Karte** – an einem Tag mit Fahrten oben „Heute: 2 Fahrten, 64 km“.
+169. **Fahrt-Teilen als Text** – „Villach → Wien, RJX 638, 3 h 34“ in die Zwischenablage.
+170. **Kalender-Export (.ics)** einer geplanten Fahrt.
+171. **Druck-Pass** – A4 print-CSS.
+172. **Rückwärts-Replay** (Labor) – Fahrt rückwärts abspielen. Nein: wertlos. Gestrichen.
+173. **Sitzplatz-Feld** in der Bearbeitung.
+174. **Verspätung festhalten** – im Check-in echte Ankunft speichern, Pünktlichkeit im Pass.
+175. **Barrierefreiheit: Karten-Alternative** – Liste aller Fahrten der Karte für Screenreader (Kartenbereich mit Liste).
+176. ✅ **Datumsformat Österreich** – „Jänner“ für de-AT. Prüfen, was Intl liefert.
+177. **Kilometer-Meilensteine als Toast** – „1.000 km!“ beim Speichern (Abzeichen existieren schon – Dopplung?).
+178. **Leere Karte schöner** – ohne Fahrten Globus langsam drehen (Labor; reduzierte Bewegung aus).
+179. **Ländergrenzen gequert** – Anzahl Grenzübertritte.
+180. **Höchster Punkt** – aus Seilbahn-Stationen.
+181. **Fahrt zusammenführen** – zwei manuelle Teilfahrten zu einer mit Umstieg.
+182. **Datenschutz-Seite** – in Über: was liegt wo, welche Dienste werden wann gefragt.
+183. **Schneller Start** – Startseite ohne Karte rendern, Karte nachladen (schon lazy) – messen.
+184. **Fehlerseite testen** – Unit-Test für ErrorBoundary.
+185. ✅ **Dexie-Export enthält Notizen?** – prüfen (note-Feld neu).
+186. **Import alter Exporte mit note** – Rückwärtskompatibilität prüfen.
+187. **„Wie gestern“-Knopf** – gestern gleiche Uhrzeit gefahren → heute mit einem Tipp.
+188. **Stille Stunden** – keine Backup-Erinnerung nachts. Überflüssig – sie ist nicht laut.
+189. **Haptik** – kurzer Vibrationsimpuls beim Einchecken (Labor, navigator.vibrate).
+190. **Wochentag-Diagramm tippbar** – zeigt Fahrten des Wochentags.
+
+Favoriten: 185/186 Notizen im Export (Datensicherheit!), 182 Datenschutz-Seite, 161 Halte-Detail, 176 „Jänner“,
+175 Karten-Alternative für Screenreader, 187 Wie gestern.

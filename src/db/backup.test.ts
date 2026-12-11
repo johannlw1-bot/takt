@@ -49,6 +49,14 @@ describe('export and import', () => {
     expect(back.legs[0].stops?.map((s) => s.name)).toEqual(['Villach Hbf', 'Wien Hbf'])
   })
 
+  it('keeps the note and the edit time through export and import', async () => {
+    await saveTrip({ ...trip, note: 'Nebel über dem Wörthersee', editedAt: '2026-12-02T08:00:00Z' }, stations)
+    const text = await (await exportData()).blob.text()
+    await db.trips.clear()
+    expect(await importData(text)).toBe(1)
+    expect((await db.trips.toArray())[0]).toMatchObject({ note: 'Nebel über dem Wörthersee', editedAt: '2026-12-02T08:00:00Z' })
+  })
+
   it('rejects files that are not an export', async () => {
     await expect(importData('{"app":"other","trips":[],"stations":[]}')).rejects.toBeInstanceOf(ImportError)
     await expect(importData('not json')).rejects.toBeInstanceOf(ImportError)

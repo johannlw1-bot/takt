@@ -1,5 +1,5 @@
 import type { I18nValue, Locale } from '../../i18n/context'
-import { formatCo2, formatDistance, formatNumber, formatTravelTime, lineLabel, shortStationName } from '../../lib/format'
+import { dateLocale, formatCo2, formatDistance, formatNumber, formatTravelTime, lineLabel, shortStationName } from '../../lib/format'
 import type { DayArc } from '../../lib/dayClock'
 import type { WrappedYear } from '../../lib/wrapped'
 import type { Units } from '../../settings/settings'
@@ -34,7 +34,7 @@ export function wrappedContent(y: WrappedYear, stations: Map<string, Station>, t
   const route = y.stats.topRoute
   const name = (id: string) => shortStationName(stations.get(id)?.name ?? '?')
   const weekday =
-    y.busiestWeekday == null ? '' : new Intl.DateTimeFormat(locale, { weekday: 'long', timeZone: 'UTC' }).format(new Date(MONDAY + y.busiestWeekday * 86_400_000))
+    y.busiestWeekday == null ? '' : new Intl.DateTimeFormat(dateLocale(locale), { weekday: 'long', timeZone: 'UTC' }).format(new Date(MONDAY + y.busiestWeekday * 86_400_000))
 
   const blocks: Figure[] = []
   if (route) blocks.push({ label: t('wrapped.topRoute'), value: `${name(route.fromId)} ⇄ ${name(route.toId)}` })

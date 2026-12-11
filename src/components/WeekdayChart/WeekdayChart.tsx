@@ -1,4 +1,5 @@
 import { useI18n } from '../../i18n/context'
+import { dateLocale } from '../../lib/format'
 import './WeekdayChart.css'
 
 /** 2024-01-01 was a Monday: Jan 1–7 give the weekday names, Monday first. */
@@ -7,8 +8,8 @@ const MONDAY_FIRST = Array.from({ length: 7 }, (_, i) => new Date(Date.UTC(2024,
 /** Trips per weekday as seven small bars; the busiest day is highlighted. */
 export function WeekdayChart({ counts }: { counts: number[] }) {
   const { locale } = useI18n()
-  const short = new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone: 'UTC' })
-  const long = new Intl.DateTimeFormat(locale, { weekday: 'long', timeZone: 'UTC' })
+  const short = new Intl.DateTimeFormat(dateLocale(locale), { weekday: 'short', timeZone: 'UTC' })
+  const long = new Intl.DateTimeFormat(dateLocale(locale), { weekday: 'long', timeZone: 'UTC' })
   const max = Math.max(...counts, 1)
   return (
     <ol className="weekday-chart">
