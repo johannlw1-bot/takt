@@ -970,6 +970,8 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   Kalender, Halt-Tipp, Halt-Besuche, Englisch, Wrapped, Teilen, Bearbeiten, CSV, Rückfahrt, Nochmal, Tauschen,
   Deine Strecken, Willkommen, Rekorde, Wochentage, Demnächst, Tastatur. **Kein Fehlschlag, keine Konsolenfehler**
   – die Änderungen seit 08:40 haben nichts Früheres kaputt gemacht.
+- **⚠ KORREKTUR (09:40): Dieser Eintrag war falsch.** Die Schleife nutzte `timeout`, das es auf macOS nicht gibt –
+  kein einziges Skript lief, die „0 Probleme“ waren leer. Um 09:28 richtig nachgeholt (siehe Eintrag 09:40).
 
 ### 09:18 – Eigene Idee: Kartenbeschriftungen folgen der Textgröße (IDEEN Nr. 307)
 - Im 150-%-Test (08:41) blieben die Kartennamen klein – MapLibre rechnet in Pixeln. Jetzt werden alle Label-Größen
@@ -1022,3 +1024,14 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   Kartenkacheln liegen allenfalls im HTTP-Cache des Browsers, den `storage.estimate()` nicht mitzählt. Der Hinweis
   nannte trotzdem „Kartenkacheln“. Jetzt: „(Fahrten, Strecken und die App selbst, für offline)“. Idee 297 entfällt.
 - **Screenshot:** `docs/screenshots/nachtschicht/storage-{light,dark}.png` (aktualisiert)
+
+### 09:40 – Bug-Runde: Regressionslauf, diesmal wirklich
+- Alle 29 Abnahme-Skripte ohne `timeout` laufen lassen, Ausgabezeilen mitgezählt (je hell + dunkel).
+- **27 grün:** e2e, e2e2, flow, flow2, Live-Fahrt, Kalender, Halt-Tipp, Halt-Besuche, Englisch, Wrapped, Teilen,
+  Bearbeiten, CSV, Nochmal, Tauschen, Deine Strecken, Willkommen, Rekorde, Wochentage, Demnächst, Tastatur (2×),
+  Barrierefreiheit, „Bist du gefahren?“, „Wie gestern“, Suche, Such-Beispiele.
+- **2 rot, beide veraltete Skripte, nicht die App:**
+  - `checkin.mjs` klickt den alten Schritt „Wo steigst du aus?“, den der Live-Fahrt-Umbau (00:38) ersetzt hat.
+    `live.mjs` deckt den aktuellen Ablauf ab und ist grün.
+  - `return.mjs` sucht „Rückfahrt nachtragen“; der Knopf heißt seit 04:35 „Rückfahrt“. Mit dem neuen Namen grün:
+    Formular „Wien Hauptbahnhof → Villach Hbf“.
