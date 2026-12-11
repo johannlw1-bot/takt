@@ -265,3 +265,39 @@ Favoriten: 133 Strecke für alle ergänzen (macht den CSV-Import rund), 129 Schw
 
 Favoriten: 185/186 Notizen im Export (Datensicherheit!), 182 Datenschutz-Seite, 161 Halte-Detail, 176 „Jänner“,
 175 Karten-Alternative für Screenreader, 187 Wie gestern.
+
+## Runde 7 (Nachtschicht, 05:10) – nach 14 Runden seit Ritual 6
+
+191. **Escape für Vollbild-Panels mit Rückfrage** – „Eingaben verwerfen?“ nur, wenn etwas eingegeben wurde.
+192. **Zuletzt-Suche merken** – die Fahrtensuche behält den letzten Begriff (Sitzung).
+193. **Suche auch im Pass** – Kategorieliste durchsuchbar.
+194. **Wochentag × Uhrzeit-Matrix** – 7×24 Punkte (Labor).
+195. **„Deine Strecken“ auch umgekehrt anbieten** – ⇄-Knopf an der Pille.
+196. **Halte-Callout: „Fahrten von hier“** – Tipp öffnet Suche mit dem Haltenamen.
+197. **Suche per Link** – `?q=villach` öffnet die gefilterte Liste (Teilen unter eigenen Geräten).
+198. **Kalender-Export für mehrere Fahrten** – alle kommenden auf einmal.
+199. **Kommende Fahrten oben** – „Demnächst: Di. 07:13 Villach → Wien“ auf der Startseite.
+200. **Countdown bis zur nächsten geplanten Fahrt** (nur Text, keine Live-Farbe).
+201. **Mehrere Notizen/Tags** – #urlaub, #pendeln; Filter danach.
+202. **Tag-Statistik** – km je Tag-Wort.
+203. **Jahresvergleich für Fahrten-Zahl** zusätzlich zu km.
+204. **Bester Monat** – in den Bestwerten.
+205. **„Längste Pause“** – längste Zeit ohne Fahrt (Rekord, augenzwinkernd).
+206. **Haltestellen-Sammlung** – „Du warst an 47 Halten“, Liste A–Z mit Besuchszahl.
+207. **Land-Flaggen** – nein: Emoji-Icons verboten. Gestrichen.
+208. **Ländernamen-Liste im Profil** – „Österreich · 31 Fahrten“.
+209. **Fahrtblatt: Halte tippbar** – springt auf der Karte zum Halt + Callout.
+210. **Tastenkürzel** – „n“ = nachtragen, „/“ = suchen (Desktop).
+211. **Druckansicht des Passes** – @media print.
+212. **Einstellungen: Startseite wählen** (Fahrten/Pass).
+213. **Mehrsprachige Stationsnamen** – „Wien“ statt „Vienna“ je nach Sprache (Photon liefert).
+214. **Dauer-Format überall einheitlich** – „3 h 34 min“ vs. „3h34“ prüfen.
+215. **Fehlertoleranz Import**: kaputte Einträge zählen und melden („2 übersprungen“).
+216. **Backup-Erinnerung auch nach Import großer CSV**? – CSV ist keine Sicherung: ja, erinnert.
+217. **Leere Zustände prüfen** – Pass mit 1 Fahrt, Profil ohne Netze-Fortschritt.
+218. **Lange Haltenamen im Fahrtblatt** – Umbruch prüfen (z. B. „Klagenfurt am Wörthersee Hauptbahnhof“).
+219. **Zahlen in Englisch** – „6,183 km“ ✓; Meilen-Modus prüfen.
+220. **Sehr alte Fahrten (1990)** – Kalender, Jahresfilter, Rekorde robust?
+
+Favoriten: 199 Kommende Fahrten oben, 215 Import-Meldung, 220 Altfahrten-Robustheit, 218 lange Namen, 219 Meilen,
+206 Haltestellen-Sammlung, 209 Halte tippbar.

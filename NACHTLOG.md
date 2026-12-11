@@ -610,3 +610,7 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   werden still geschluckt. `src/lib/haptics.ts` + Test (2); in App an Einchecken/Speichern.
 - **Screenshot:** `docs/screenshots/nachtschicht/lab-haptics-{light,dark}.png`
 - **Nicht geprüft:** echtes Vibrieren (kein Android-Gerät) – nur per Stub im Test.
+
+### 05:10 – Bug-Runde: Produktions-Build offline nach allen neuen Funktionen
+- Build neu, Vorschau-Server, Service Worker aktiv, dann offline neu geladen: Start (5 Fahrten, 6.183 km), Suche
+  („döbriach“ → 15 gefunden), „Deine Strecken“ beim Nachtragen und der Pass funktionieren ohne Netz. Keine Änderung.
