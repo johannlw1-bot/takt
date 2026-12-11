@@ -804,3 +804,16 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   gleich hoch stehen. Statt Stift (der heißt im Detail „Bearbeiten“) bewusst ein Text-Symbol. DESIGN.md ergänzt.
 - **Browser:** Testdaten mit Notiz an jeder 3. Fahrt → Zeichen genau dort – hell + dunkel.
 - **Screenshot:** `docs/screenshots/nachtschicht/note-mark-{light,dark}.png`
+
+### 08:47 – Eigene Idee: „Bist du diese Fahrt gefahren?“ (IDEEN Nr. 223)
+- **Was:** Eine Fahrt, die mindestens 1 h vorher eingetragen wurde (also geplant, nicht eingecheckt), ist vorbei
+  (letzte 7 Tage), wurde weder bestätigt noch danach bearbeitet → Karte auf der Startseite: „Bist du diese Fahrt
+  gefahren?“ mit „Ja, gefahren“ / „Nein – öffnen“. **Vorsichtige Variante:** Aus der Karte wird nichts gelöscht;
+  „Nein“ öffnet die Fahrt, dort Ändern/Löschen mit der üblichen Bestätigung.
+- **Daten:** neues Feld `confirmedAt` (nicht indiziert → keine Schema-Änderung, wie `note`); Sicherung übernimmt
+  es mit. `src/lib/missedPlan.ts` + Test (2).
+- **Browser:** Testfahrt am 1. Dez. für den 9. Dez. eingetragen → Karte da; „Nein – öffnen“ öffnet sie; „Ja“ →
+  weg, auch nach Neuladen – hell + dunkel.
+- **Frage an Johann:** Soll „Nein“ direkt löschen dürfen (mit Rückgängig)? Und zählen geplante Fahrten bis zur
+  Bestätigung schon in der Statistik (heute: ja)?
+- **Screenshot:** `docs/screenshots/nachtschicht/missed-plan-{light,dark}.png`

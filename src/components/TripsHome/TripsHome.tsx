@@ -6,6 +6,7 @@ import { computeStats, filterByPeriod, realTrips } from '../../lib/stats'
 import { useSettings } from '../../settings/context'
 import type { Station, Trip } from '../../types/transit'
 import { BackupReminder } from '../BackupReminder/BackupReminder'
+import { MissedPlan } from '../MissedPlan/MissedPlan'
 import { HomeActions } from '../HomeActions/HomeActions'
 import { Icon } from '../Icon/Icon'
 import { LiveRide } from '../LiveRide/LiveRide'
@@ -88,6 +89,7 @@ export function TripsHome(props: TripsHomeProps) {
       />
       {justSaved != null && <RideNote tripId={justSaved} onDone={() => setJustSaved(null)} />}
       <HomeActions onRideNow={onRideNow} onLogPast={onLogPast} />
+      {!isDemo && <MissedPlan trips={trips} stations={stations} onOpenTrip={onOpenTrip} />}
       {!isDemo && <BackupReminder trips={trips} />}
       {upcoming.length > 0 && (
         <PageSection title={t('home.upcoming')}>

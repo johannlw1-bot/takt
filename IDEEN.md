@@ -306,7 +306,7 @@ Favoriten: 199 Kommende Fahrten oben, 215 Import-Meldung, 220 Altfahrten-Robusth
 
 221. **Sammel-Kalenderexport** – alle „Demnächst“-Fahrten als eine .ics.
 222. **Geplante Fahrt: „Jetzt einchecken“** – 15 min vor Abfahrt in der Demnächst-Zeile ein Knopf → Live-Fahrt.
-223. **Verpasste Planung** – geplante Fahrt liegt in der Vergangenheit, nie eingecheckt: „Bist du gefahren?“ (ja/löschen).
+223. ✅ **Verpasste Planung** – geplante Fahrt liegt in der Vergangenheit, nie eingecheckt: „Bist du gefahren?“ (ja/löschen).
 224. **Stadt-Karte** – im Halt-Callout die Gemeinde (aus Photon) zeigen.
 225. **Halte-Liste A–Z-Umschalter** in „Deine Halte“.
 226. **Länder: erste Fahrt** – „seit 11. Nov. 2026“ je Land.

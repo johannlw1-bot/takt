@@ -90,4 +90,6 @@ export interface Trip {
   note?: string
   /** When the user last edited the trip by hand. */
   editedAt?: string
+  /** When the user confirmed riding a trip they had planned ahead (see missedPlan). Not indexed. */
+  confirmedAt?: string
 }
