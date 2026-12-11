@@ -870,3 +870,9 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Browser:** „nach spittal“ 15, „von spittal“ keine, „spittal“ 15, „von villach nach wien“ 16 – per Skript
   gegengezählt (15 nach Spittal, 0 ab Spittal).
 - **Screenshot:** `docs/screenshots/nachtschicht/search-direction-{light,dark}.png`
+
+### 08:56 – Eigene Idee: „Transparenz reduzieren“ (IDEEN Nr. 266)
+- Gesucht: Die schwebende Leiste ist schon deckend; durchscheinend war nur die Quellenzeile über der Karte (80 %).
+  Mit `prefers-reduced-transparency: reduce` ist sie jetzt deckend. Per CDP-Emulation gemessen: Alpha 0,8 → deckend
+  (hell + dunkel). Optisch kaum Unterschied – gewollt. DESIGN.md ergänzt.
+- **Screenshot:** `docs/screenshots/nachtschicht/reduced-transparency-{light,dark}.png`

@@ -28,6 +28,13 @@
   text-overflow: ellipsis;
 }
 
+/* "Reduce transparency": the attribution sits on solid land colour, so roads don't show through it. */
+@media (prefers-reduced-transparency: reduce) {
+  .trip-map .maplibregl-ctrl-attrib {
+    background: var(--map-land);
+  }
+}
+
 .trip-map .maplibregl-ctrl-attrib a {
   color: var(--color-text-muted);
 }

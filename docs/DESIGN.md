@@ -154,6 +154,9 @@ shows a small muted "note" mark (three lines) under its distance.
 **Keyboard focus.** Every focusable element shows a 2 px ring in `--color-text` (`:focus-visible`,
 2 px outside). Inside containers that clip (rounded lists, the map) the ring sits 2 px inside.
 
+**Reduced transparency** (`prefers-reduced-transparency: reduce`): the map attribution, the only
+see-through surface, becomes solid `--map-land`.
+
 **Large text.** Sizes are in rem, so the system/browser text size scales the whole app. Stat values
 break before their unit ("6.183 / km") instead of ending in "…".
 
