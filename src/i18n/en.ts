@@ -223,6 +223,8 @@ export const en = {
   'lab.title': 'Lab',
   'lab.hint': 'Experiments, off by default. They may change or disappear again.',
   'lab.on': 'On',
+  'lab.haptics.name': 'A buzz on the way',
+  'lab.haptics.body': 'A short buzz when you check in, a double one when a trip is saved. Android only; iPhones don\'t let websites vibrate.',
   'lab.off': 'Off',
   'lab.replay.name': 'Replay a trip',
   'lab.replay.body': 'A play button on the trip map: a dot rides the real route in a few seconds, with the clock running along.',

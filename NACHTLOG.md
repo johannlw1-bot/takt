@@ -603,3 +603,10 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   maskiert. Vergangene Fahrten: kein Knopf. `src/lib/ics.ts` + Test (2), `components/CalendarExport/*`.
 - **Browser:** Download `transitly-2026-12-15.ics` ausgelesen (DTSTART 06:13Z = 07:13 Wien) – hell + dunkel.
 - **Screenshot:** `docs/screenshots/nachtschicht/calendar-export-{light,dark}.png`
+
+### 05:09 – Labor: Kurzes Vibrieren (IDEEN Nr. 189)
+- **Was:** Neues Labor-Experiment, standardmäßig aus: kurzer Impuls beim Einchecken, doppelter, wenn eine Fahrt
+  gespeichert ist. Nur Android (iOS Safari erlaubt Websites kein Vibrieren – steht im Text). Fehler/fehlende API
+  werden still geschluckt. `src/lib/haptics.ts` + Test (2); in App an Einchecken/Speichern.
+- **Screenshot:** `docs/screenshots/nachtschicht/lab-haptics-{light,dark}.png`
+- **Nicht geprüft:** echtes Vibrieren (kein Android-Gerät) – nur per Stub im Test.

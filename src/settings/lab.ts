@@ -5,7 +5,7 @@ import { useSettings } from './context'
  * so they can never break the core of the app. A new experiment: add its id here, its texts
  * (`lab.<id>.name`, `lab.<id>.body`) to both languages, and check `useLab('<id>')` where it shows.
  */
-export const LAB_EXPERIMENTS = ['replay'] as const
+export const LAB_EXPERIMENTS = ['replay', 'haptics'] as const
 export type LabExperiment = (typeof LAB_EXPERIMENTS)[number]
 export type LabFlags = Partial<Record<LabExperiment, boolean>>
 

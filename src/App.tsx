@@ -16,7 +16,9 @@ import { useAddFlow } from './hooks/useAddFlow'
 import { useBadgeNotice } from './hooks/useBadgeNotice'
 import { useDetailHistory } from './hooks/useDetailHistory'
 import { useI18n } from './i18n/context'
+import { buzz, HAPTICS } from './lib/haptics'
 import { tripStops } from './lib/returnTrip'
+import { useLab } from './settings/lab'
 
 // MapLibre is big: the page shows right away, the map follows.
 const TripMap = lazy(() => import('./components/TripMap/TripMap').then((m) => ({ default: m.TripMap })))
@@ -50,11 +52,14 @@ function App() {
     detail.open(tripId)
   }
   const openSettings = () => setSettingsOpen(true)
+  const haptics = useLab('haptics')
   const checkedIn = () => {
+    if (haptics) buzz(HAPTICS.checkIn)
     detail.close()
     setTab('trips')
   }
   const saved = (id: number) => {
+    if (haptics) buzz(HAPTICS.saved)
     add.close()
     detail.close()
     // Back on the start screen (also when added from the passport), turn to the new trip.

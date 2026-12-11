@@ -225,6 +225,8 @@ export const de: Record<TranslationKey, string> = {
   'lab.title': 'Labor',
   'lab.hint': 'Experimente, standardmäßig aus. Sie können sich ändern oder wieder verschwinden.',
   'lab.on': 'An',
+  'lab.haptics.name': 'Kurzes Vibrieren',
+  'lab.haptics.body': 'Ein kurzer Impuls beim Einchecken, ein doppelter, wenn eine Fahrt gespeichert ist. Nur Android – iPhones lassen Websites nicht vibrieren.',
   'lab.off': 'Aus',
   'lab.replay.name': 'Fahrt abspielen',
   'lab.replay.body': 'Ein Abspiel-Knopf auf der Fahrtkarte: Ein Punkt fährt die echte Strecke in ein paar Sekunden ab, die Uhr läuft mit.',
