@@ -703,3 +703,13 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   jetzt kürzer („seit Oktober 2026“) und die Zeile darf umbrechen, damit der Link nie abgeschnitten wird.
 - **Browser:** Detail → Graz antippen → „alle Fahrten“ → Suche gefüllt, 16 Treffer – hell + dunkel.
 - **Screenshots:** `docs/screenshots/nachtschicht/stop-all-trips-{light,dark}.png` (Callout), `stop-search-light.png`
+
+### 05:26 – Bug: Uhrzeit in Fahrtzeilen abgeschnitten
+- **Problem:** Auf 390 px wurde bei langen Fahrten die Uhrzeit abgeschnitten („RJX 638 · 3 h 34 min · 15. Dez., 07:…“)
+  – ausgerechnet die Abfahrtszeit.
+- **Jetzt:** Die graue Zeile bricht, wenn nötig, zwischen ihren Teilen um (nie innerhalb von „15. Dez., 07:13“) und hat
+  höchstens zwei Zeilen. Kurze Fahrten („Zug 5110 · 29 min · 6. Sep., 07:07“) bleiben einzeilig. Reihenfolge laut
+  DESIGN.md unverändert; DESIGN.md „Trip row“ ergänzt.
+- **Frage an Johann:** Lieber so (Zeilen teils zweizeilig) – oder einzeilig mit Datum zuerst
+  („15. Dez., 07:13 · RJX 638 · 3 h 34 min“, dann würde eher die Dauer abgeschnitten)?
+- **Screenshot:** `docs/screenshots/nachtschicht/row-wrap-{light,dark}.png`

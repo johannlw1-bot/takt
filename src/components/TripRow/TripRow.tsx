@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import { useI18n } from '../../i18n/context'
 import { formatDistance, formatMinutes, lineLabel, localDateTimeShort, shortStationName } from '../../lib/format'
 import { legMinutes } from '../../lib/stats'
@@ -39,7 +40,15 @@ export function TripRow({ trip, origin, destination, onSelect }: TripRowProps) {
         <span className="trip-row__title">
           {shortStationName(origin.name)} → {shortStationName(destination.name)}
         </span>
-        <span className="trip-row__meta">{meta.join(' · ')}</span>
+        {/* Each part stays whole; when the row is narrow, the date and time move to a second line. */}
+        <span className="trip-row__meta">
+          {meta.map((part, i) => (
+            <Fragment key={i}>
+              {i > 0 && ' · '}
+              <span className="trip-row__part">{part}</span>
+            </Fragment>
+          ))}
+        </span>
       </span>
       <span className="trip-row__km">{trip.distanceKm != null ? formatDistance(trip.distanceKm, units, locale) : ''}</span>
     </button>

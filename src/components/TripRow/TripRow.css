@@ -49,11 +49,22 @@
   min-width: 0;
 }
 
-.trip-row__title,
-.trip-row__meta {
+.trip-row__title {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+
+/* At most two lines, broken only between parts ("RJX 638 · 3 h 34 min" / "· 15. Dez., 07:13"). */
+.trip-row__meta {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.trip-row__part {
+  white-space: nowrap;
 }
 
 .trip-row__title {

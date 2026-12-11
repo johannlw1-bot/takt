@@ -143,7 +143,8 @@ Passport, Friends (hidden until it exists), Profile**. The active tab is a circl
 
 "Recent trips" are plain rows, not tickets: a round icon (mode) on the left, "Döbriach → Spittal"
 as the title, below it "Line · duration · date + time" muted, distance on the right. Rows are
-separated by hairlines inside one card.
+separated by hairlines inside one card. When the meta line doesn't fit, it breaks between its parts
+(never inside "15. Dez., 07:13") onto a second line rather than cutting the time off.
 
 ### Sheets & dialogs
 
