@@ -317,3 +317,14 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   Regression: Check-in → Live-Fahrt → Aussteigen läuft im Browser weiter durch.
 - **Tests:** `returnTrip.test.ts`. Browser: Villach → Wien → Formular Wien Hauptbahnhof → Villach Hbf – hell + dunkel.
 - **Screenshot:** `docs/screenshots/nachtschicht/return-trip-{light,dark}.png`
+
+### 04:04 – P2: Barrierefreiheit
+- **Geprüft:** Kontraste aus den Tokens (gedämpfter Text: hell 4,7:1 / 5,3:1, dunkel 6,7:1 / 6,1:1 – AA ok), alle 18
+  Icon-Knöpfe haben Namen, `lang` folgt der Sprache, Fahrten sind echte Buttons.
+- **Behoben:** (1) Einblend-Animationen mit festen Dauern ignorierten „Bewegung reduzieren“ → globales Sicherheitsnetz
+  in `index.css`. (2) Eingabefelder hatten nur 1 px Fokusrand → 2-px-Ring. (3) Suchtreffer per Tastatur nur blass
+  hinterlegt → zusätzlich Fokus-Kontur. (4) Screenreader hörten „Suche…/offline/keine Treffer“ nicht → `role=status`.
+  (5) Karte hat jetzt einen Namen („Karte deiner Fahrten“).
+- **Browser:** reduzierte Bewegung emuliert (Panel in ~30 ms da), nur Tastatur, hell + dunkel.
+- **Offen/Frage:** Ein automatischer axe-Durchlauf bräuchte ein zusätzliches Paket – nicht installiert (vorsichtig).
+- **Screenshot:** `docs/screenshots/nachtschicht/a11y-focus-{light,dark}.png`

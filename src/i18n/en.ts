@@ -321,6 +321,7 @@ export const en = {
   'welcome.skip': 'Skip',
   'welcome.start': 'Let’s go',
   'detail.logReturn': 'Log the way back',
+  'map.label': 'Map of your trips',
   'co2.title': 'CO₂ balance',
   'co2.byCar': 'By car',
   'co2.yours': 'Your trips',

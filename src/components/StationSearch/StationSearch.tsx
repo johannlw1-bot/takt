@@ -75,6 +75,8 @@ export function StationSearch({ label, value, onChange }: StationSearchProps) {
         // Later than the tap on a suggestion (Safari doesn't focus buttons, so blur comes first).
         onBlur={() => setTimeout(() => setFocused(false), 250)}
       />
+      {/* Screen readers hear "searching", "offline", "no stations" without leaving the field. */}
+      <p className="sr-only" role="status">{open ? message : null}</p>
       {open && (results.length > 0 || message) && (
         <ul id={`${id}-list`} className="station-search__results" role="listbox">
           {message && <li className="station-search__message">{message}</li>}

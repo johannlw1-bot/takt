@@ -190,7 +190,7 @@ export function TripMap(props: TripMapProps) {
 
   return (
     <div className="trip-map">
-      <div ref={containerRef} className="trip-map__canvas" />
+      <div ref={containerRef} className="trip-map__canvas" role="region" aria-label={t('map.label')} />
       {zoomButtons && (
         <div className="trip-map__zoom" style={{ top: padding.top }}>
           <button type="button" className="icon-btn trip-map__zoom-button" onClick={() => mapRef.current?.zoomIn()} aria-label={t('map.zoomIn')} title={t('map.zoomIn')}>

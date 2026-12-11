@@ -57,7 +57,10 @@
 .station-search__option:hover,
 .station-search__option:focus-visible {
   background: color-mix(in srgb, var(--color-text) 8%, transparent);
-  outline: none;
+}
+
+.station-search__option:focus-visible {
+  outline-offset: -2px;
 }
 
 .station-search__name {
