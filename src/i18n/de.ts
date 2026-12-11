@@ -263,7 +263,7 @@ export const de: Record<TranslationKey, string> = {
   'share.close': 'Schließen',
   'share.failed': 'Das Bild konnte nicht erstellt werden.',
   'share.attribution': 'Streckendaten © OpenStreetMap-Mitwirkende · Transitous',
-  'settings.data.used': 'Transitly belegt {size} auf diesem Gerät (Fahrten, Strecken, Kartenkacheln).',
+  'settings.data.used': 'Transitly belegt {size} auf diesem Gerät (Fahrten, Strecken und die App selbst, für offline).',
   'settings.data.kept': 'Dein Browser bewahrt diese Daten dauerhaft auf.',
   'settings.data.notKept': 'Dein Browser darf diese Daten bei Platzmangel löschen. Exportiere ab und zu eine Sicherung.',
   'klima.title': 'KlimaTicket',

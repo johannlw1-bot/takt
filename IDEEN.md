@@ -390,7 +390,7 @@ Favoriten: 278 persistenter Speicher (Datenschutz vor Verlust!), 277 Speicherbed
 294. **Export als GPX** – Strecken für andere Karten-Apps.
 295. **Export als GeoJSON** – für Bastler.
 296. **Druckansicht** – Jahresübersicht als PDF über den Browser-Druck.
-297. **Speicher aufräumen** – Kartenkacheln-Cache leeren.
+297. ✖ **Speicher aufräumen** (entfällt: es gibt keinen Kachel-Cache, nur den Browser-HTTP-Cache) – Kartenkacheln-Cache leeren.
 298. **Datenbank-Gesundheit** – Fahrten ohne Halt-Datensatz finden und reparieren.
 299. **Dexie immutable cache** – mit Test, dass niemand Abfrageergebnisse verändert.
 300. **Startbild aus dem Cache** – letzte Kennzahlen sofort zeigen, dann aktualisieren.

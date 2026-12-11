@@ -1016,3 +1016,9 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Browser:** jede Pille angetippt – de: samstag 4, dezember 2026 5, nach wien 16, >300 16, sonntag 3, zug 31;
   en entsprechend („to wien“) – hell + dunkel.
 - **Screenshots:** `docs/screenshots/nachtschicht/search-tip-{light,dark}.png` (aktualisiert), `search-tip-en-dark.png`
+
+### 09:27 – Bug-Runde: Speicher-Hinweis sagte „Kartenkacheln“ (eigener Fehler von 08:49)
+- Beim Prüfen von Idee 297 (Kachel-Cache leeren) gesehen: Der Service Worker speichert nur die App-Dateien vor;
+  Kartenkacheln liegen allenfalls im HTTP-Cache des Browsers, den `storage.estimate()` nicht mitzählt. Der Hinweis
+  nannte trotzdem „Kartenkacheln“. Jetzt: „(Fahrten, Strecken und die App selbst, für offline)“. Idee 297 entfällt.
+- **Screenshot:** `docs/screenshots/nachtschicht/storage-{light,dark}.png` (aktualisiert)

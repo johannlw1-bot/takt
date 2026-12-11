@@ -1,5 +1,5 @@
 /**
- * How much this app stores on the device (trips, tracks, cached map tiles and app files), or null
+ * How much this app stores on the device (trips, tracks and the precached app files), or null
  * when the browser doesn't say. Never throws.
  */
 export async function storageUsed(storage: Pick<StorageManager, 'estimate'> | undefined = globalThis.navigator?.storage): Promise<number | null> {
