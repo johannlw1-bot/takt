@@ -123,6 +123,8 @@ export const de: Record<TranslationKey, string> = {
   'detail.distance': 'Strecke',
   'detail.duration': 'Dauer',
   'detail.transfer': 'Umstieg in {station}',
+  'detail.transferTime': 'Umstieg in {station} · {min} min',
+  'detail.transferTight': 'Umstieg in {station} · nur {min} min',
   'detail.stopsMissing': 'Von dieser Fahrt sind nur Start und Ziel gespeichert.',
   'detail.routeMissing': 'Von Hand eingetragen: Die Strecke ist als gerade gestrichelte Linie gezeichnet.',
   'detail.loadDetails': 'Details nachladen',

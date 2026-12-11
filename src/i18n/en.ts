@@ -121,6 +121,8 @@ export const en = {
   'detail.distance': 'Distance',
   'detail.duration': 'Duration',
   'detail.transfer': 'Change at {station}',
+  'detail.transferTime': 'Change at {station} · {min} min',
+  'detail.transferTight': 'Change at {station} · only {min} min',
   'detail.stopsMissing': 'Only start and end of this trip are saved.',
   'detail.routeMissing': 'Entered by hand: the route is drawn as a straight dashed line.',
   'detail.loadDetails': 'Load details',

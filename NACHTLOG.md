@@ -294,3 +294,10 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Tests:** `recentStops.test.ts`. Browser offline: Liste erscheint, Tipp übernimmt „Wien Hauptbahnhof“ – hell + dunkel.
 - **Offen:** Echte Favoriten (anheften) habe ich nicht gebaut – „zuletzt genutzt“ deckt den Alltag ab, ohne neue UI.
 - **Screenshot:** `docs/screenshots/nachtschicht/recent-stops-{light,dark}.png`
+
+### 03:50 – Ideen-Ritual Runde 4 + Eigene Idee: Umstiegszeit (IDEEN Nr. 95)
+- **Ritual:** 34 neue Ideen (95–128) in IDEEN.md, Favoriten: Umstiegszeit, Onboarding, leere Zustände, Rückfahrt, Rekorde.
+- **Was:** Zwischen zwei Etappen steht jetzt „Umstieg in Spittal · 12 min“; unter 5 min „nur 3 min“, fett in der
+  Textfarbe (nicht im Live-Akzent). Ohne bekannte Ankunft bleibt es beim alten Text. `src/lib/transfers.ts`.
+- **Tests:** `transfers.test.ts`. Browser: Bus 5110 → S1 mit 3 min Umstieg – hell + dunkel.
+- **Screenshot:** `docs/screenshots/nachtschicht/transfer-{light,dark}.png`

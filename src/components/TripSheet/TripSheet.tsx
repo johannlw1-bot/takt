@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useI18n } from '../../i18n/context'
 import { lineLabel, shortStationName } from '../../lib/format'
 import { stopsOf } from '../../lib/stops'
+import { TIGHT_MIN, transferMinutes } from '../../lib/transfers'
 import type { Station, Trip } from '../../types/transit'
 import { BottomSheet } from '../BottomSheet/BottomSheet'
 import { LinePlate } from '../LinePlate/LinePlate'
@@ -34,11 +35,14 @@ export function TripSheet({ trip, stations, peekHeight }: TripSheetProps) {
       <TripDetailsAction trip={trip} stations={stations} />
       {trip.legs.map((leg, i) => {
         const stops = stopsOf(leg, stations)
+        const change = i > 0 ? transferMinutes(trip.legs[i - 1], leg) : null
         return (
           <section key={i} className="trip-sheet__leg">
             {i > 0 && (
-              <p className="trip-sheet__transfer">
-                {t('detail.transfer').replace('{station}', shortStationName(stations.get(leg.fromId)?.name ?? ''))}
+              <p className={`trip-sheet__transfer${change != null && change < TIGHT_MIN ? ' trip-sheet__transfer--tight' : ''}`}>
+                {t(change == null ? 'detail.transfer' : change < TIGHT_MIN ? 'detail.transferTight' : 'detail.transferTime')
+                  .replace('{station}', shortStationName(stations.get(leg.fromId)?.name ?? ''))
+                  .replace('{min}', String(change))}
               </p>
             )}
             {multi && (

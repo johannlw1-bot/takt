@@ -152,3 +152,42 @@ Jetzt, wo es Check-in und Live-Fahrt gibt: Was macht das Unterwegssein schöner?
 ## Favoriten Runde 3
 **86 Fehlerseite** (schützt Vertrauen), **82 Verkehrsmittel raten** und **81 Betreiber aufräumen** (Bug-Hunt-Funde),
 **68 Live-Punkt auf der Karte**, **94 Pendler-Kalender**, **88 Zeitraffer (Labor)**, **35 Umstiegszeit**.
+
+## Runde 4 (Nachtschicht, 03:49)
+
+95. ✅ **Umstiegszeit sichtbar** – im Fahrtblatt zwischen zwei Etappen „12 min Umstieg“, knapp (< 5 min) dezent markiert.
+96. **Rekorde** – längste Fahrt, früheste Abfahrt, höchster Halt, meiste Halte an einem Tag; Karte im Profil.
+97. **Bahnhofs-Stempel** – jede neue Station ein runder Stempel im Pass (Name + Datum), wie ein echtes Visum.
+98. **Rollender Zähler** – die km-Zahl auf der Startseite zählt beim Öffnen kurz hoch (respektiert reduced motion).
+99. **Wie gestern** – auf der Startseite „Wie gestern: Villach → Spittal 07:12“ mit einem Tipp nachtragen.
+100. **Pendler-Kalender** – Monatsraster mit Punkten pro gefahrenem Tag, wie GitHub-Kacheln, nur ruhig.
+101. **Notiz-Suche** – Fahrten nach Notiztext filtern („Nebel“).
+102. **Live-Punkt auf der Karte** – während der Live-Fahrt ein Punkt auf der geschätzten Position.
+103. **Zeitraffer (Labor)** – alle Fahrten eines Jahres nacheinander auf dem Globus abspielen.
+104. **Abfahrts-Ton (Labor)** – leiser Gong beim Check-in, abschaltbar.
+105. **Halte zählen** – „237 verschiedene Halte“ als Zahl im Profil.
+106. **Längste Linie** – welche Linie bist du am weitesten gefahren.
+107. **Uhrzeit-Heatmap** – Wochentag × Stunde, wann du fährst.
+108. **Grenzübertritte** – Zähler und Liste, wann du mit Bahn/Bus Grenzen gequert hast.
+109. **Tunnel-Kilometer** – (schwer) Anteil der Strecke unter der Erde aus OSM.
+110. **Höhenprofil** – bei Bergstrecken (Tauernbahn) Höhenlinie unter dem Fahrtblatt.
+111. **Rückfahrt in einem Tipp** – im Fahrtblatt „Rückfahrt nachtragen“ mit vertauschten Halten.
+112. **Leere Zustände mit Zweck** – jeder leere Bildschirm erklärt in einem Satz, was hier entsteht.
+113. **Onboarding in drei Sätzen** – erster Start: was die App kann, wo Daten liegen (nur am Gerät), Demo laden oder loslegen.
+114. **Tastatur-Kürzel am Desktop** – „n“ neue Fahrt, „/“ Suche.
+115. **Barrierefreiheit-Durchgang** – Fokus-Ringe, aria-Labels, Kontraste prüfen.
+116. **CSV-Import** – Fahrten aus Tabellen (z. B. Träwelling-Export) übernehmen.
+117. **Doppelte Halte zusammenführen** – zwei Einträge für „Villach Hbf“ in der DB vereinen.
+118. **Station-Detailseite** – alle Fahrten ab/zu einem Halt, wie oft, wann zuletzt.
+119. **Jahresziel** – selbst gesetztes km-Ziel mit ruhigem Fortschrittsbalken.
+120. **Fahrt duplizieren** – gleiche Fahrt, anderes Datum.
+121. **Wetter-Notiz** – (ohne API) Emoji-freies Symbol-Set: Sonne/Regen/Schnee manuell an die Fahrt hängen.
+122. **Sitzplatz** – Feld „Wagen/Platz“ in der Notiz-Maske.
+123. **Verspätung** – geplante vs. tatsächliche Ankunft, Pünktlichkeitsquote.
+124. **Druckbarer Pass** – Pass als A4-PDF via Browser-Druck (print CSS).
+125. **Fahrt-Tags** – „Arbeit“, „Urlaub“; Filter und Statistik je Tag.
+126. **Ankunft im Kalender** – .ics der geplanten Fahrt exportieren.
+127. **Offline-Kachelvorrat** – (Labor) Kacheln der eigenen Strecken vorab cachen.
+128. **Distanz-Vergleiche** – „du bist einmal rund um den Wörthersee × 40 gefahren“.
+
+Favoriten dieser Runde: 95 Umstiegszeit, 113 Onboarding, 112 Leere Zustände, 111 Rückfahrt, 96 Rekorde, 101 Notiz-Suche.
