@@ -846,3 +846,11 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   sich nichts. DESIGN.md + tokens.css.
 - **Browser:** per Emulation geprüft (Token-Wert im Browser ausgelesen), Liste sieht ruhig aus.
 - **Screenshot:** `docs/screenshots/nachtschicht/high-contrast-{light,dark}.png`
+
+### 08:53 – Bug-Runde: neue Funktionen auf Englisch + Idee 280 geprüft
+- „Did you take this trip?“, Suche „saturday“ (4 found), Platzhalter, „Transitly uses 1.9 MB …“, Notiz-Zeichen –
+  alles übersetzt, nichts läuft über (hell + dunkel). Kein Fehler gefunden.
+- **Idee 280 (Duplikate):** gibt es schon – `findDuplicate` warnt beim Speichern (DuplicateGuard) und beim
+  CSV-Import. Einen zusätzlichen Hinweis im Detail angefangen und **wieder verworfen** (kaum Nutzen; dabei kurz die
+  bestehende `src/lib/duplicates.ts` überschrieben und sofort aus Git wiederhergestellt – nichts committet).
+- **Screenshots:** `docs/screenshots/nachtschicht/en-missed-plan-light.png`, `en-search-weekday-dark.png`

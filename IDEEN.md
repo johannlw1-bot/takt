@@ -368,7 +368,7 @@ Favoriten: 240 CSV-Export, 244 1000-Fahrten-Test, 242 Kontrast, 230/231 Suche na
 277. ✅ **Speicherbedarf anzeigen** – „Deine Daten: 12 MB“ in Einstellungen.
 278. ✅ **Persistenter Speicher** (war schon da: src/lib/persist.ts) – `navigator.storage.persist()` anfragen, damit der Browser nicht löscht.
 279. **Mehrfach-Auswahl in der Liste** – mehrere Fahrten löschen/exportieren.
-280. **Duplikate finden** – gleiche Fahrt doppelt eingetragen → Hinweis.
+280. ✅ **Duplikate finden** (war schon da: DuplicateGuard + findDuplicate beim Speichern und CSV-Import) – gleiche Fahrt doppelt eingetragen → Hinweis.
 
 Favoriten: 278 persistenter Speicher (Datenschutz vor Verlust!), 277 Speicherbedarf, 280 Duplikate,
 267 hoher Kontrast, 258 Wochentag-Suche, 270 Fokus-Ring.
