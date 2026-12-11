@@ -197,7 +197,7 @@ Favoriten dieser Runde: 95 Umstiegszeit, 113 Onboarding, 112 Leere Zustände, 11
 129. ✅ **Karte beim Einchecken auf die Fahrt schwenken** – Live-Punkt sofort im Blick.
 130. **Notiz-Suche/Filter** in „Alle Fahrten“ (Text, Linie, Halt).
 131. **Station-Detail** – Tipp auf einen Halt: wie oft, zuletzt, Fahrten von/zu hier.
-132. **Fahrt duplizieren** („gleiche Fahrt, anderer Tag“) im Fahrtblatt.
+132. ✅ **Fahrt duplizieren** („gleiche Fahrt, anderer Tag“) im Fahrtblatt.
 133. ✅ **Strecke für alle ergänzen** – nach CSV-Import: alle gestrichelten Fahrten nacheinander (1/s) mit Fahrplan anreichern.
 134. **Rollender Zähler** – km auf der Startseite zählen beim Öffnen hoch (reduced motion: sofort).
 135. **Wochenrückblick** – sonntags eine leise Karte „Diese Woche: 6 Fahrten, 84 km“.

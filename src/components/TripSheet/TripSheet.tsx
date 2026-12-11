@@ -15,12 +15,12 @@ interface TripSheetProps {
   trip: Trip
   stations: Map<string, Station>
   peekHeight: number
-  /** Log the way back (missing for demo trips). */
-  onReturn?: () => void
+  /** Log the way back, or the same way again (missing for demo trips). */
+  onLogAgain?: (back: boolean) => void
 }
 
 /** The sheet over the detail map: summary on top, then the stops of every leg. */
-export function TripSheet({ trip, stations, peekHeight, onReturn }: TripSheetProps) {
+export function TripSheet({ trip, stations, peekHeight, onLogAgain }: TripSheetProps) {
   const { t } = useI18n()
   const [expanded, setExpanded] = useState(false)
   const tz = stations.get(trip.originId)?.tz
@@ -57,10 +57,16 @@ export function TripSheet({ trip, stations, peekHeight, onReturn }: TripSheetPro
           </section>
         )
       })}
-      {onReturn && (
-        <button type="button" className="btn btn--secondary trip-sheet__return" onClick={onReturn}>
-          {t('detail.logReturn')}
-        </button>
+      {onLogAgain && (
+        <div className="trip-sheet__again" role="group" aria-labelledby="trip-sheet-again">
+          <p id="trip-sheet-again" className="trip-sheet__again-title">{t('detail.logAgain')}</p>
+          <button type="button" className="btn btn--secondary" onClick={() => onLogAgain(true)}>
+            {t('detail.logReturn')}
+          </button>
+          <button type="button" className="btn btn--secondary" onClick={() => onLogAgain(false)}>
+            {t('detail.logSame')}
+          </button>
+        </div>
       )}
     </BottomSheet>
   )

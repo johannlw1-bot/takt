@@ -44,7 +44,17 @@
   font-weight: 600;
 }
 
-.trip-sheet__return {
-  width: 100%;
+.trip-sheet__again {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
   margin-top: var(--space-4);
+}
+
+.trip-sheet__again-title {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
 }

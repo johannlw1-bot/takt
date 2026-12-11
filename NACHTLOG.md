@@ -448,3 +448,9 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   Verhalten geändert.
 - **Regression im Browser:** Übersicht rahmt und beschriftet wie vorher; Tipp auf die Linie bei Graz öffnet Villach →
   Wien; Detailkarte gleich – hell + dunkel. Bundle-Wächter grün.
+
+### 04:35 – Eigene Idee: Gleiche Strecke nochmal (IDEEN Nr. 132)
+- **Was:** Am Ende des Fahrtblatts jetzt „Nachtragen: Rückfahrt · Gleiche Strecke“ – zweiteres öffnet „Neue Fahrt“ mit
+  denselben Halten und der aktuellen Zeit (Pendeln ohne Tippen). `tripStops` in `src/lib/returnTrip.ts`.
+- **Tests:** `returnTrip.test.ts` +1. Browser: Formular Villach Hbf → Wien Hauptbahnhof – hell + dunkel.
+- **Screenshots:** `docs/screenshots/nachtschicht/log-again-{light,dark}.png`

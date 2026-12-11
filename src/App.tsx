@@ -16,7 +16,7 @@ import { useAddFlow } from './hooks/useAddFlow'
 import { useBadgeNotice } from './hooks/useBadgeNotice'
 import { useDetailHistory } from './hooks/useDetailHistory'
 import { useI18n } from './i18n/context'
-import { returnStops } from './lib/returnTrip'
+import { tripStops } from './lib/returnTrip'
 
 // MapLibre is big: the page shows right away, the map follows.
 const TripMap = lazy(() => import('./components/TripMap/TripMap').then((m) => ({ default: m.TripMap })))
@@ -112,7 +112,7 @@ function App() {
                     void deleteTrip(detailTrip.id!)
                   }
             }
-            onReturn={detailTrip.source === 'demo' ? undefined : () => add.logPast(returnStops(detailTrip, stationsById))}
+            onLogAgain={detailTrip.source === 'demo' ? undefined : (back) => add.logPast(tripStops(detailTrip, stationsById, back))}
           />
         )}
       </div>

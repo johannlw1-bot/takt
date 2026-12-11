@@ -25,12 +25,12 @@ interface TripDetailProps {
   backLabel?: string
   /** Missing for demo trips. */
   onDelete?: () => void
-  /** Log the way back (missing for demo trips). */
-  onReturn?: () => void
+  /** Log the way back, or the same way again (missing for demo trips). */
+  onLogAgain?: (back: boolean) => void
 }
 
 /** Detail view: the full-screen map zoomed to one trip, its sheet with the stops, a way back. */
-export function TripDetail({ trips, stations, tripId, onBack, backLabel, onDelete, onReturn }: TripDetailProps) {
+export function TripDetail({ trips, stations, tripId, onBack, backLabel, onDelete, onLogAgain }: TripDetailProps) {
   const { t } = useI18n()
   const [confirming, setConfirming] = useState(false)
   const [picked, setPicked] = useState<StopPick | null>(null)
@@ -77,7 +77,7 @@ export function TripDetail({ trips, stations, tripId, onBack, backLabel, onDelet
         </div>
       </div>
       {pickedStop && <StopCallout stop={pickedStop} tz={stations.get(trip.originId)?.tz} onClose={() => setPicked(null)} />}
-      {trip && <TripSheet trip={trip} stations={stations} peekHeight={SHEET_PEEK} onReturn={onReturn} />}
+      {trip && <TripSheet trip={trip} stations={stations} peekHeight={SHEET_PEEK} onLogAgain={onLogAgain} />}
       {editing && trip && <EditTripPanel trip={trip} stations={stations} onClose={() => setEditing(false)} />}
       {sharing && trip && <ShareCard trip={trip} stations={stations} onClose={() => setSharing(false)} />}
       <ConfirmDialog
