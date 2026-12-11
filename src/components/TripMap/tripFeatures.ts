@@ -1,7 +1,8 @@
 import type { Feature, FeatureCollection, LineString, Point } from 'geojson'
 import { stationPlace } from '../../lib/format'
+import { simplifyLine } from '../../lib/simplify'
 import { legPath } from '../../lib/tripGeometry'
-import type { Station, Trip } from '../../types/transit'
+import type { LonLat, Station, Trip } from '../../types/transit'
 
 export interface LineProps {
   tripId: number
@@ -24,20 +25,40 @@ export interface PointProps {
   lon: number
 }
 
-/** One line per leg. Unknown track geometry → a dashed arc. */
+/** Tracks drawn together (the overview) lose points within this many metres of their line. */
+const OVERVIEW_TOLERANCE_M = 5
+/** Simplified tracks by trip, leg, version and length: live queries hand out new objects each time. */
+const simplified = new Map<string, LonLat[]>()
+
+function overviewPath(trip: Trip, leg: number, path: LonLat[]): LonLat[] {
+  const key = `${trip.id}:${leg}:${trip.editedAt ?? trip.createdAt}:${path.length}`
+  let line = simplified.get(key)
+  if (!line) {
+    line = simplifyLine(path, OVERVIEW_TOLERANCE_M)
+    simplified.set(key, line)
+  }
+  return line
+}
+
+/**
+ * One line per leg. Unknown track geometry → a dashed arc. Several trips (the overview) are drawn
+ * with tracks simplified to 5 m – a seventh of the points, which kept the map's worker busy for a
+ * second with hundreds of trips; a single trip (the detail) at full resolution.
+ */
 export function lineFeatures(trips: Trip[], stations: Map<string, Station>): FeatureCollection<LineString, LineProps> {
   const features: Feature<LineString, LineProps>[] = []
+  const overview = trips.length > 1
   for (const trip of trips) {
     if (trip.id == null) continue
-    for (const leg of trip.legs) {
+    trip.legs.forEach((leg, i) => {
       const route = legPath(leg, stations)
-      if (!route) continue
+      if (!route) return
       features.push({
         type: 'Feature',
-        properties: { tripId: trip.id, dashed: route.dashed },
-        geometry: { type: 'LineString', coordinates: route.path },
+        properties: { tripId: trip.id!, dashed: route.dashed },
+        geometry: { type: 'LineString', coordinates: overview && !route.dashed ? overviewPath(trip, i, route.path) : route.path },
       })
-    }
+    })
   }
   return { type: 'FeatureCollection', features }
 }

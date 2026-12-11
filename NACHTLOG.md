@@ -749,3 +749,13 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   Dexie-Option `cache: 'immutable'` würde das sparen, braucht aber Prüfung, dass nichts Ergebnisse verändert) und
   (b) die Übersichtskarte, die alle vollen Strecken serialisiert (~1 s; Abhilfe: vereinfachte Linien nur für die
   Übersicht, gecacht). Bei realistischen 100–300 Fahrten kaum spürbar. Frage an Johann, ob das Priorität hat.
+
+### 05:40 – Performance Teil 2: Übersicht mit vereinfachten Linien
+- **Was:** Die Übersichtskarten (Start, Pass) zeichnen Strecken vereinfacht (Douglas–Peucker, 5 m Toleranz →
+  nur noch ~14 % der Punkte, gemessen an echten Testdaten). Gecacht pro Fahrt/Teilstrecke/Version, also nur einmal
+  gerechnet. **Nur fürs Zeichnen** – gespeichert bleibt der volle Verlauf; die Fahrt im Detail ist ungekürzt.
+  `src/lib/simplify.ts` + Test (3).
+- **Messung (1.000 Fahrten):** erste Zeile 1,17 s (vorher 1,7 s / ursprünglich 2,1 s); größter Block 0,86 s statt
+  1,4 s. Rest ist Dexie-Kopieren (siehe offene Frage oben).
+- **Optisch:** Übersicht auf Zoom 14 bei Graz Hbf – Linie liegt auf dem Gleis.
+- **Screenshot:** `docs/screenshots/nachtschicht/overview-zoom14-light.png`
