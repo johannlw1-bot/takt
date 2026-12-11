@@ -355,7 +355,7 @@ Favoriten: 240 CSV-Export, 244 1000-Fahrten-Test, 242 Kontrast, 230/231 Suche na
 264. **Dynamic Type auf iOS** – `font: -apple-system-body` (Frage an Johann).
 265. **Kennzahlen kleiner statt umbrechen** – `clamp()` je nach Breite.
 266. **Reduzierte Transparenz** – `prefers-reduced-transparency` für die schwebende Leiste.
-267. **Hoher Kontrast** – `prefers-contrast: more` dunkelt muted weiter ab.
+267. ✅ **Hoher Kontrast** – `prefers-contrast: more` dunkelt muted weiter ab.
 268. **Querformat-Telefon** – Detail mit Karte links, Blatt rechts.
 269. **Tablet-Layout** – Liste und Karte nebeneinander.
 270. ✅ **Fokus-Ring sichtbar** – alle Knöpfe per Tastatur prüfen.

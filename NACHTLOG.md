@@ -839,3 +839,10 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - „samstag“, „sunday“, „montag bus“ … – Wochentag in der Zeitzone des Starthalts. Test erweitert.
 - **Browser:** „samstag“ → 4 gefunden; per Skript gegengerechnet: genau 4 Samstagsfahrten in den Testdaten.
 - **Screenshot:** `docs/screenshots/nachtschicht/search-weekday-{light,dark}.png`
+
+### 08:51 – Eigene Idee: „Kontrast erhöhen“ (IDEEN Nr. 267)
+- Wer im System „Kontrast erhöhen“ eingeschaltet hat (`prefers-contrast: more`), bekommt deutlich stärkeren
+  Sekundärtext (≥ 7:1 auf allen Flächen, nachgerechnet) und kräftigere Trennlinien – hell und dunkel. Sonst ändert
+  sich nichts. DESIGN.md + tokens.css.
+- **Browser:** per Emulation geprüft (Token-Wert im Browser ausgelesen), Liste sieht ruhig aus.
+- **Screenshot:** `docs/screenshots/nachtschicht/high-contrast-{light,dark}.png`

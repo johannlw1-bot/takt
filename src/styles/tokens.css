@@ -116,6 +116,20 @@
   --backdrop: rgb(0 0 0 / 0.55);
 }
 
+/* "Increase contrast" in the system settings: secondary text and hairlines get much stronger
+   (muted text 7:1 or more on every surface). */
+@media (prefers-contrast: more) {
+  [data-theme='light'] {
+    --color-text-muted: #4a4945;
+    --color-border: #8a8882;
+  }
+
+  [data-theme='dark'] {
+    --color-text-muted: #c4c2bb;
+    --color-border: #6a6862;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
     --duration-fast: 0ms;

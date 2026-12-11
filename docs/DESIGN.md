@@ -39,6 +39,9 @@ user picks *System / Light / Dark* in the settings. The resolved theme is always
 | `--color-live`        | `#E0663F` | `#E0663F` | Live state only (see above)                    |
 | `--color-danger`      | `#B3402A` | `#E08470` | Destructive links ("Delete")                   |
 
+**Increased contrast** (`prefers-contrast: more`): `--color-text-muted` becomes `#4A4945` / `#C4C2BB`
+(7:1 or more on every surface) and `--color-border` `#8A8882` / `#6A6862`. Nothing else changes.
+
 ### Transport categories
 
 Transitly knows exactly **six categories**. Which vehicle belongs where is decided in one place,
