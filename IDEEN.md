@@ -358,7 +358,7 @@ Favoriten: 240 CSV-Export, 244 1000-Fahrten-Test, 242 Kontrast, 230/231 Suche na
 267. **Hoher Kontrast** – `prefers-contrast: more` dunkelt muted weiter ab.
 268. **Querformat-Telefon** – Detail mit Karte links, Blatt rechts.
 269. **Tablet-Layout** – Liste und Karte nebeneinander.
-270. **Fokus-Ring sichtbar** – alle Knöpfe per Tastatur prüfen.
+270. ✅ **Fokus-Ring sichtbar** – alle Knöpfe per Tastatur prüfen.
 271. **Bestätigte Fahrt markieren** – kleines Häkchen im Detail „gefahren“.
 272. **Erinnerung vor Abfahrt** – Notification-API (nur mit Erlaubnis, Labor).
 273. **Verspätung nachtragen** – „+12 min“ bei Ankunft.

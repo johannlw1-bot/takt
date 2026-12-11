@@ -29,6 +29,13 @@ body {
   outline-offset: 2px;
 }
 
+/* Inside rounded cards and the map, which clip what sticks out: the ring goes inside. */
+.trip-row:focus-visible,
+.maplibregl-canvas:focus-visible,
+.maplibregl-ctrl-attrib a:focus-visible {
+  outline-offset: -2px;
+}
+
 /* "Reduce motion": every entrance, slide and count-up becomes instant, also the ones with fixed durations. */
 @media (prefers-reduced-motion: reduce) {
   *,

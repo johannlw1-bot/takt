@@ -825,3 +825,12 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   (`navigator.storage.estimate()`; ohne API oder bei Fehler einfach nicht angezeigt). `src/lib/storageUsage.ts`
   + Test (2).
 - **Screenshot:** `docs/screenshots/nachtschicht/storage-{light,dark}.png`
+
+### 08:50 – Bug-Runde: Tastaturfokus (IDEEN Nr. 270)
+- Per Tab durch die Startseite (Skript protokolliert jedes Element, Ring-Stil und ob ein Elternteil abschneidet).
+  Alle Elemente haben einen Ring, die Reihenfolge ist logisch (Einstellungen → Karte → Quellen → Ich fahre jetzt →
+  + → Fahrten → Alle anzeigen → Leiste).
+- **Gefunden + behoben:** Bei Fahrtzeilen schnitt die abgerundete Liste den Ring seitlich ab (nur dünne Linien
+  oben/unten sichtbar); ebenso Kartenfläche und Quellen-Links. Dort liegt der Ring jetzt 2 px innen. DESIGN.md:
+  Abschnitt „Keyboard focus“.
+- **Screenshot:** `docs/screenshots/nachtschicht/focus-row-{light,dark}.png`
