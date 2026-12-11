@@ -368,6 +368,7 @@ export const en = {
   'calendar.days.one': '{count} day on the move in {year}',
   'calendar.days.other': '{count} days on the move in {year}',
   'csv.open': 'Import from a spreadsheet (CSV)',
+  'csv.export': 'Export as a spreadsheet (CSV)',
   'csv.title': 'Import CSV',
   'csv.intro': 'One row per trip. Transitly recognises the columns by their names (English or German): from, to, date, departure, and optionally arrival, mode, line and note.',
   'csv.example': 'date;from;to;departure;arrival;mode;line\n2026-03-02;Villach Hbf;Wien Hbf;07:33;11:07;train;RJX 638',

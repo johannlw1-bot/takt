@@ -31,7 +31,7 @@ const COLUMNS: Record<keyof Omit<CsvTrip, 'line'>, string[]> = {
   departureTime: ['departure', 'departure_time', 'abfahrt', 'abfahrtszeit', 'dep', 'start_time', 'time', 'zeit'],
   arrivalTime: ['arrival', 'arrival_time', 'ankunft', 'ankunftszeit', 'arr', 'end_time'],
   mode: ['mode', 'type', 'category', 'verkehrsmittel', 'art', 'kategorie'],
-  lineName: ['line', 'linie', 'train', 'zug', 'number', 'nummer', 'lineNamename'],
+  lineName: ['line', 'linie', 'train', 'zug', 'number', 'nummer', 'linename', 'line_name'],
   note: ['note', 'notes', 'notiz', 'comment', 'kommentar', 'body', 'status'],
 }
 

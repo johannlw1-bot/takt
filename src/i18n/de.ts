@@ -370,6 +370,7 @@ export const de: Record<TranslationKey, string> = {
   'calendar.days.one': '{count} Fahrtag im Jahr {year}',
   'calendar.days.other': '{count} Fahrtage im Jahr {year}',
   'csv.open': 'Aus Tabelle importieren (CSV)',
+  'csv.export': 'Als Tabelle exportieren (CSV)',
   'csv.title': 'CSV importieren',
   'csv.intro': 'Eine Zeile pro Fahrt. Transitly erkennt die Spalten an ihren Namen (deutsch oder englisch): von, nach, datum, abfahrt und auf Wunsch ankunft, verkehrsmittel, linie und notiz.',
   'csv.example': 'datum;von;nach;abfahrt;ankunft;verkehrsmittel;linie\n02.03.2026;Villach Hbf;Wien Hbf;07:33;11:07;Zug;RJX 638',

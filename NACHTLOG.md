@@ -759,3 +759,13 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   1,4 s. Rest ist Dexie-Kopieren (siehe offene Frage oben).
 - **Optisch:** Übersicht auf Zoom 14 bei Graz Hbf – Linie liegt auf dem Gleis.
 - **Screenshot:** `docs/screenshots/nachtschicht/overview-zoom14-light.png`
+
+### 05:41 – Eigene Idee: CSV-Export (IDEEN Nr. 240) + Alias-Tippfehler
+- **Was:** „Als Tabelle exportieren (CSV)“ unter Daten: alle echten Fahrten, älteste zuerst, Spalten
+  date, from, to, departure, arrival, mode, line, note (Ortszeit), UTF-8 mit BOM (Excel zeigt Umlaute richtig).
+  Genau die Spalten, die der CSV-Import liest – Rundlauf per Test geprüft. Zählt bewusst **nicht** als Sicherung
+  (Strecken/Halte fehlen); dafür bleibt der JSON-Export. `src/lib/csvExport.ts` + Test (2).
+- **Bug nebenbei:** Im CSV-Import stand ein kaputter Spaltenalias „lineNamename“ (Ersetzungs-Unfall von mir) – jetzt
+  „linename“/„line_name“.
+- **Browser:** Download `transitly-trips-2026-12-11.csv`, 31 Fahrten + Kopfzeile – hell + dunkel.
+- **Screenshot:** `docs/screenshots/nachtschicht/csv-export-{light,dark}.png`

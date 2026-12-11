@@ -323,7 +323,7 @@ Favoriten: 199 Kommende Fahrten oben, 215 Import-Meldung, 220 Altfahrten-Robusth
 237. **Notiz-Vorschau in der Zeile** – ein Stift-Symbol, wenn eine Notiz existiert.
 238. **Fahrt duplizieren mit anderem Datum** – „Gleiche Strecke“ gibt es, Datum vorbelegen mit morgen?
 239. **Import aus Zwischenablage** – CSV direkt einfügen statt Datei.
-240. **CSV-Export** – für Tabellen (Gegenstück zum Import).
+240. ✅ **CSV-Export** – für Tabellen (Gegenstück zum Import).
 241. **Barrierefreiheit: Diagramme als Tabelle** – Wochentag-/Tageszeit-Daten als sr-only Tabelle.
 242. **Kontrast prüfen** – muted Text auf surface-2 in dunkel messen (WCAG AA).
 243. **Lange Listen virtualisieren?** – bei 1000 Fahrten Performance messen.

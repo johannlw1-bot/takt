@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { clearAllData, ImportError, importDataReport } from '../../db/backup'
 import { useI18n } from '../../i18n/context'
 import { downloadBackup } from '../../lib/downloadBackup'
+import { downloadCsv } from '../../lib/downloadCsv'
 import { isDataKept, keepData } from '../../lib/persist'
 import { useSettings } from '../../settings/context'
 import { BulkRoutes } from '../BulkRoutes/BulkRoutes'
@@ -58,6 +59,9 @@ export function DataSection({ onCleared }: { onCleared: () => void }) {
       </button>
       <button type="button" className="btn btn--ghost" onClick={() => setCsv(true)}>
         {t('csv.open')}
+      </button>
+      <button type="button" className="btn btn--ghost" onClick={() => void downloadCsv()}>
+        {t('csv.export')}
       </button>
       {csv && <CsvImport onClose={() => setCsv(false)} />}
       <input
