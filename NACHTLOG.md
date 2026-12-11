@@ -335,3 +335,12 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   Fahrten). Tipp öffnet die Fahrt. Erst ab zwei echten Fahrten. `src/lib/records.ts`.
 - **Tests:** `records.test.ts` (3). Browser mit 50+ Fahrten, Tipp öffnet Villach → Wien – hell + dunkel.
 - **Screenshot:** `docs/screenshots/nachtschicht/records-{light,dark}.png`
+
+### 04:07 – P2: Leere Zustände und Fehlermeldungen
+- **Bug:** Offline zeigte die *Verbindungs*suche „Die Stationssuche braucht Internet“ – falscher Text, und nur ein
+  kleiner Link führte weiter. Jetzt: Karte „Gerade kein Netz“ bzw. „Der Fahrplan antwortet nicht“ mit Erklärung und
+  großem „Fahrt selbst eintragen“ (Start, Ziel, Datum bleiben ausgefüllt).
+- **Texte:** „Keine Haltestelle gefunden“ gibt jetzt einen Tipp (Ortsname dazu); „Etwas ist schiefgelaufen“ ersetzt.
+- **Durchgesehen, passt schon:** leerer Pass (eigener Leerzustand), leeres Profil (gesperrte Abzeichen erklären sich),
+  Startseite (Beispielfahrten + Hinweis), Check-in ohne Netz.
+- **Screenshot:** `docs/screenshots/nachtschicht/offline-connections-{light,dark}.png`
