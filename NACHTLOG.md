@@ -433,3 +433,10 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   Bewegung: ohne Flug. `rideTrack` in `src/lib/livePosition.ts`, Kamera in `LiveDot.tsx`.
 - **Tests:** `livePosition.test.ts` +1 (Strecke beginnt am Einstieg, endet am Ausstieg). Browser hell + dunkel.
 - **Screenshot:** `docs/screenshots/nachtschicht/live-framed-{light,dark}.png`
+
+### 04:31 – Eigene Idee: Schnellnotiz nach dem Aussteigen (IDEEN Nr. 158)
+- **Was:** Nach „Aussteigen“ erscheint auf der Startseite statt der Live-Karte „Fahrt gespeichert · Villach → Salzburg“
+  mit einer Zeile für die Erinnerung („Sternenhimmel über dem Pass Lueg“). „Nicht jetzt“ schließt ohne Änderung.
+  Die Notiz landet im Feld `note` der Fahrt (wie beim Bearbeiten). `components/RideNote/*`.
+- **Browser:** Check-in → Aussteigen → Notiz → in IndexedDB gespeichert, Karte weg – hell + dunkel.
+- **Screenshot:** `docs/screenshots/nachtschicht/ride-note-{light,dark}.png`

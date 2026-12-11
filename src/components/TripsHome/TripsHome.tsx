@@ -9,6 +9,7 @@ import { HomeActions } from '../HomeActions/HomeActions'
 import { Icon } from '../Icon/Icon'
 import { LiveRide } from '../LiveRide/LiveRide'
 import { MapCard } from '../MapCard/MapCard'
+import { RideNote } from '../RideNote/RideNote'
 import { Page, PageHeader, PageSection } from '../Page/Page'
 import { StatsRow } from '../StatsRow/StatsRow'
 import { TripList } from '../TripList/TripList'
@@ -39,6 +40,8 @@ export function TripsHome(props: TripsHomeProps) {
   const { t, locale } = useI18n()
   const { name, units } = useSettings().settings
   const [showAll, setShowAll] = useState(false)
+  // The ride you just got off: offer a note while the memory is fresh.
+  const [justSaved, setJustSaved] = useState<number | null>(null)
   // The day the screen was opened; enough for a greeting and "this year".
   const [today] = useState(() => new Date())
 
@@ -70,7 +73,13 @@ export function TripsHome(props: TripsHomeProps) {
           { label: t('home.countries'), value: formatNumber(total.countries, locale) },
         ]}
       />
-      <LiveRide onSaved={onRideSaved} />
+      <LiveRide
+        onSaved={(id) => {
+          setJustSaved(id)
+          onRideSaved(id)
+        }}
+      />
+      {justSaved != null && <RideNote tripId={justSaved} onDone={() => setJustSaved(null)} />}
       <HomeActions onRideNow={onRideNow} onLogPast={onLogPast} />
       {memory && (
         <PageSection title={memory.yearsAgo === 1 ? t('home.onThisDay.one') : t('home.onThisDay.other').replace('{count}', String(memory.yearsAgo))}>

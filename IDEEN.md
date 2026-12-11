@@ -223,7 +223,7 @@ Favoriten dieser Runde: 95 Umstiegszeit, 113 Onboarding, 112 Leere Zustände, 11
 155. **Länderflaggen als Stein-Stempel** – nein, Emoji-frei: Länderkürzel im Kreis.
 156. **Verkehrsmittel-Wechsel-Statistik** – wie oft Bus→Zug usw.
 157. **„Erste Fahrt mit…“-Toast** beim Speichern (aus firsts.ts).
-158. **Schnellnotiz nach dem Aussteigen** – Live-Fahrt endet mit optionaler Notiz.
+158. ✅ **Schnellnotiz nach dem Aussteigen** – Live-Fahrt endet mit optionaler Notiz.
 159. **Abfahrtstafel merkt sich den Halt** – zuletzt eingecheckter Halt oben.
 160. **Statistik pro Linie** – Tipp auf Top-Linie: alle Fahrten dieser Linie.
 
