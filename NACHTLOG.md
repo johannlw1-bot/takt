@@ -713,3 +713,9 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Frage an Johann:** Lieber so (Zeilen teils zweizeilig) – oder einzeilig mit Datum zuerst
   („15. Dez., 07:13 · RJX 638 · 3 h 34 min“, dann würde eher die Dauer abgeschnitten)?
 - **Screenshot:** `docs/screenshots/nachtschicht/row-wrap-{light,dark}.png`
+
+### 05:27 – Eigene Idee: Länder im Profil (IDEEN Nr. 208)
+- **Was:** Ab zwei Ländern ein Abschnitt „Länder“ im Profil: „Österreich 11 Fahrten / Italien 1 Fahrt“ – gezählt
+  wie bei den Halten (ein-, aus-, umsteigen; jede Fahrt einmal pro Land). Ländernamen über `Intl.DisplayNames` in der
+  App-Sprache, keine Flaggen (Emoji-Verbot). `src/lib/countryCounts.ts` + Test, `components/CountryList/*`.
+- **Screenshot:** `docs/screenshots/nachtschicht/countries-{light,dark}.png`
