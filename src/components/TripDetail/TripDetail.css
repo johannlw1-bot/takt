@@ -64,11 +64,19 @@
 }
 
 .trip-detail__callout-visits {
-  overflow: hidden;
   font-size: 0.75rem;
   color: var(--color-text-muted);
-  white-space: nowrap;
-  text-overflow: ellipsis;
+}
+
+.trip-detail__callout-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
 }
 
 .trip-detail__callout-name {

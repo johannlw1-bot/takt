@@ -33,11 +33,13 @@ interface TripsHomeProps {
   onRideSaved: (tripId: number) => void
   onLogPast: () => void
   onOpenSettings: () => void
+  /** Search the trip list for this (from a stop's "all trips"). */
+  search?: { query: string; nonce: number }
 }
 
 /** Start screen: greeting, map, this year's figures, actions and the recent trips. */
 export function TripsHome(props: TripsHomeProps) {
-  const { trips, stations, isDemo, visible, map, onOpenTrip, onRideNow, onRideSaved, onLogPast, onOpenSettings } = props
+  const { trips, stations, isDemo, visible, map, onOpenTrip, onRideNow, onRideSaved, onLogPast, onOpenSettings, search } = props
   const { t, locale } = useI18n()
   const { name, units } = useSettings().settings
   // The ride you just got off: offer a note while the memory is fresh.
@@ -96,7 +98,7 @@ export function TripsHome(props: TripsHomeProps) {
       {sorted.length > 0 && (
         <PageSection title={t('home.recent')}>
           {isDemo && <p className="trips-home__hint">{t('sheet.demoHint')}</p>}
-          <RecentTrips trips={sorted} stations={stations} onOpenTrip={onOpenTrip} now={isDemo ? undefined : today} />
+          <RecentTrips trips={sorted} stations={stations} onOpenTrip={onOpenTrip} now={isDemo ? undefined : today} search={search} />
         </PageSection>
       )}
     </Page>

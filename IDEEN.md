@@ -273,7 +273,7 @@ Favoriten: 185/186 Notizen im Export (Datensicherheit!), 182 Datenschutz-Seite, 
 193. **Suche auch im Pass** – Kategorieliste durchsuchbar.
 194. **Wochentag × Uhrzeit-Matrix** – 7×24 Punkte (Labor).
 195. ✅ **„Deine Strecken“ auch umgekehrt anbieten** (als allgemeiner ⇄-Knopf) – ⇄-Knopf an der Pille.
-196. **Halte-Callout: „Fahrten von hier“** – Tipp öffnet Suche mit dem Haltenamen.
+196. ✅ **Halte-Callout: „Fahrten von hier“** – Tipp öffnet Suche mit dem Haltenamen.
 197. **Suche per Link** – `?q=villach` öffnet die gefilterte Liste (Teilen unter eigenen Geräten).
 198. **Kalender-Export für mehrere Fahrten** – alle kommenden auf einmal.
 199. ✅ **Kommende Fahrten oben** – „Demnächst: Di. 07:13 Villach → Wien“ auf der Startseite.

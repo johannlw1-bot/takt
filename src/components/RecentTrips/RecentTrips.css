@@ -1,6 +1,8 @@
 .recent-trips__search {
   display: block;
   margin-bottom: var(--space-3);
+  /* Scrolled to from a stop's "all trips": keep the section title in view. */
+  scroll-margin-top: calc(var(--space-8) * 2);
 }
 
 .recent-trips__count {

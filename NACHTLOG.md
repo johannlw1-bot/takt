@@ -696,3 +696,10 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - „Dein 2026 als Story“ mit Daten aus zwei Jahren geöffnet: rendert, keine Fehler, hell + dunkel. Keine Änderung.
 - Regel „Komponenten < ~150 Zeilen“: alle `.tsx` darunter (größte TripMap 147, TripDetail 116). Über 150 nur
   Logik/Daten (`stats.ts` 288, `mapStyle.ts`, `tripLayers.ts`, `format.ts`, i18n) – kein Handlungsbedarf.
+
+### 05:25 – Eigene Idee: Vom Halt zu allen seinen Fahrten (IDEEN Nr. 196)
+- **Was:** Im Halt-Callout (ab 2 Fahrten) ein Link „alle Fahrten“: schließt das Detail, springt zur Startseite,
+  öffnet die Liste mit der Suche nach dem Halt („Graz Hauptbahnhof“ → 16 gefunden) und scrollt hin. Callout-Datum
+  jetzt kürzer („seit Oktober 2026“) und die Zeile darf umbrechen, damit der Link nie abgeschnitten wird.
+- **Browser:** Detail → Graz antippen → „alle Fahrten“ → Suche gefüllt, 16 Treffer – hell + dunkel.
+- **Screenshots:** `docs/screenshots/nachtschicht/stop-all-trips-{light,dark}.png` (Callout), `stop-search-light.png`

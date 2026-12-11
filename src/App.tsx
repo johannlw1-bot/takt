@@ -53,6 +53,8 @@ function App() {
   }
   const openSettings = () => setSettingsOpen(true)
   const haptics = useLab('haptics')
+  // A stop's "all trips": the start screen's list opens searching for it.
+  const [search, setSearch] = useState<{ query: string; nonce: number }>()
   const checkedIn = () => {
     if (haptics) buzz(HAPTICS.checkIn)
     detail.close()
@@ -76,6 +78,7 @@ function App() {
           trips={trips ?? []}
           stations={stationsById}
           isDemo={isDemo}
+          search={search}
           visible={tab === 'trips' && !detailTrip}
           onOpenTrip={openTrip}
           onRideNow={add.checkIn}
@@ -118,6 +121,11 @@ function App() {
                   }
             }
             onLogAgain={detailTrip.source === 'demo' ? undefined : (back) => add.logPast(tripStops(detailTrip, stationsById, back))}
+            onSearchStop={(query) => {
+              detail.close()
+              setTab('trips')
+              setSearch({ query, nonce: Date.now() })
+            }}
           />
         )}
       </div>
