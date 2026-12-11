@@ -41,6 +41,12 @@ describe('personal records', () => {
     expect(personalRecords(trips, stations).find((x) => x.kind === 'busiestDay')).toMatchObject({ date: '2026-03-02', count: 2 })
   })
 
+  it('the best month has the most distance, once there are two months', () => {
+    expect(personalRecords(trips, stations).find((x) => x.kind === 'bestMonth')).toBeUndefined()
+    const april = [...trips, trip(5, 'vil', 'spi', '2026-04-01T08:00:00Z', '2026-04-01T08:30:00Z')]
+    expect(personalRecords(april, stations).find((x) => x.kind === 'bestMonth')).toMatchObject({ month: '2026-03', count: 4 })
+  })
+
   it('needs two real trips', () => {
     expect(personalRecords([trips[0], { ...trips[1], source: 'demo' }], stations)).toEqual([])
   })

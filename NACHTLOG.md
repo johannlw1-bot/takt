@@ -661,3 +661,8 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   Pass-Highlights („375 km · 3h34 · …“) – überall sonst „3 h 34 min“. Highlights jetzt einheitlich
   „375 km · 3 h 34 min · Di., 15. Dez. 2026“. Die Tafel behält ihr Format (dort gewollt, kompakt).
 - **Screenshot:** `docs/screenshots/nachtschicht/highlights-duration-{light,dark}.png`
+
+### 05:19 – Eigene Idee: Rekord „Bester Monat“ (IDEEN Nr. 204)
+- **Was:** Neuer Bestwert unter „Rekorde“: der Monat mit den meisten km („3.002 km · November 2026 · 8 Fahrten“),
+  erst ab zwei Monaten mit Fahrten. Lokale Monate (Stationszeitzone). Test ergänzt (`records.test.ts`).
+- **Screenshot:** `docs/screenshots/nachtschicht/best-month-{light,dark}.png`

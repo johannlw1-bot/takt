@@ -10,6 +10,7 @@ export type PersonalRecord =
   | { kind: 'earliest'; trip: Trip; time: string }
   | { kind: 'latest'; trip: Trip; time: string }
   | { kind: 'busiestDay'; date: string; tz?: string; count: number }
+  | { kind: 'bestMonth'; month: string; km: number; count: number }
 
 /** The day turns at 03:00: a 00:40 night bus is late, not early. */
 const DAY_STARTS_AT = 3 * 60
@@ -48,5 +49,17 @@ export function personalRecords(trips: Trip[], stations: Map<string, Station>): 
   // The earliest day wins a tie: the record was set then.
   const [date, day] = [...days.entries()].sort(([a, x], [b, y]) => y.count - x.count || a.localeCompare(b))[0]
   if (day.count > 1) records.push({ kind: 'busiestDay', date, tz: day.tz, count: day.count })
+
+  // The month with the most distance ("2026-11"), once there are at least two to compare.
+  const months = new Map<string, { km: number; count: number }>()
+  local.forEach((d, i) => {
+    const key = d.date.slice(0, 7)
+    const month = months.get(key) ?? { km: 0, count: 0 }
+    months.set(key, { km: month.km + figures[i].km, count: month.count + 1 })
+  })
+  if (months.size > 1) {
+    const [month, best] = [...months.entries()].sort(([a, x], [b, y]) => y.km - x.km || a.localeCompare(b))[0]
+    if (best.km > 0) records.push({ kind: 'bestMonth', month, km: best.km, count: best.count })
+  }
   return records
 }

@@ -352,6 +352,7 @@ export const de: Record<TranslationKey, string> = {
   'records.earliest': 'Früheste Abfahrt',
   'records.latest': 'Späteste Abfahrt',
   'records.busiestDay': 'Vollster Tag',
+  'records.bestMonth': 'Bester Monat',
   'records.trips': '{count} Fahrten',
   'add.offlineTitle': 'Gerade kein Netz',
   'add.errorTitle': 'Der Fahrplan antwortet nicht',

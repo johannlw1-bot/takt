@@ -281,7 +281,7 @@ Favoriten: 185/186 Notizen im Export (Datensicherheit!), 182 Datenschutz-Seite, 
 201. **Mehrere Notizen/Tags** – #urlaub, #pendeln; Filter danach.
 202. **Tag-Statistik** – km je Tag-Wort.
 203. **Jahresvergleich für Fahrten-Zahl** zusätzlich zu km.
-204. **Bester Monat** – in den Bestwerten.
+204. ✅ **Bester Monat** – in den Bestwerten.
 205. **„Längste Pause“** – längste Zeit ohne Fahrt (Rekord, augenzwinkernd).
 206. ✅ **Haltestellen-Sammlung** – „Du warst an 47 Halten“, Liste A–Z mit Besuchszahl.
 207. **Land-Flaggen** – nein: Emoji-Icons verboten. Gestrichen.

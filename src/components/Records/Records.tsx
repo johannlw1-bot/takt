@@ -1,5 +1,5 @@
 import { useI18n } from '../../i18n/context'
-import { dayMonthYear, formatDistance, formatMinutes, localDateLong, shortStationName } from '../../lib/format'
+import { dayMonthYear, formatDistance, formatMinutes, localDateLong, monthYear, shortStationName } from '../../lib/format'
 import type { PersonalRecord } from '../../lib/records'
 import { useSettings } from '../../settings/context'
 import type { Station, Trip } from '../../types/transit'
@@ -23,11 +23,14 @@ export function Records({ records, stations, onOpenTrip }: RecordsProps) {
     <ul className="records card">
       {records.map((r) => {
         const value =
-          r.kind === 'longest' ? formatDistance(r.km, units, locale)
+          r.kind === 'longest' || r.kind === 'bestMonth' ? formatDistance(r.km, units, locale)
           : r.kind === 'longestTime' ? formatMinutes(r.minutes, { hours: t('unit.hours'), minutes: t('unit.minutes') })
           : r.kind === 'busiestDay' ? t('records.trips').replace('{count}', String(r.count))
           : r.time
-        const meta = r.kind === 'busiestDay' ? localDateLong(`${r.date}T12:00:00Z`, locale, r.tz) : `${route(r.trip)} · ${when(r.trip)}`
+        const meta =
+          r.kind === 'busiestDay' ? localDateLong(`${r.date}T12:00:00Z`, locale, r.tz)
+          : r.kind === 'bestMonth' ? `${monthYear(`${r.month}-15T12:00:00Z`, locale)} · ${t('records.trips').replace('{count}', String(r.count))}`
+          : `${route(r.trip)} · ${when(r.trip)}`
         const body = (
           <>
             <span className="records__label">{t(`records.${r.kind}`)}</span>
@@ -35,7 +38,7 @@ export function Records({ records, stations, onOpenTrip }: RecordsProps) {
             <span className="records__meta">{meta}</span>
           </>
         )
-        const id = r.kind === 'busiestDay' ? undefined : r.trip.id
+        const id = r.kind === 'busiestDay' || r.kind === 'bestMonth' ? undefined : r.trip.id
         return (
           <li key={r.kind}>
             {id != null ? (

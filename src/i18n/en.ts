@@ -350,6 +350,7 @@ export const en = {
   'records.earliest': 'Earliest start',
   'records.latest': 'Latest start',
   'records.busiestDay': 'Busiest day',
+  'records.bestMonth': 'Best month',
   'records.trips': '{count} trips',
   'add.offlineTitle': 'No connection right now',
   'add.errorTitle': 'The timetable isn’t answering',
