@@ -4,6 +4,7 @@ import { formatDecimal, formatDistance, formatNumber, formatTravelTime } from '.
 import { nextKmGoal } from '../../lib/milestones'
 import type { Summary } from '../../lib/stats'
 import { useSettings } from '../../settings/context'
+import { useCountUp } from '../../hooks/useCountUp'
 import { ProgressRing } from '../ProgressRing/ProgressRing'
 import { StatsRow } from '../StatsRow/StatsRow'
 import './PassportHero.css'
@@ -13,7 +14,9 @@ export function PassportHero({ summary }: { summary: Summary }) {
   const { t, locale } = useI18n()
   const { units } = useSettings().settings
   const goal = nextKmGoal(summary.km)
-  const [value, unit] = splitUnit(formatDistance(summary.km, units, locale))
+  // The big figure counts up once when the passport opens (instant with reduced motion).
+  const counted = useCountUp(summary.km)
+  const [value, unit] = splitUnit(formatDistance(counted, units, locale))
   const toGo = formatDistance(Math.ceil(goal.goal - summary.km), units, locale)
   const comparison = useComparisonText(summary.km)
   const time = formatTravelTime(summary.minutes, { days: t('unit.days'), hours: t('unit.hours'), minutes: t('unit.minutes') })
@@ -22,7 +25,7 @@ export function PassportHero({ summary }: { summary: Summary }) {
     <section className="passport-hero card">
       <ProgressRing
         progress={goal.progress}
-        label={t('passport.ringLabel').replace('{km}', formatDistance(goal.goal, units, locale))}
+        label={t('passport.ringLabel').replace('{km}', formatDistance(goal.goal, 'km', locale))}
       >
         <span className="passport-hero__value">{value}</span>
         <span className="passport-hero__unit">{unit}</span>
@@ -30,7 +33,8 @@ export function PassportHero({ summary }: { summary: Summary }) {
       <div className="passport-hero__text">
         {comparison && <p className="passport-hero__comparison">{comparison}</p>}
         <p className="passport-hero__goal">
-          {t('passport.toGoal').replace('{rest}', toGo).replace('{goal}', formatDistance(goal.goal, units, locale))}
+          {/* The goal is a badge, and badges are named in km ("1,000 km"), whatever the units. */}
+          {t('passport.toGoal').replace('{rest}', toGo).replace('{goal}', formatDistance(goal.goal, 'km', locale))}
         </p>
       </div>
       <div className="passport-hero__facts">

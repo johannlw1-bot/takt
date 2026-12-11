@@ -3,6 +3,16 @@ import type { Locale } from '../i18n/context'
 /** BCP 47 tags used for formatting. German uses "." as thousands separator, English ",". */
 const FORMAT_LOCALE: Record<Locale, string> = { en: 'en-US', de: 'de-DE' }
 
+/** The locale numbers are written in. */
+export const numberLocale = (locale: Locale) => FORMAT_LOCALE[locale]
+/**
+ * Dates read Austrian ("Jänner", "Jän.") like the rest of the app ("Servus!"); numbers keep de-DE's
+ * plain "6.183" (de-AT would write "6 183").
+ */
+const DATE_LOCALE: Record<Locale, string> = { en: 'en-US', de: 'de-AT' }
+/** The locale for dates and month/weekday names. */
+export const dateLocale = (locale: Locale): string => DATE_LOCALE[locale]
+
 /** Whole number with a plain thousands separator (no narrow spaces). */
 export function formatNumber(n: number, locale: Locale): string {
   return new Intl.NumberFormat(FORMAT_LOCALE[locale], { maximumFractionDigits: 0 }).format(n)
@@ -22,16 +32,17 @@ export function localTime(iso: string, tz?: string): string {
 /** Localized date (e.g. "Sat, 14 Mar 2026") of the station-local calendar day. */
 export function localDate(iso: string, locale: Locale, tz?: string): string {
   const options: Intl.DateTimeFormatOptions = { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }
-  if (tz) return new Intl.DateTimeFormat(FORMAT_LOCALE[locale], { ...options, timeZone: tz }).format(new Date(iso))
+  if (tz) return new Intl.DateTimeFormat(DATE_LOCALE[locale], { ...options, timeZone: tz }).format(new Date(iso))
   const [y, m, d] = iso.slice(0, 10).split('-').map(Number)
-  return new Intl.DateTimeFormat(FORMAT_LOCALE[locale], { ...options, timeZone: 'UTC' }).format(
+  return new Intl.DateTimeFormat(DATE_LOCALE[locale], { ...options, timeZone: 'UTC' }).format(
     new Date(Date.UTC(y, m - 1, d)),
   )
 }
 
-/** Board-style duration, e.g. "4h17". */
+/** Board-style duration, e.g. "4h17"; under an hour "27 min" (not "0h27"). */
 export function duration(fromIso: string, toIso: string): string {
   const minutes = Math.round((Date.parse(toIso) - Date.parse(fromIso)) / 60000)
+  if (minutes < 60) return `${minutes} min`
   const h = Math.floor(minutes / 60)
   const m = String(minutes % 60).padStart(2, '0')
   return `${h}h${m}`
@@ -116,13 +127,13 @@ export function formatMinutes(minutes: number, units: { hours: string; minutes: 
 
 /** "8. Dez., 07:12" / "Dec 8, 07:12", in the station's time zone. */
 export function localDateTimeShort(iso: string, locale: Locale, tz?: string): string {
-  const date = new Intl.DateTimeFormat(FORMAT_LOCALE[locale], { day: 'numeric', month: 'short', timeZone: tz }).format(new Date(iso))
+  const date = new Intl.DateTimeFormat(DATE_LOCALE[locale], { day: 'numeric', month: 'short', timeZone: tz }).format(new Date(iso))
   return `${date}, ${localTime(iso, tz)}`
 }
 
 /** "Dienstag, 8. Dez. 2026" / "Tuesday, Dec 8, 2026", in the station's time zone. */
 export function localDateLong(iso: string | Date, locale: Locale, tz?: string, withYear = true): string {
-  return new Intl.DateTimeFormat(FORMAT_LOCALE[locale], {
+  return new Intl.DateTimeFormat(DATE_LOCALE[locale], {
     weekday: 'long',
     day: 'numeric',
     month: withYear ? 'short' : 'long',
@@ -149,12 +160,18 @@ export function initials(name: string): string {
 
 /** "Dezember 2026" / "December 2026". */
 export function monthYear(iso: string, locale: Locale, tz?: string): string {
-  return new Intl.DateTimeFormat(FORMAT_LOCALE[locale], { month: 'long', year: 'numeric', timeZone: tz }).format(new Date(iso))
+  return new Intl.DateTimeFormat(DATE_LOCALE[locale], { month: 'long', year: 'numeric', timeZone: tz }).format(new Date(iso))
 }
 
 /** "14. März 2026" / "March 14, 2026". */
+/** A calendar day "YYYY-MM-DD" as "1. Jan. 2026" / "1 Jan 2026" (no time zone involved). */
+export function shortDay(day: string, locale: Locale): string {
+  const [y, m, d] = day.split('-').map(Number)
+  return new Intl.DateTimeFormat(DATE_LOCALE[locale], { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, d)))
+}
+
 export function dayMonthYear(iso: string, locale: Locale, tz?: string): string {
-  return new Intl.DateTimeFormat(FORMAT_LOCALE[locale], { day: 'numeric', month: 'long', year: 'numeric', timeZone: tz }).format(new Date(iso))
+  return new Intl.DateTimeFormat(DATE_LOCALE[locale], { day: 'numeric', month: 'long', year: 'numeric', timeZone: tz }).format(new Date(iso))
 }
 
 const regionNames = new Map<Locale, Intl.DisplayNames>()

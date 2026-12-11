@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { Leg, LonLat, Station, Trip } from '../../types/transit'
 import type { RouteShapeProvider } from '../types'
 import { resolveLegShape, resolveTripShapes, withGeometrySource } from './resolveShape'
-import { sampleWaypoints } from './roadShapes'
+import { sampleWaypoints, VALHALLA_MAX_LOCATIONS, valhallaBus } from './roadShapes'
 
 const stations = new Map<string, Station>([
   ['a', { id: 'a', name: 'Döbriach', lat: 46.7697, lon: 13.6478 }],
@@ -84,5 +84,26 @@ describe('sampleWaypoints', () => {
     const s = sampleWaypoints(pts, 5)
     expect(s).toEqual([[0, 0], [12, 0], [25, 0], [37, 0], [49, 0]])
     expect(sampleWaypoints(pts.slice(0, 3), 5)).toHaveLength(3)
+  })
+})
+
+describe('Valhalla request', () => {
+  it('sends at most 10 locations (the FOSSGIS limit), start and end included', async () => {
+    const stops: LonLat[] = Array.from({ length: 19 }, (_, i) => [13.6 - i * 0.01, 46.77 + i * 0.002])
+    let url = ''
+    const realFetch = globalThis.fetch
+    globalThis.fetch = (async (input: RequestInfo | URL) => {
+      url = String(input)
+      return new Response(JSON.stringify({ trip: { legs: [] } }))
+    }) as typeof fetch
+    try {
+      await valhallaBus.shape(stops, 'bus')
+    } finally {
+      globalThis.fetch = realFetch
+    }
+    const locations = JSON.parse(decodeURIComponent(url.split('json=')[1])).locations
+    expect(locations).toHaveLength(VALHALLA_MAX_LOCATIONS)
+    expect([locations[0].lon, locations[0].lat]).toEqual(stops[0])
+    expect([locations.at(-1).lon, locations.at(-1).lat]).toEqual(stops.at(-1))
   })
 })

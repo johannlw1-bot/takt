@@ -1,5 +1,5 @@
 import { useI18n } from '../../i18n/context'
-import { duration, formatDistance, localDate } from '../../lib/format'
+import { formatDistance, formatMinutes, localDate } from '../../lib/format'
 import type { StationIndex, Stats } from '../../lib/stats'
 import { useSettings } from '../../settings/context'
 import { HighlightCard } from '../HighlightCard/HighlightCard'
@@ -32,7 +32,12 @@ export function PassportHighlights({ stats, stations, onOpenTrip }: PassportHigh
           onClick={longest.trip.id != null ? () => onOpenTrip(longest.trip.id!) : undefined}
           detail={[
             formatDistance(longest.km, units, locale),
-            longestLast.arrival && duration(longestFirst.departure, longestLast.arrival),
+            // Same "3 h 34 min" as the rest of the app; the board's "3h34" belongs to departure boards.
+            longestLast.arrival &&
+              formatMinutes(Math.round((Date.parse(longestLast.arrival) - Date.parse(longestFirst.departure)) / 60000), {
+                hours: t('unit.hours'),
+                minutes: t('unit.minutes'),
+              }),
             localDate(longestFirst.departure, locale, stations.get(longestFirst.fromId)?.tz),
           ]
             .filter(Boolean)
@@ -51,7 +56,7 @@ export function PassportHighlights({ stats, stations, onOpenTrip }: PassportHigh
           </span>
         </HighlightCard>
       )}
-      {topStation && (
+      {topStation && topStation.visits > 1 && (
         <HighlightCard
           label={t('passport.topStation')}
           detail={[times(topStation.visits), topStation.station.country?.toUpperCase()].filter(Boolean).join(' · ')}

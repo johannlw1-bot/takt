@@ -1,6 +1,6 @@
 import { haversineKm } from '../../lib/geo'
 import type { StopCandidate, StopKind } from '../types'
-import { normalizeName, similarNames, textMatch } from './normalize'
+import { nameWithCityMatch, normalizeName, similarNames, textMatch } from './normalize'
 
 /** Two results within this distance and with similar names are the same stop. */
 export const DUPLICATE_KM = 0.3
@@ -14,7 +14,11 @@ const KIND_RANK: Record<StopKind, number> = { major: 2, station: 1, stop: 0 }
 /** The better-ranked of two duplicates keeps its name; ids, city, country and time zone are combined. */
 function combine(a: StopCandidate, b: StopCandidate): StopCandidate {
   const [first, second] = a.relevance >= b.relevance ? [a, b] : [b, a]
-  const transitous = a.transitousId ? a : b.transitousId ? b : undefined
+  // Both from the timetable (a coach stop beside the station): the bigger stop is the identity,
+  // so "Spittal-Millstättersee" plans trains from the station, not from the FlixBus stop.
+  const transitous = [a, b]
+    .filter((x) => x.transitousId)
+    .sort((x, y) => KIND_RANK[y.kind] - KIND_RANK[x.kind] || (y.modes?.length ?? 0) - (x.modes?.length ?? 0))[0]
   return {
     ...first,
     // A Transitous id makes the stop usable for timetable queries: prefer it as identity.
@@ -30,14 +34,22 @@ function combine(a: StopCandidate, b: StopCandidate): StopCandidate {
     kind: KIND_RANK[a.kind] >= KIND_RANK[b.kind] ? a.kind : b.kind,
     sources: [...new Set([...first.sources, ...second.sources])],
     relevance: Math.max(a.relevance, b.relevance),
+    modes: a.modes || b.modes ? [...new Set([...(a.modes ?? []), ...(b.modes ?? [])])] : undefined,
   }
 }
+
+/** Every name a stop is known by, normalized ("TOKYO", "Tōkyō" and "東京" for one station). */
+const knownNames = (s: StopCandidate) => [s.name, ...(s.altNames ?? [])]
 
 export function isDuplicate(a: StopCandidate, b: StopCandidate): boolean {
   const km = haversineKm([a.lon, a.lat], [b.lon, b.lat])
   if (km < SAME_SPOT_KM) return true
-  if (km < SAME_NAME_KM && normalizeName(a.name) === normalizeName(b.name)) return true
-  return km < DUPLICATE_KM && similarNames(a.name, b.name)
+  if (km >= SAME_NAME_KM) return false
+  const namesA = knownNames(a)
+  const namesB = knownNames(b)
+  const pairs = namesA.flatMap((x) => namesB.map((y) => [x, y] as const))
+  if (pairs.some(([x, y]) => normalizeName(x) === normalizeName(y))) return true
+  return km < DUPLICATE_KM && pairs.some(([x, y]) => similarNames(x, y))
 }
 
 /** Merge result lists from several sources, removing duplicates (name + distance < 300 m). */
@@ -62,7 +74,8 @@ const FAR_KM = 50
 const allNames = (stop: StopCandidate) => [stop.name, ...(stop.altNames ?? [])]
 
 /** How well the best of the stop's names matches the query. */
-export const nameMatch = (stop: StopCandidate, query: string) => Math.max(...allNames(stop).map((n) => textMatch(query, n)))
+export const nameMatch = (stop: StopCandidate, query: string) =>
+  Math.max(...allNames(stop).map((n) => Math.max(textMatch(query, n), nameWithCityMatch(query, n, stop.city))))
 
 export function stopScore(stop: StopCandidate, query: string, near?: { lat: number; lon: number }): number {
   const relevance = 0.3 * stop.relevance + 0.5 * nameMatch(stop, query)
@@ -73,8 +86,13 @@ export function stopScore(stop: StopCandidate, query: string, near?: { lat: numb
   }
   // Found by both sources: a little more trustworthy.
   const agreement = stop.sources.length > 1 ? 0.05 : 0
-  return relevance + 0.2 * KIND_RANK[stop.kind] + 0.2 * proximity + agreement
+  // A station from your own trips: you are likely to pick it again.
+  const yours = stop.sources.includes('local') ? 0.1 : 0
+  return relevance + 0.2 * KIND_RANK[stop.kind] + 0.2 * proximity + agreement + yours
 }
+
+/** All capitals, as some timetables write names ("TOKYO DISNEYLAND STATION"). */
+const isShouting = (name: string) => /\p{Lu}{3}/u.test(name) && name === name.toUpperCase()
 
 /** Good enough to keep when better matches exist: all typed words are in the name. */
 const GOOD_MATCH = 0.6
@@ -88,7 +106,9 @@ export function rankStops(stops: StopCandidate[], query: string, near?: { lat: n
   return stops
     .filter((s) => !hasGood || nameMatch(s, query) >= GOOD_MATCH)
     .map((stop) => {
-      const best = allNames(stop).reduce((a, b) => (textMatch(query, b) > textMatch(query, a) ? b : a))
+      // On a tie, a name in normal case beats one in capitals ("Tōkyō", not "TOKYO").
+      const score = (n: string) => textMatch(query, n) + (isShouting(n) ? 0 : 0.001)
+      const best = allNames(stop).reduce((a, b) => (score(b) > score(a) ? b : a))
       return best === stop.name ? stop : { ...stop, name: best, altNames: allNames(stop).filter((n) => n !== best) }
     })
     .map((stop, index) => ({ stop, index, score: stopScore(stop, query, near) }))

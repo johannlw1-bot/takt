@@ -101,3 +101,18 @@
   line-height: 1.45;
   color: var(--color-text-muted);
 }
+
+/* From and to, with the swap button on the line between them. */
+.add-trip__stops {
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.add-trip__swap {
+  position: absolute;
+  right: var(--space-3);
+  top: 50%;
+  z-index: 1;
+  transform: translateY(-50%);
+}

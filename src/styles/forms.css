@@ -28,6 +28,8 @@
 .field-input:focus {
   outline: none;
   border-color: var(--color-text-muted);
+  /* A 2 px ring in all: clear for keyboard users, calm for touch. */
+  box-shadow: 0 0 0 1px var(--color-text-muted);
 }
 
 /* Buttons: a full pill. Primary is filled in the text color, secondary is a bordered card. */

@@ -1,0 +1,31 @@
+.missed-plan {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5) var(--space-5);
+}
+
+.missed-plan__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.missed-plan__trip {
+  display: grid;
+  gap: 2px;
+  margin: 0 0 var(--space-2);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.missed-plan__when {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.missed-plan__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}

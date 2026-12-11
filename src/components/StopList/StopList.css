@@ -69,3 +69,15 @@
   font-weight: 600;
   color: var(--color-text);
 }
+
+/* A tappable name looks like the plain one; the whole row height is the target. */
+.stop-list__pick {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}

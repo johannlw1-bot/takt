@@ -1,5 +1,5 @@
 import type { Leg, Station, TransportMode, Trip } from '../types/transit'
-import { co2SavedKg } from './co2'
+import { co2CarKg, co2EmittedKg as co2EmittedKg_, co2SavedKg } from './co2'
 import { haversineKm } from './geo'
 
 /**
@@ -75,6 +75,9 @@ export interface Ride {
   minutes: number
   /** Estimated CO₂ (kg) saved compared with a car. */
   co2Kg: number
+  /** Estimated CO₂ (kg) of the ride itself, and of the same distance by car. */
+  co2EmittedKg: number
+  co2CarKg: number
 }
 
 /** Trips reduced to the legs of `mode` (or all legs); trips without such legs are dropped. */
@@ -85,8 +88,10 @@ export function toRides(trips: Trip[], stations: StationIndex, mode?: TransportM
     if (!legs.length) continue
     const km = legs.reduce((sum, l) => sum + legKm(l, trip, stations), 0)
     const minutes = legs.reduce((sum, l) => sum + legMinutes(l, trip), 0)
-    const co2Kg = legs.reduce((sum, l) => sum + co2SavedKg(l.mode, legKm(l, trip, stations)), 0)
-    rides.push({ trip, legs, km, minutes, co2Kg })
+    const legKms = legs.map((l) => [l, legKm(l, trip, stations)] as const)
+    const co2Kg = legKms.reduce((sum, [l, k]) => sum + co2SavedKg(l.mode, k), 0)
+    const co2EmittedKg = legKms.reduce((sum, [l, k]) => sum + co2EmittedKg_(l.mode, k), 0)
+    rides.push({ trip, legs, km, minutes, co2Kg, co2EmittedKg, co2CarKg: co2CarKg(km) })
   }
   return rides
 }
@@ -104,6 +109,8 @@ export interface Summary {
   countries: number
   lines: number
   co2Kg: number
+  co2EmittedKg: number
+  co2CarKg: number
 }
 
 export interface CategoryTotal {
@@ -156,10 +163,14 @@ export function summarize(rides: Ride[], stations: StationIndex): Summary {
   let km = 0
   let minutes = 0
   let co2Kg = 0
+  let co2Emitted = 0
+  let co2Car = 0
   for (const ride of rides) {
     km += ride.km
     minutes += ride.minutes
     co2Kg += ride.co2Kg
+    co2Emitted += ride.co2EmittedKg
+    co2Car += ride.co2CarKg
     for (const id of stationIdsOf(ride.legs)) {
       stationIds.add(id)
       const country = stations.get(id)?.country
@@ -176,6 +187,8 @@ export function summarize(rides: Ride[], stations: StationIndex): Summary {
     countries: countries.size,
     lines: lines.size,
     co2Kg,
+    co2EmittedKg: co2Emitted,
+    co2CarKg: co2Car,
   }
 }
 

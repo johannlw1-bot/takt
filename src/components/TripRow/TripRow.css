@@ -49,11 +49,22 @@
   min-width: 0;
 }
 
-.trip-row__title,
-.trip-row__meta {
+.trip-row__title {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+
+/* At most three lines (large text), broken only between parts ("RJX 638 · 3 h 34 min" / "· 15. Dez., 07:13"). */
+.trip-row__meta {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.trip-row__part {
+  white-space: nowrap;
 }
 
 .trip-row__title {
@@ -70,5 +81,19 @@
   font-size: 0.875rem;
   font-weight: 500;
   white-space: nowrap;
+  color: var(--color-text-muted);
+}
+
+/* Distance, and under it a small mark when the trip has a note (outside the flow: every distance
+   sits at the same height). */
+.trip-row__end {
+  position: relative;
+}
+
+.trip-row__note {
+  position: absolute;
+  top: calc(100% + 2px);
+  right: 0;
+  display: flex;
   color: var(--color-text-muted);
 }

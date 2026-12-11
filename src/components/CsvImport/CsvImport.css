@@ -1,0 +1,54 @@
+/* A full-screen dialog over the settings (its own top layer), laid out like the add-trip panel. */
+.csv-import {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.csv-import__example {
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.csv-import__rows {
+  margin: 0;
+  padding: var(--space-1) 0;
+  list-style: none;
+}
+
+.csv-import__rows li {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-3) var(--space-4);
+}
+
+.csv-import__rows li + li {
+  border-top: 1px solid var(--color-border);
+}
+
+.csv-import__route {
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.csv-import__meta,
+.csv-import__hint {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.csv-import__hint {
+  margin: 0;
+}

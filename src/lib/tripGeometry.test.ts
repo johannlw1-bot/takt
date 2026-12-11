@@ -27,3 +27,17 @@ describe('legPath', () => {
     expect(route.path.at(-1)).toEqual([16.4, 48.2])
   })
 })
+
+describe('framingPoints', () => {
+  it('keeps short paths whole and samples long ones to 64 points with both ends', async () => {
+    const { framingPoints } = await import('./tripGeometry')
+    const long = Array.from({ length: 4000 }, (_, i) => [13 + i / 1000, 46 + Math.sin(i / 300)] as [number, number])
+    const trip = { legs: [{ fromId: 'a', toId: 'b', geometry: long }] } as unknown as import('../types/transit').Trip
+    const points = framingPoints(trip, new Map())
+    expect(points).toHaveLength(64)
+    expect(points[0]).toEqual(long[0])
+    expect(points[63]).toEqual(long[3999])
+    const short = { legs: [{ fromId: 'a', toId: 'b', geometry: long.slice(0, 10) }] } as unknown as import('../types/transit').Trip
+    expect(framingPoints(short, new Map())).toHaveLength(10)
+  })
+})

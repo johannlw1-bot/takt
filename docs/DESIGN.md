@@ -1,11 +1,11 @@
 # Design system: "Stein"
 
-Every UI decision in takt follows this document. If something is not covered here, extend this
+Every UI decision in Transitly follows this document. If something is not covered here, extend this
 document (and `src/styles/tokens.css`) first, then build.
 
 ## Guiding idea
 
-**Neutral, minimal, relaxed.** takt is a quiet notebook of journeys, not a dashboard. Warm stone
+**Neutral, minimal, relaxed.** Transitly is a quiet notebook of journeys, not a dashboard. Warm stone
 greys, one text color, lots of air. The map is pale and calm; the user's own routes are the only
 strong lines on it.
 
@@ -34,14 +34,18 @@ user picks *System / Light / Dark* in the settings. The resolved theme is always
 | `--color-surface-2`   | `#E9E7E2` | `#262624` | Secondary fills: pills, tracks, inactive bars  |
 | `--color-border`      | `#E6E4DF` | `#2A2A27` | 1 px card borders, hairlines                   |
 | `--color-text`        | `#1B1B19` | `#F1F0EC` | Text, icons, primary buttons, routes on the map |
-| `--color-text-muted`  | `#6E6C66` | `#9C9A93` | Secondary text, captions                       |
+| `--color-text-muted`  | `#6A6862` | `#9C9A93` | Secondary text, captions (AA 4.5:1 on every surface) |
 | `--color-on-text`     | `#FFFFFF` | `#121211` | Text on a fill in `--color-text`               |
 | `--color-live`        | `#E0663F` | `#E0663F` | Live state only (see above)                    |
 | `--color-danger`      | `#B3402A` | `#E08470` | Destructive links ("Delete")                   |
 
+**Increased contrast** (`prefers-contrast: more`): `--color-text-muted` becomes `#4A4945` / `#C4C2BB`
+(7:1 or more on every surface), `--color-border` `#8A8882` / `#6A6862`, and map names (`--map-label`)
+take the muted text values. Nothing else changes.
+
 ### Transport categories
 
-takt knows exactly **six categories**. Which vehicle belongs where is decided in one place,
+Transitly knows exactly **six categories**. Which vehicle belongs where is decided in one place,
 `src/lib/modes.ts`. Mode colors are muted and used **only as small dots and thin bars** — never as
 large fills, button colors or line colors on the map.
 
@@ -117,6 +121,11 @@ Thin line icons, **1.7 px stroke** (`--icon-stroke`), round caps and joins, 24 �
   variant (text color) is used for the "+" next to the primary action.
 - **Link:** muted, underlined; red (`--color-danger`) for destructive actions, always confirmed.
 
+- **Swap button:** a round icon button (⇅) sitting on the line between "from" and "to", shown once one
+  of them is set; swaps both.
+- **Shortcut pill:** a small secondary pill (44 px, 0.875rem) for one-tap choices that sit above a
+  form, e.g. "Your routes" (`Villach → Wien 16×`, the count muted). Wraps; never filled.
+
 ### Segment pill
 
 Mutually exclusive options (period, language, appearance, units): a pill on the surface with a
@@ -138,7 +147,22 @@ Passport, Friends (hidden until it exists), Profile**. The active tab is a circl
 
 "Recent trips" are plain rows, not tickets: a round icon (mode) on the left, "Döbriach → Spittal"
 as the title, below it "Line · duration · date + time" muted, distance on the right. Rows are
-separated by hairlines inside one card.
+separated by hairlines inside one card. When the meta line doesn't fit, it breaks between its parts
+(never inside "15. Dez., 07:13") onto a second line (a third with a large system text size) rather
+than cutting the time off; the "·" stays at the end of a line, never starts one. A trip with a note
+shows a small muted "note" mark (three lines) under its distance.
+
+**Keyboard focus.** Every focusable element shows a 2 px ring in `--color-text` (`:focus-visible`,
+2 px outside). Inside containers that clip (rounded lists, the map) the ring sits 2 px inside. Pages keep a
+bottom scroll padding the height of the floating tab bar, so a focused element is never hidden under it.
+Shortcuts: "/" on the start screen opens the trip search, Escape closes the trip detail (and its stop
+callout first).
+
+**Reduced transparency** (`prefers-reduced-transparency: reduce`): the map attribution, the only
+see-through surface, becomes solid `--map-land`.
+
+**Large text.** Sizes are in rem, so the system/browser text size scales the whole app. Stat values
+break before their unit ("6.183 / km") instead of ending in "…".
 
 ### Sheets & dialogs
 
@@ -173,11 +197,18 @@ turn (none with reduced motion).
 - **Passport:** period segment pill (All / years); under "All" a muted line with the real span
   ("Seit 14. März 2026", also for the share view). Hero card with a **progress ring** (kilometers in
   the middle, the ring = progress to the next km badge) and four key figures. "By mode" as a list with
-  thin bars in the mode color. Small distances are compared to a fitting route ("about Vienna →
+  thin bars in the mode color. "CO₂ balance": two thin bars, "by car" (muted, full width) and "your
+  trips" (text color, in proportion), then "x kg saved" and a muted note that it is an estimate
+  (`docs/co2.md`). "When you ride": a 24-hour dial (midnight at the top, clockwise) on a
+  `--color-surface-2` track; every trip a translucent arc in the text color from departure to arrival
+  (local time), so busy hours grow darker; in the middle the rider type ("Morgenmensch") and a muted
+  caption. Small distances are compared to a fitting route ("about Vienna →
   Venice") instead of "0.02 × around the Earth".
 - **Profile:** avatar (initials), name, home town, a muted line "Dabei seit Dezember 2026" (plus
   "Fahrten seit …" when the oldest trip is from another month), figures (km, badges x/total, CO₂ saved), badge grid
-  with three columns.
+  with three columns. "Netze": one card per network (`src/data/networks/`) with "x von y Linien", a
+  thin progress bar and every line as a pill – ridden lines as the normal line pill, missing ones as
+  a muted dashed outline of the same size.
 - **Trip detail:** full-screen map zoomed to the trip; a bottom sheet with line pill, operator, title,
   date and time (always, in the departure stop's time zone), figures and the list of stops.
 
@@ -207,3 +238,108 @@ Calm and short. Always honor `prefers-reduced-motion: reduce` (tokens drop to 0 
 - Mobile-first (375 px), desktop gets more space, not more features. Content max width 560 px.
 - Touch targets at least 44 × 44 px. Respect safe-area insets.
 - Every user-facing string through i18n (en + de).
+
+## Lab
+
+Settings → "Labor": experiments, each with a name, one sentence and an Aus/An segmented control,
+all off by default (`src/settings/lab.ts`). "Fahrt abspielen": a play button next to delete in
+the trip detail; the trip line fades to 25 %, the ridden part is drawn over it in the text color
+with a dot (text color, surface ring) under the labels, and a floating pill shows the clock and km.
+8 s, ease in and out, camera stays still; hidden with reduced motion.
+
+## Share image
+
+A trip as a 1080×1350 PNG (4:5, fits feeds and stories), drawn offline on a canvas in the current
+theme (`src/components/ShareCard/`): brand and date on top, the route on a `--map-land` panel (no
+tiles) with ringed end dots and their names on the side away from the line, line pills, "A → B" as
+large as fits, three key figures, attribution line at the bottom. Opened from the share button in
+the trip detail; the preview dialog offers the system share sheet or "Bild sichern".
+
+## KlimaTicket card
+
+Passport → "Hat sich gelohnt?" (only with a ticket entered in the settings): verdict as a 1.25rem
+semibold sentence, then ticket price (muted) and estimated single tickets (text color) as two
+3 px bars, the larger full width, then rides and validity and the estimate note, both muted.
+
+## First times
+
+Profile → "Erste Male": one card, a list of first times (first trip, first ride per mode, first
+time per country), oldest first. Each row: a 36 px `--color-surface-2` circle with the line icon,
+title (semibold) and "place · date" (muted); a 1 px `--color-border` rule links the circles.
+
+## Year in review ("Wrapped")
+
+Five 1080×1920 story images per year, drawn offline (`src/components/Wrapped/`), current theme:
+brand left and year right on top of each; 1 cover (year at 300 px, title, "trips · km", the year's
+network as a muted silhouette), 2 map (all tracks on a `--map-land` panel), 3 numbers (four big
+figures, labels muted below), 4 favourites (line pill, route, stop; labels muted above), 5 rhythm
+(rider type, the day clock as a ring, favourite weekday). Attribution on every image with route
+data. Opened from "Dein 2026 als Story" under the passport hero; the dialog shows the images to
+swipe (scroll snap) with "Alle teilen" / "Bilder sichern".
+
+## Check-in ("Ich fahre jetzt")
+
+Full-screen like adding a trip (same header and body). Step 1: primary button "Haltestellen in
+meiner Nähe" with a muted privacy line, then nearby stops as rows (name, distance right, muted),
+then the stop search. Step 2: the departure board as rows separated by 1 px `--color-border`: time
+(tabular, semibold; a changed time shows the plan struck through above the new one), line pill,
+headsign; gone or cancelled rows in muted text. Step 3 "Wo steigst du aus?": the following stops
+with their arrival times. A text link to search a connection or enter by hand, then attribution.
+
+## Live ride
+
+The ride you're checked in to, on the start screen above the actions: one card with "Eingecheckt"
+in `--color-live` with a small solid dot, the line pill and "→ headsign" (muted); the headline
+(1.25rem semibold: "Abfahrt in 7 min", "Nächster Halt: Salzburg", "Angekommen in Linz"); a muted
+line with the arrival; a 4 px progress bar filled in `--color-live`; "Ausstieg wählen" (secondary)
+and "Aussteigen" (primary); "Check-in verwerfen" as a small text link. The live color stays on the
+status, the progress and nothing else.
+
+## Error screen
+
+If the app itself crashes: a calm full page on `--color-bg`, vertically centered: title (1.5rem
+semibold), a muted sentence that the trips are safe on this device, "Neu laden" (primary) and
+"Fahrten exportieren" (secondary) full width, and the error message folded away under "Details".
+
+### Welcome (first start)
+
+Three full-screen pages in `--color-bg`, text at the bottom within thumb reach: what the app does (the six
+mode dots as the only picture), that data stays on the device, when location is asked. A step counter
+("1 von 3"), primary "Weiter", ghost "Überspringen". Only shown while nothing is saved and `welcomedAt` is
+empty, never to people who already have trips.
+
+### Personal bests (profile)
+
+A card list between badges and first times: the record's name left in 600, the figure right
+(tabular, 1.125rem), the trip and date below in muted text on one line. Rows that belong to a trip are
+buttons and open it. No trophies, no colors: the figure is the reward.
+
+### Ride calendar (passport)
+
+The year as twelve month calendars (3 a row on the phone, 4 from 600 px), Monday first, 2 px gaps, 2 px
+radius. A day is `--color-surface-2` when empty, then 30 % / 60 % / 100 % `--color-text` for 1 / 2 / 3+
+trips. No color scale: the rhythm is the picture. Caption: "31 Fahrtage im Jahr 2026".
+
+### Live dot (start map)
+
+While checked in, the start map shows where the vehicle is about now: a 6 px dot in `--color-live` with
+a 2.5 px `--color-surface` ring, above the trip lines. It moves every 10 s along the track by the
+timetable (waits at stops). Under it the booked part of the ride (boarding stop to exit) as a 2.5 px
+line in `--color-live` at 55 % opacity. On check-in (and when the exit changes) the map turns to that
+part once. The live color is right here: it is the live state.
+
+### CSV import
+
+A full-screen dialog over the settings (own top layer), built from the add-trip panel's parts: intro
+with an example in `--font-mono` (scrolls sideways, never wraps), a preview card of the first five rows,
+a muted hint about what happens, one primary button. Progress and the result are plain sentences.
+
+### Map labels: where a name goes
+
+Label sizes are in pixels (MapLibre has no rem), multiplied by the user's text size (`textScale()`:
+root font size / 16, between 1 and 2), so a larger system text size enlarges map names too.
+
+Beside its dot, best first: diagonally above, then diagonally below, towards the middle of the frame;
+then straight inwards, above, below, outwards. Diagonal first, because a route leaving a dot sideways
+(or up/down) would otherwise run under the name's halo and look cut off. In the outer quarter of the
+frame only the inward places are allowed: rather no label than half a label.

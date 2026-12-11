@@ -1,14 +1,17 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import maplibregl, { type Map as MapLibreMap, type MapGeoJSONFeature, type PaddingOptions } from 'maplibre-gl'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import type { Map as MapLibreMap, PaddingOptions } from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { useI18n } from '../../i18n/context'
-import { tripPoints } from '../../lib/tripGeometry'
+import { mapSummary, summaryText } from '../../lib/mapSummary'
+import { framingPoints } from '../../lib/tripGeometry'
 import { useSettings } from '../../settings/context'
 import type { Station, Trip } from '../../types/transit'
 import { Icon } from '../Icon/Icon'
-import { fitPoints, globeView } from './camera'
+import { globeView } from './camera'
 import { createMapStyle, LABEL_LAYERS, labelText } from './mapStyle'
-import { addTripLayers, LINE_LAYERS, setFocus, setTripData, STOP_LAYERS } from './tripLayers'
+import { createTripMap } from './createTripMap'
+import { addTripLayers, setFocus, setTripData, type LonSpan } from './tripLayers'
+import { useTripCamera } from './useTripCamera'
 import { useAttribution } from './useAttribution'
 import './TripMap.css'
 
@@ -33,17 +36,16 @@ interface TripMapProps {
   zoomButtons?: boolean
   onSelectTrip?: (tripId: number) => void
   onSelectStop?: (pick: StopPick) => void
+  /** The map once its style is loaded (and again after a theme change), for overlays like the replay. */
+  onMap?: (map: MapLibreMap) => void
 }
 
-/** Tap tolerance in px, finger-sized. */
-const HIT = 12
-
 /**
- * The one map of takt: MapLibre in the globe projection, from the whole Earth down to street level,
+ * The one map of Transitly: MapLibre in the globe projection, from the whole Earth down to street level,
  * in the "Stein" style. Works offline for the routes (tiles fail gracefully). See docs/DESIGN.md → Map.
  */
 export function TripMap(props: TripMapProps) {
-  const { trips, stations, focusTripId = null, flyTo, padding, cooperative, zoomButtons, onSelectTrip, onSelectStop } = props
+  const { trips, stations, focusTripId = null, flyTo, padding, cooperative, zoomButtons, onSelectTrip, onSelectStop, onMap } = props
   const { t, locale } = useI18n()
   const { theme } = useSettings()
   const containerRef = useRef<HTMLDivElement>(null)
@@ -55,45 +57,21 @@ export function TripMap(props: TripMapProps) {
     handlers.current = { onSelectTrip, onSelectStop }
   }, [onSelectTrip, onSelectStop])
 
-  const allPoints = useMemo(() => trips.flatMap((trip) => tripPoints(trip, stations)), [trips, stations])
+  const allPoints = useMemo(() => trips.flatMap((trip) => framingPoints(trip, stations)), [trips, stations])
   const focusTrip = trips.find((trip) => trip.id === focusTripId)
-  const focusPoints = useMemo(() => (focusTrip ? tripPoints(focusTrip, stations) : []), [focusTrip, stations])
+  const focusPoints = useMemo(() => (focusTrip ? framingPoints(focusTrip, stations) : []), [focusTrip, stations])
 
   // Create the map once, looking at the globe.
   useEffect(() => {
     if (!containerRef.current) return
-    const map = new maplibregl.Map({
+    const map = createTripMap({
       container: containerRef.current,
       style: createMapStyle(locale, theme),
-      ...globeView(focusPoints.length ? focusPoints : allPoints),
-      attributionControl: false,
-      cooperativeGestures: cooperative,
-      dragRotate: false,
-      pitchWithRotate: false,
-      touchPitch: false,
-      locale: {
-        'CooperativeGesturesHandler.MobileHelpText': t('map.twoFingers'),
-        'CooperativeGesturesHandler.WindowsHelpText': t('map.ctrlScroll'),
-        'CooperativeGesturesHandler.MacHelpText': t('map.cmdScroll'),
-      },
-    })
-    map.touchZoomRotate.disableRotation()
-    // Tile requests fail while offline — expected, so don't flood the console. Log everything else.
-    map.on('error', (e) => {
-      if (navigator.onLine) console.warn('Map error', e.error)
-    })
-    // Offline-first: our layers go in as soon as the style is parsed, not after the tiles ('load').
-    map.on('style.load', () => setStyleVersion((v) => v + 1))
-    map.on('click', (e) => {
-      const box: [[number, number], [number, number]] = [
-        [e.point.x - HIT, e.point.y - HIT],
-        [e.point.x + HIT, e.point.y + HIT],
-      ]
-      const { onSelectTrip: selectTrip, onSelectStop: selectStop } = handlers.current
-      const stop = selectStop && first(map.queryRenderedFeatures(box, { layers: STOP_LAYERS }))
-      if (stop && selectStop) return selectStop(stop.properties as StopPick)
-      const line = selectTrip && first(map.queryRenderedFeatures(box, { layers: LINE_LAYERS }))
-      if (line && selectTrip) selectTrip(line.properties.tripId as number)
+      view: globeView(focusPoints.length ? focusPoints : allPoints),
+      cooperative,
+      help: { mobile: t('map.twoFingers'), windows: t('map.ctrlScroll'), mac: t('map.cmdScroll'), title: t('map.label') },
+      onStyleLoad: () => setStyleVersion((v) => v + 1),
+      handlers,
     })
     mapRef.current = map
     if (import.meta.env.DEV) (window as unknown as { __taktMap?: MapLibreMap }).__taktMap = map
@@ -117,19 +95,29 @@ export function TripMap(props: TripMapProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [theme])
 
+  // Labels turn towards the middle of what the camera frames (see setLabelSides).
+  const spanRef = useRef<LonSpan>({ west: -180, east: 180 })
+
   // Trip layers after every style load; data updates in place.
   const layersVersion = useRef(0)
   useEffect(() => {
     const map = mapRef.current
     if (!map || !styleVersion) return
+    // The detail draws only its trip: sending every other full track (hidden there anyway) to the
+    // map's worker took over a second with hundreds of trips.
+    const drawn = focusTripId == null ? trips : trips.filter((trip) => trip.id === focusTripId)
     if (layersVersion.current !== styleVersion) {
       layersVersion.current = styleVersion
-      addTripLayers(map, trips, stations, styledTheme.current)
+      addTripLayers(map, drawn, stations, styledTheme.current, spanRef.current)
     } else {
-      setTripData(map, trips, stations)
+      setTripData(map, drawn, stations)
     }
     setFocus(map, focusTripId)
   }, [styleVersion, trips, stations, focusTripId])
+
+  useEffect(() => {
+    if (mapRef.current && styleVersion) onMap?.(mapRef.current)
+  }, [styleVersion, onMap])
 
   // Label language follows the UI language.
   useEffect(() => {
@@ -138,35 +126,15 @@ export function TripMap(props: TripMapProps) {
     for (const id of LABEL_LAYERS) map.setLayoutProperty(id, 'text-field', labelText(locale))
   }, [styleVersion, locale])
 
-  // Camera: the focused trip, or (overview) all trips, zooming in from the globe on first show.
-  const framedFor = useRef<string | null>(null)
-  useEffect(() => {
-    const map = mapRef.current
-    if (!map || !styleVersion) return
-    const key = focusTripId == null ? `all:${allPoints.length > 0}` : `trip:${focusTripId}`
-    if (framedFor.current === key) return
-    const first = framedFor.current === null
-    framedFor.current = key
-    if (focusTripId != null) fitPoints(map, focusPoints, padding, { maxZoom: 15, animate: !first })
-    else fitPoints(map, allPoints, padding, { maxZoom: 6.5, animate: true })
-    // Padding is applied with the next framing, not on its own.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [styleVersion, focusTripId, focusPoints, allPoints])
-
-  // Fly to a trip on request (overview).
-  const flownTo = useRef<number | null>(null)
-  useEffect(() => {
-    const map = mapRef.current
-    const trip = trips.find((tr) => tr.id === flyTo?.tripId)
-    if (!map || !styleVersion || !trip || !flyTo || flownTo.current === flyTo.nonce) return
-    flownTo.current = flyTo.nonce
-    fitPoints(map, tripPoints(trip, stations), padding, { maxZoom: 12, animate: true })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [styleVersion, flyTo, trips, stations])
+  const descId = useId()
+  useTripCamera(mapRef, styleVersion, spanRef, { trips, stations, focusTripId, focusPoints, allPoints, flyTo, padding })
 
   return (
     <div className="trip-map">
-      <div ref={containerRef} className="trip-map__canvas" />
+      <div ref={containerRef} className="trip-map__canvas" role="region" aria-label={t('map.label')} aria-describedby={descId} />
+      <p id={descId} className="sr-only">
+        {summaryText(t, mapSummary(trips, stations, focusTripId))}
+      </p>
       {zoomButtons && (
         <div className="trip-map__zoom" style={{ top: padding.top }}>
           <button type="button" className="icon-btn trip-map__zoom-button" onClick={() => mapRef.current?.zoomIn()} aria-label={t('map.zoomIn')} title={t('map.zoomIn')}>
@@ -179,8 +147,4 @@ export function TripMap(props: TripMapProps) {
       )}
     </div>
   )
-}
-
-function first(features: MapGeoJSONFeature[]): MapGeoJSONFeature | undefined {
-  return features[0]
 }

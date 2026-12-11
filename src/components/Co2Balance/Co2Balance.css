@@ -1,0 +1,64 @@
+.co2-balance {
+  padding: var(--space-4) var(--space-5) var(--space-5);
+}
+
+.co2-balance__rows {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.co2-balance__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2);
+  align-items: baseline;
+}
+
+.co2-balance__label {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.co2-balance__kg {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.co2-balance__row--car .co2-balance__label,
+.co2-balance__row--car .co2-balance__kg {
+  color: var(--color-text-muted);
+}
+
+.co2-balance__track {
+  grid-column: 1 / -1;
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-2);
+}
+
+.co2-balance__track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-text);
+}
+
+.co2-balance__row--car .co2-balance__track span {
+  background: var(--color-text-muted);
+}
+
+.co2-balance__saved {
+  margin: var(--space-5) 0 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.co2-balance__note {
+  margin: var(--space-1) 0 0;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}

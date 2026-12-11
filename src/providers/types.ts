@@ -2,13 +2,14 @@ import type { MotisItinerary } from '../api/transitous'
 import type { GeometrySource, LonLat, TransportMode } from '../types/transit'
 
 /**
- * takt separates three steps, each with its own sources and fallbacks:
+ * Transitly separates three steps, each with its own sources and fallbacks:
  * finding a stop, finding the timetable, drawing the route. New sources plug in here.
  */
 
 // --- Stops ---------------------------------------------------------------------------------
 
-export type StopSource = 'transitous' | 'osm'
+/** 'local': a station from the user's own trips (see stops/localStops.ts). */
+export type StopSource = 'transitous' | 'osm' | 'local'
 
 /** Big stations first, then other stations/terminals, then simple stops. */
 export type StopKind = 'major' | 'station' | 'stop'
@@ -31,6 +32,8 @@ export interface StopCandidate {
   transitousId?: string
   /** 0–1: how well the source ranked it for the query. */
   relevance: number
+  /** What serves this stop, when the source knows (Transitous does). */
+  modes?: TransportMode[]
 }
 
 export interface StopSearchContext {

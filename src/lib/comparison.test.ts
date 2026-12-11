@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { co2SavedKg } from './co2'
+import { co2CarKg, co2EmittedKg, co2SavedKg } from './co2'
 import { compareDistance } from './comparison'
 import { nextKmGoal } from './milestones'
 
@@ -41,7 +41,12 @@ describe('nextKmGoal', () => {
 
 describe('co2SavedKg', () => {
   it('compares against an average car and never goes negative', () => {
-    expect(co2SavedKg('train', 100)).toBeCloseTo(14)
+    // UBA 2024: car 164 g, long-distance train 26 g, regional train 44 g per passenger-km.
+    expect(co2SavedKg('train', 100)).toBeCloseTo(13.8)
+    expect(co2SavedKg('train', 20)).toBeCloseTo(2.4)
+    expect(co2EmittedKg('bus', 10)).toBeCloseTo(0.9)
+    expect(co2EmittedKg('bus', 200)).toBeCloseTo(6)
+    expect(co2CarKg(100)).toBeCloseTo(16.4)
     expect(co2SavedKg('ferry', -5)).toBe(0)
   })
 })

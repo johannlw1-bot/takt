@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import type { StopCandidate } from '../../providers/types'
 import { useI18n } from '../../i18n/context'
+import { guessMode } from '../../lib/guessMode'
 import { buildManualTrip } from '../../lib/manualTrip'
 import type { Station, TransportMode, Trip } from '../../types/transit'
 import { ModePicker } from '../ModePicker/ModePicker'
@@ -18,7 +19,9 @@ export function ManualTripForm({ initial, onSave, busy }: ManualTripFormProps) {
   const { t } = useI18n()
   const [from, setFrom] = useState(initial.from)
   const [to, setTo] = useState(initial.to)
-  const [mode, setMode] = useState<TransportMode>('train')
+  // Guessed from the stops (two bus stops: bus) until you pick one yourself.
+  const [picked, setPicked] = useState<TransportMode | null>(null)
+  const mode = picked ?? (from && to ? guessMode(from, to) : 'train')
   const [date, setDate] = useState(initial.date)
   // The searched time goes where it was meant: departure, or arrival for "Ankunft um".
   const [departureTime, setDepartureTime] = useState(initial.arriveBy ? '' : initial.time)
@@ -37,7 +40,7 @@ export function ManualTripForm({ initial, onSave, busy }: ManualTripFormProps) {
     <form className="add-trip__form" onSubmit={submit}>
       <StationSearch label={t('add.from')} value={from} onChange={setFrom} />
       <StationSearch label={t('add.to')} value={to} onChange={setTo} />
-      <ModePicker value={mode} onChange={setMode} />
+      <ModePicker value={mode} onChange={setPicked} />
       <label className="field">
         <span className="field-label">{t('add.date')}</span>
         <input className="field-input" type="date" required value={date} onChange={(e) => setDate(e.target.value)} />

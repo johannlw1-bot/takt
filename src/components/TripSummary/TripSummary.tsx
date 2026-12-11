@@ -1,7 +1,7 @@
 import { useI18n } from '../../i18n/context'
-import { co2SavedKg } from '../../lib/co2'
 import { formatCo2, formatDistance, formatMinutes, lineLabel, localDateLong, localTime, shortStationName } from '../../lib/format'
-import { legKm } from '../../lib/stats'
+import { operatorName } from '../../lib/operators'
+import { tripFigures } from '../../lib/tripFigures'
 import { useSettings } from '../../settings/context'
 import type { Station, Trip } from '../../types/transit'
 import { LinePlate } from '../LinePlate/LinePlate'
@@ -22,10 +22,8 @@ export function TripSummary({ trip, stations }: TripSummaryProps) {
   // Date and both times in the time zone of where the trip starts.
   const tz = origin?.tz
   const times = [localTime(trip.departure, tz), trip.arrival && localTime(trip.arrival, tz)].filter(Boolean).join(' – ')
-  const km = trip.legs.reduce((sum, leg) => sum + legKm(leg, trip, stations), 0)
-  const co2 = trip.legs.reduce((sum, leg) => sum + co2SavedKg(leg.mode, legKm(leg, trip, stations)), 0)
-  const minutes = trip.arrival ? (Date.parse(trip.arrival) - Date.parse(trip.departure)) / 60_000 : 0
-  const operators = [...new Set(trip.legs.map((l) => l.operator).filter(Boolean))].join(' · ')
+  const { km, co2Kg: co2, minutes } = tripFigures(trip, stations)
+  const operators = [...new Set(trip.legs.flatMap((l) => (l.operator ? [operatorName(l.operator)] : [])))].join(' · ')
 
   return (
     <div className="trip-summary">
@@ -41,6 +39,7 @@ export function TripSummary({ trip, stations }: TripSummaryProps) {
       <p className="trip-summary__when">
         {localDateLong(trip.departure, locale, tz)} · {times}
       </p>
+      {trip.note && <p className="trip-summary__note">{trip.note}</p>}
       <StatsRow
         items={[
           { label: t('detail.distance'), value: formatDistance(km, units, locale) },

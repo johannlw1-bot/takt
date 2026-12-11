@@ -1,7 +1,7 @@
 import type { Station, Trip } from '../types/transit'
 
 /**
- * When this person started using takt: the first app start. Installations from before the
+ * When this person started using Transitly: the first app start. Installations from before the
  * setting existed use their oldest saved trip (by createdAt) if that is earlier than now.
  */
 export function initialMemberSince(trips: Pick<Trip, 'createdAt' | 'source'>[], now: Date): string {

@@ -1,7 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0B1020"/>
-  <circle cx="32" cy="32" r="20" fill="#151B2E" stroke="#8A93A8" stroke-opacity=".4" stroke-width="1.5"/>
-  <path d="M16 38 C 26 22, 38 44, 48 26" fill="none" stroke="#FFC93C" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="16" cy="38" r="3.5" fill="#F2F4F8"/>
-  <circle cx="48" cy="26" r="3.5" fill="#F2F4F8"/>
+  <!-- Transitly, in the "Stein" palette: one route line with its start and end stop. -->
+  <rect width="64" height="64" rx="14" fill="#F3F2EF"/>
+  <path d="M17 42 C 27 22, 37 46, 47 24" fill="none" stroke="#1B1B19" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="17" cy="42" r="5" fill="#1B1B19"/>
+  <circle cx="17" cy="42" r="2.2" fill="#FFFFFF"/>
+  <circle cx="47" cy="24" r="5" fill="#1B1B19"/>
+  <circle cx="47" cy="24" r="2.2" fill="#FFFFFF"/>
 </svg>

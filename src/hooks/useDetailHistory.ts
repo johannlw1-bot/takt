@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 
 interface DetailState {
+  /** Marks history entries of this app (key from its former name, "takt"). */
   takt: 'detail'
   tripId: number
 }

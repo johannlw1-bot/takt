@@ -7,6 +7,8 @@ export interface SettingsValue {
   updateSettings: (patch: Partial<Settings>) => void
   /** The resolved light/dark theme (appearance 'system' follows the device). */
   theme: Theme
+  /** false until the stored settings are read (defaults stand in until then). */
+  loaded: boolean
 }
 
 export const SettingsContext = createContext<SettingsValue | null>(null)

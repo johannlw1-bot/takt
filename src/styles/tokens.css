@@ -14,7 +14,7 @@
   --color-surface-2: #e9e7e2;
   --color-border: #e6e4df;
   --color-text: #1b1b19;
-  --color-text-muted: #6e6c66;
+  --color-text-muted: #6a6862;
   /* Text on a surface filled with --color-text (primary button, active tab). */
   --color-on-text: #ffffff;
 
@@ -49,6 +49,8 @@
 
   /* Typography */
   --font-ui: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Only for file formats shown as text (the CSV example); the system's own monospace. */
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   /* Spacing */
   --space-1: 4px;
@@ -112,6 +114,22 @@
   --shadow-float: 0 6px 24px rgb(0 0 0 / 0.4), 0 1px 3px rgb(0 0 0 / 0.3);
   --badge-shadow: 0 3px 6px rgb(0 0 0 / 0.5);
   --backdrop: rgb(0 0 0 / 0.55);
+}
+
+/* "Increase contrast" in the system settings: secondary text, hairlines and map names get much
+   stronger (muted text 7:1 or more on every surface). */
+@media (prefers-contrast: more) {
+  [data-theme='light'] {
+    --color-text-muted: #4a4945;
+    --color-border: #8a8882;
+    --map-label: #4a4945;
+  }
+
+  [data-theme='dark'] {
+    --color-text-muted: #c4c2bb;
+    --color-border: #6a6862;
+    --map-label: #c4c2bb;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

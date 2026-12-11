@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatMinutes, lineLabel, localDateTimeShort, shortStationName, monthYear, dayMonthYear } from './format'
+import { dayMonthYear, duration, formatMinutes, lineLabel, localDateTimeShort, monthYear, shortStationName } from './format'
 
 const units = { hours: 'h', minutes: 'min' }
 
@@ -46,5 +46,21 @@ describe('month and day labels', () => {
     expect(monthYear('2026-12-08T10:00:00Z', 'en')).toBe('December 2026')
     expect(dayMonthYear('2026-03-14T07:00:00Z', 'de', 'Europe/Vienna')).toBe('14. März 2026')
     expect(dayMonthYear('2026-03-14T07:00:00Z', 'en', 'Europe/Vienna')).toBe('March 14, 2026')
+  })
+})
+
+describe('board duration', () => {
+  it('reads "4h17" from an hour on, minutes below', () => {
+    expect(duration('2026-12-11T05:00:00Z', '2026-12-11T09:17:00Z')).toBe('4h17')
+    expect(duration('2026-12-11T05:00:00Z', '2026-12-11T05:27:00Z')).toBe('27 min')
+    expect(duration('2026-12-11T05:00:00Z', '2026-12-11T06:00:00Z')).toBe('1h00')
+  })
+})
+
+describe('Austrian dates', () => {
+  it('names January "Jänner" in German, keeps "6.183" for numbers', async () => {
+    const { formatNumber } = await import('./format')
+    expect(monthYear('2026-01-15T10:00:00Z', 'de', 'Europe/Vienna')).toBe('Jänner 2026')
+    expect(formatNumber(6183, 'de')).toBe('6.183')
   })
 })

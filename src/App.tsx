@@ -1,18 +1,24 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { lazy, Suspense, useMemo, useState } from 'react'
-import { AddTripPanel, type AddMode } from './components/AddTrip/AddTripPanel'
+import type { Map as MapLibreMap } from 'maplibre-gl'
 import { BadgeToast } from './components/BadgeToast/BadgeToast'
+import { LiveDot } from './components/LiveRide/LiveDot'
 import { Passport } from './components/Passport/Passport'
 import { ProfilePage } from './components/ProfilePage/ProfilePage'
 import { SettingsSheet } from './components/SettingsSheet/SettingsSheet'
 import { TabBar, type Tab } from './components/TabBar/TabBar'
 import { TripDetail } from './components/TripDetail/TripDetail'
 import { TripsHome } from './components/TripsHome/TripsHome'
+import { Welcome } from './components/Welcome/Welcome'
 import { demoStations, demoTrips } from './data/demoTrips'
 import { db, deleteTrip } from './db/db'
+import { useAddFlow } from './hooks/useAddFlow'
 import { useBadgeNotice } from './hooks/useBadgeNotice'
 import { useDetailHistory } from './hooks/useDetailHistory'
 import { useI18n } from './i18n/context'
+import { buzz, HAPTICS } from './lib/haptics'
+import { tripStops } from './lib/returnTrip'
+import { useLab } from './settings/lab'
 
 // MapLibre is big: the page shows right away, the map follows.
 const TripMap = lazy(() => import('./components/TripMap/TripMap').then((m) => ({ default: m.TripMap })))
@@ -22,10 +28,10 @@ const CARD_PADDING = { top: 40, bottom: 40, left: 40, right: 40 }
 
 function App() {
   const { t } = useI18n()
-  const [adding, setAdding] = useState<AddMode | null>(null)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [focus, setFocus] = useState<{ tripId: number; nonce: number } | null>(null)
   const [tab, setTab] = useState<Tab>('trips')
+  const [homeMap, setHomeMap] = useState<MapLibreMap | null>(null)
   const detail = useDetailHistory()
   const badgeNotice = useBadgeNotice()
 
@@ -46,6 +52,24 @@ function App() {
     detail.open(tripId)
   }
   const openSettings = () => setSettingsOpen(true)
+  const haptics = useLab('haptics')
+  // A stop's "all trips": the start screen's list opens searching for it.
+  const [search, setSearch] = useState<{ query: string; nonce: number }>()
+  const checkedIn = () => {
+    if (haptics) buzz(HAPTICS.checkIn)
+    detail.close()
+    setTab('trips')
+  }
+  const saved = (id: number) => {
+    if (haptics) buzz(HAPTICS.saved)
+    add.close()
+    detail.close()
+    // Back on the start screen (also when added from the passport), turn to the new trip.
+    setTab('trips')
+    setFocus({ tripId: id, nonce: Date.now() })
+    void badgeNotice.checkSaved(id)
+  }
+  const add = useAddFlow({ onSaved: saved, onCheckedIn: checkedIn })
 
   return (
     <main className={`app${detailTrip ? ' app--detail' : ''}`}>
@@ -54,14 +78,18 @@ function App() {
           trips={trips ?? []}
           stations={stationsById}
           isDemo={isDemo}
+          search={search}
           visible={tab === 'trips' && !detailTrip}
           onOpenTrip={openTrip}
-          onRideNow={() => setAdding('now')}
-          onLogPast={() => setAdding('past')}
+          onRideNow={add.checkIn}
+          onRideSaved={saved}
+          onLogPast={() => add.logPast()}
+          onLogAgain={(trip) => add.logPast(tripStops(trip, stationsById))}
           onOpenSettings={openSettings}
           map={
             <Suspense fallback={null}>
-              <TripMap trips={trips ?? []} stations={stationsById} flyTo={focus} padding={CARD_PADDING} cooperative onSelectTrip={openTrip} />
+              <TripMap trips={trips ?? []} stations={stationsById} flyTo={focus} padding={CARD_PADDING} cooperative onSelectTrip={openTrip} onMap={setHomeMap} />
+              <LiveDot map={homeMap} />
             </Suspense>
           }
         />
@@ -71,12 +99,12 @@ function App() {
             stations={savedStations ?? []}
             visible={!detailTrip}
             onOpenTrip={openTrip}
-            onAddTrip={() => setAdding('past')}
+            onAddTrip={() => add.logPast()}
             onOpenSettings={openSettings}
           />
         )}
         {tab === 'profile' && (
-          <ProfilePage trips={savedTrips} stations={savedStationsById} visible={!detailTrip} onOpenSettings={openSettings} />
+          <ProfilePage trips={savedTrips} stations={savedStationsById} visible={!detailTrip} onOpenSettings={openSettings} onOpenTrip={openTrip} />
         )}
         {detailTrip?.id != null && trips && (
           <TripDetail
@@ -93,6 +121,12 @@ function App() {
                     void deleteTrip(detailTrip.id!)
                   }
             }
+            onLogAgain={detailTrip.source === 'demo' ? undefined : (back) => add.logPast(tripStops(detailTrip, stationsById, back))}
+            onSearchStop={(query) => {
+              detail.close()
+              setTab('trips')
+              setSearch({ query, nonce: Date.now() })
+            }}
           />
         )}
       </div>
@@ -107,20 +141,8 @@ function App() {
           }}
         />
       )}
-      {adding && (
-        <AddTripPanel
-          mode={adding}
-          onClose={() => setAdding(null)}
-          onSaved={(id) => {
-            setAdding(null)
-            detail.close()
-            // Back on the start screen (also when added from the passport), turn to the new trip.
-            setTab('trips')
-            setFocus({ tripId: id, nonce: Date.now() })
-            void badgeNotice.checkSaved(id)
-          }}
-        />
-      )}
+      {add.panels}
+      <Welcome firstRun={isDemo} />
       {settingsOpen && <SettingsSheet onClose={() => setSettingsOpen(false)} onDataCleared={() => setSettingsOpen(false)} />}
     </main>
   )

@@ -1,6 +1,6 @@
-# takt — project rules
+# Transitly — project rules
 
-takt is a mobile-first PWA to log public transport trips worldwide (train, bus, tram, metro, ferry,
+Transitly (formerly "takt") is a mobile-first PWA to log public transport trips worldwide (train, bus, tram, metro, ferry,
 cable car) and show them on a map that zooms from the globe down to the street. Think Flighty, but for the ground.
 
 ## Stack

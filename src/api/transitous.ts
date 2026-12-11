@@ -17,6 +17,9 @@ export interface MotisPlace {
   tz?: string
   arrival?: string
   departure?: string
+  scheduledArrival?: string
+  scheduledDeparture?: string
+  cancelled?: boolean
 }
 
 export interface MotisLeg {
@@ -116,4 +119,31 @@ export function planTrip({ fromId, toId, time, pageCursor, maxTransfers, searchW
 export function placeParam(place: { id: string; lat: number; lon: number; transitousId?: string }): string {
   if (place.transitousId) return place.transitousId
   return place.id.startsWith('osm:') ? `${place.lat.toFixed(6)},${place.lon.toFixed(6)}` : place.id
+}
+
+/** One departure on a stop's board (MOTIS stoptimes). */
+export interface MotisStopTime {
+  place: MotisPlace
+  mode: string
+  realTime: boolean
+  headsign?: string
+  tripTo?: MotisPlace
+  agencyName?: string
+  tripId: string
+  routeShortName?: string
+  tripShortName?: string
+  displayName?: string
+  cancelled?: boolean
+  tripCancelled?: boolean
+}
+
+/** Departures at a stop from `time` on (`n` of them). Not cached for long: boards change. */
+export function stopTimes(stopId: string, time: string, n: number, signal?: AbortSignal) {
+  const params = new URLSearchParams({ stopId, time, n: String(n) })
+  return cachedGet<{ stopTimes: MotisStopTime[] }>(`${BASE}/v5/stoptimes?${params}`, signal)
+}
+
+/** A trip's whole course (one leg with every stop and the geometry). */
+export function tripCourse(tripId: string, signal?: AbortSignal) {
+  return cachedGet<MotisItinerary>(`${BASE}/v5/trip?${new URLSearchParams({ tripId })}`, signal)
 }

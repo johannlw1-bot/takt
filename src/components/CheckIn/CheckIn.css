@@ -1,0 +1,100 @@
+.check-in__hint,
+.check-in__note {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.check-in__note {
+  padding: var(--space-3) 0;
+}
+
+.check-in__list {
+  display: grid;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.check-in__list li + li {
+  border-top: 1px solid var(--color-border);
+}
+
+/* A tappable row: time, then the main text; the whole row is the button (≥ 48 px). */
+.check-in__row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  align-items: center;
+  width: 100%;
+  min-height: 52px;
+  padding: var(--space-2) 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.check-in__row:disabled {
+  cursor: default;
+}
+
+.check-in__row--quiet {
+  color: var(--color-text-muted);
+}
+
+.check-in__time {
+  display: grid;
+  min-width: 3.2em;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A changed time: the plan struck through above, the new time below, both in text colors. */
+.check-in__departure .check-in__time:has(.check-in__realtime) {
+  font-weight: 400;
+  text-decoration: line-through;
+}
+
+.check-in__realtime {
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.check-in__main {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.check-in__headsign {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.check-in__side {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.check-in__other {
+  margin-top: var(--space-6);
+}
+
+/* Nearby stops: name, distance at the right. */
+.check-in__row--stop {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.check-in__row--chosen .check-in__main {
+  font-weight: 700;
+}

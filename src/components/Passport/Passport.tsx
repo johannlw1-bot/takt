@@ -1,20 +1,27 @@
 import { lazy, Suspense, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useCategoryHistory } from '../../hooks/useCategoryHistory'
 import { useI18n } from '../../i18n/context'
-import { dayMonthYear } from '../../lib/format'
-import { firstTripStart } from '../../lib/memberSince'
+import { usePeriodCaption } from '../../hooks/usePeriodCaption'
+import { dayArcs } from '../../lib/dayClock'
+import { klimaTicketBalance } from '../../lib/klimaTicket'
+import { useSettings } from '../../settings/context'
 import { computeStats, filterByPeriod, realTrips, tripYears, type Period } from '../../lib/stats'
 import type { Station, Trip } from '../../types/transit'
 import { CategoryDetail } from '../CategoryDetail/CategoryDetail'
 import { Icon } from '../Icon/Icon'
 import { MapCard } from '../MapCard/MapCard'
 import { ModeBreakdown } from '../ModeBreakdown/ModeBreakdown'
+import { Co2Balance } from '../Co2Balance/Co2Balance'
+import { KlimaTicketCard } from '../KlimaTicketCard/KlimaTicketCard'
+import { DayClock } from '../DayClock/DayClock'
 import { Page, PageHeader, PageSection as PassportSection } from '../Page/Page'
 import { PassportEmpty } from '../PassportEmpty/PassportEmpty'
 import { PassportHero } from '../PassportHero/PassportHero'
 import { PassportHighlights } from '../PassportHighlights/PassportHighlights'
 import { PeriodFilter } from '../PeriodFilter/PeriodFilter'
 import { TopLines } from '../TopLines/TopLines'
+import { WrappedButton } from '../Wrapped/WrappedButton'
+import { RideCalendar } from '../RideCalendar/RideCalendar'
 import { WeekdayChart } from '../WeekdayChart/WeekdayChart'
 import './Passport.css'
 
@@ -36,7 +43,7 @@ interface PassportProps {
 
 /** Statistics page: all real trips of a period, as a travel passport. */
 export function Passport({ trips, stations, visible, onOpenTrip, onAddTrip, onOpenSettings }: PassportProps) {
-  const { t, locale } = useI18n()
+  const { t } = useI18n()
   const category = useCategoryHistory()
   const [chosenPeriod, setPeriod] = useState<Period>('all')
   const pageRef = useRef<HTMLDivElement>(null)
@@ -49,10 +56,15 @@ export function Passport({ trips, stations, visible, onOpenTrip, onAddTrip, onOp
   const period = chosenPeriod !== 'all' && !years.includes(chosenPeriod) ? 'all' : chosenPeriod
   const periodTrips = useMemo(() => filterByPeriod(real, stationsById, period), [real, stationsById, period])
   const stats = useMemo(() => computeStats(periodTrips, stationsById), [periodTrips, stationsById])
+  const arcs = useMemo(() => dayArcs(stats.rides, stationsById), [stats, stationsById])
+  // The KlimaTicket has its own validity, so it ignores the period filter.
+  const ticket = useSettings().settings.klimaTicket
+  const klima = useMemo(
+    () => (ticket && ticket.priceEur > 0 ? { ticket, balance: klimaTicketBalance(real, stationsById, ticket) } : null),
+    [ticket, real, stationsById],
+  )
   const periodLabel = period === 'all' ? t('passport.allTime') : String(period)
-  // "Gesamt" names its real span; the share view will use the same label.
-  const start = firstTripStart(real, stationsById)
-  const sinceLabel = start ? t('passport.since').replace('{date}', dayMonthYear(start.iso, locale, start.tz)) : undefined
+  const caption = usePeriodCaption(real, stationsById, period)
 
   // The category page starts at the top; back on the overview, the old position returns.
   useLayoutEffect(() => {
@@ -90,11 +102,20 @@ export function Passport({ trips, stations, visible, onOpenTrip, onAddTrip, onOp
           />
         ) : (
           <>
-            <PeriodFilter years={years} value={period} onChange={setPeriod} caption={period === 'all' ? sinceLabel : undefined} />
+            <PeriodFilter years={years} value={period} onChange={setPeriod} caption={caption} />
             <PassportHero summary={stats.summary} />
+            {years.length > 0 && <WrappedButton trips={real} stations={stationsById} year={period === 'all' ? years[0] : period} />}
             <PassportSection title={t('passport.categories')}>
               <ModeBreakdown categories={stats.categories} onSelect={openCategory} />
             </PassportSection>
+            <PassportSection title={t('co2.title')}>
+              <Co2Balance emittedKg={stats.summary.co2EmittedKg} carKg={stats.summary.co2CarKg} />
+            </PassportSection>
+            {klima && (
+              <PassportSection title={t('klima.card')}>
+                <KlimaTicketCard ticket={klima.ticket} balance={klima.balance} />
+              </PassportSection>
+            )}
             <PassportSection title={t('passport.highlights')}>
               <PassportHighlights stats={stats} stations={stationsById} onOpenTrip={onOpenTrip} />
             </PassportSection>
@@ -103,8 +124,14 @@ export function Passport({ trips, stations, visible, onOpenTrip, onAddTrip, onOp
                 <TopLines lines={stats.topLines} />
               </PassportSection>
             )}
+            <PassportSection title={t('dayClock.title')}>
+              <DayClock arcs={arcs} />
+            </PassportSection>
             <PassportSection title={t('passport.weekdays')}>
-              <WeekdayChart counts={stats.weekdays} />
+              <WeekdayChart counts={stats.weekdays} trips={periodTrips} stations={stationsById} onOpenTrip={onOpenTrip} />
+            </PassportSection>
+            <PassportSection title={t('calendar.title')}>
+              <RideCalendar trips={real} stations={stationsById} year={period === 'all' ? years[0] : period} onOpenTrip={onOpenTrip} />
             </PassportSection>
             <PassportSection title={t('passport.map')}>
               <Suspense fallback={<div className="passport__map-placeholder" />}>

@@ -1,13 +1,16 @@
 import { useState } from 'react'
 import { saveTrip } from '../../db/db'
+import { keepData } from '../../lib/persist'
 import { useConnections } from '../../hooks/useConnections'
 import { useI18n } from '../../i18n/context'
 import { enrichTrip } from '../../lib/enrich'
 import { itineraryToTrip } from '../../lib/itinerary'
 import { resolveTripShapes } from '../../providers/shapes/resolveShape'
 import { nowLocal, zonedToUtcIso } from '../../lib/timezone'
+import type { StopCandidate } from '../../providers/types'
 import type { Station, Trip } from '../../types/transit'
 import { TransitousAttribution } from '../Attribution/TransitousAttribution'
+import { useDuplicateGuard } from '../DuplicateGuard/useDuplicateGuard'
 import { Icon } from '../Icon/Icon'
 import { ManualTripForm } from '../ManualTripForm/ManualTripForm'
 import { ConnectionsStep } from './ConnectionsStep'
@@ -28,13 +31,15 @@ interface AddTripPanelProps {
   mode: AddMode
   onClose: () => void
   onSaved: (tripId: number) => void
+  /** Start with these stops filled in (the way back). */
+  prefill?: { from: StopCandidate; to: StopCandidate }
 }
 
 /** Full-screen flow: search stations → pick a connection (or enter manually) → save to Dexie. */
-export function AddTripPanel({ mode, onClose, onSaved }: AddTripPanelProps) {
+export function AddTripPanel({ mode, onClose, onSaved, prefill }: AddTripPanelProps) {
   const { t } = useI18n()
   const [step, setStep] = useState<Step>('query')
-  const [query, setQuery] = useState<RouteQuery>(() => ({ from: null, to: null, arriveBy: false, ...nowLocal() }))
+  const [query, setQuery] = useState<RouteQuery>(() => ({ from: prefill?.from ?? null, to: prefill?.to ?? null, arriveBy: false, ...nowLocal() }))
   const [selected, setSelected] = useState<number | null>(null)
   const connections = useConnections()
 
@@ -48,12 +53,15 @@ export function AddTripPanel({ mode, onClose, onSaved }: AddTripPanelProps) {
   }
 
   const [savingManual, setSavingManual] = useState(false)
+  const { guard, dialog } = useDuplicateGuard()
 
   /** Every trip gets its best line before it is stored (timetable → road routing → stops → arc). */
   const persist = async (trip: Trip, stations: Station[]) => {
     const index = new Map(stations.map((s) => [s.id, s]))
     const shaped = await resolveTripShapes(trip, index, AbortSignal.timeout(SHAPE_TIMEOUT_MS))
-    onSaved(await saveTrip(shaped, stations))
+    const id = await saveTrip(shaped, stations)
+    void keepData()
+    onSaved(id)
   }
 
   /** Manual trips: look for the matching connection first, for its stops and real route. */
@@ -63,13 +71,19 @@ export function AddTripPanel({ mode, onClose, onSaved }: AddTripPanelProps) {
     await persist(result.status === 'ok' ? result.trip : trip, stations)
   }
 
+  const saveManual = (trip: Trip, stations: Station[]) => {
+    void guard(trip, stations, () => void persistManual(trip, stations))
+  }
+
   const saveConnection = () => {
     const it = selected != null ? connections.itineraries[selected] : undefined
     if (!it) return
     const known = [query.from, query.to].filter((m) => m != null)
     const { trip, stations } = itineraryToTrip(it, known)
-    setSavingManual(true)
-    void persist(trip, stations)
+    void guard(trip, stations, () => {
+      setSavingManual(true)
+      void persist(trip, stations)
+    })
   }
 
   return (
@@ -115,7 +129,7 @@ export function AddTripPanel({ mode, onClose, onSaved }: AddTripPanelProps) {
           />
         )}
         {step === 'manual' && (
-          <ManualTripForm initial={query} busy={savingManual} onSave={(trip, stations) => void persistManual(trip, stations)} />
+          <ManualTripForm initial={query} busy={savingManual} onSave={saveManual} />
         )}
         {step !== 'manual' && (
           <p className="add-trip__attribution">
@@ -123,6 +137,7 @@ export function AddTripPanel({ mode, onClose, onSaved }: AddTripPanelProps) {
           </p>
         )}
       </div>
+      {dialog}
     </div>
   )
 }

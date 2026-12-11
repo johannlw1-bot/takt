@@ -37,3 +37,24 @@
   flex: 1;
   border-top: 1.5px dashed var(--color-border);
 }
+
+/* A tight change (under 5 min): in the text color, not the live accent. */
+.trip-sheet__transfer--tight {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.trip-sheet__again {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.trip-sheet__again-title {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}

@@ -1,7 +1,7 @@
 import type { TransportMode } from '../../types/transit'
 
 /**
- * takt's one icon set: thin line icons (1.7 px stroke, round caps), 24 × 24, in currentColor.
+ * Transitly's one icon set: thin line icons (1.7 px stroke, round caps), 24 × 24, in currentColor.
  * See docs/DESIGN.md → Icons.
  */
 const PATHS = {
@@ -43,6 +43,12 @@ const PATHS = {
   back: <path d="M14.5 5.5 8 12l6.5 6.5" />,
   close: <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" />,
   chevron: <path d="M9.5 5.5 16 12l-6.5 6.5" />,
+  swap: <path d="M8 19V5M4.5 8.5 8 5l3.5 3.5M16 5v14M12.5 15.5 16 19l3.5-3.5" />,
+  share: <path d="M12 4v11M8 8l4-4 4 4M6 12v6.5A1.5 1.5 0 0 0 7.5 20h9a1.5 1.5 0 0 0 1.5-1.5V12" />,
+  edit: <path d="M14.5 5.5l4 4M5 19l1-4.5L15.5 5a1.4 1.4 0 0 1 2 0l1.5 1.5a1.4 1.4 0 0 1 0 2L9.5 18z" />,
+  play: <path d="M8.5 5.8v12.4L18.5 12z" />,
+  stop: <rect x="7" y="7" width="10" height="10" rx="1.5" />,
+  note: <path d="M6 6.5h12M6 11.5h12M6 16.5h7.5" />,
   trash: <path d="M5 7h14M10 7V5h4v2M7 7l.8 12h8.4L17 7M10.5 10.5v5.5M13.5 10.5v5.5" />,
   // Transport categories.
   train: (

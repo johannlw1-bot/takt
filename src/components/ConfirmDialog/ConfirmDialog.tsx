@@ -9,10 +9,12 @@ interface ConfirmDialogProps {
   cancelLabel: string
   onConfirm: () => void
   onCancel: () => void
+  /** 'danger' (default) for deleting, 'primary' for a harmless confirmation. */
+  tone?: 'danger' | 'primary'
 }
 
 /** Modal confirmation built on the native <dialog> (focus trap and Esc for free). */
-export function ConfirmDialog({ open, title, body, confirmLabel, cancelLabel, onConfirm, onCancel }: ConfirmDialogProps) {
+export function ConfirmDialog({ open, title, body, confirmLabel, cancelLabel, onConfirm, onCancel, tone = 'danger' }: ConfirmDialogProps) {
   const ref = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
@@ -30,7 +32,7 @@ export function ConfirmDialog({ open, title, body, confirmLabel, cancelLabel, on
         <button type="button" className="btn btn--ghost" onClick={onCancel} autoFocus>
           {cancelLabel}
         </button>
-        <button type="button" className="btn btn--danger" onClick={onConfirm}>
+        <button type="button" className={`btn btn--${tone}`} onClick={onConfirm}>
           {confirmLabel}
         </button>
       </div>

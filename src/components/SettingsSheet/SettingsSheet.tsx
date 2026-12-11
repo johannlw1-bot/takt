@@ -6,6 +6,8 @@ import { Icon } from '../Icon/Icon'
 import { SegmentedControl } from '../SegmentedControl/SegmentedControl'
 import { AboutSection } from './AboutSection'
 import { DataSection } from './DataSection'
+import { KlimaTicketSection } from './KlimaTicketSection'
+import { LabSection } from './LabSection'
 import { ProfileSection } from './ProfileSection'
 import './SettingsSheet.css'
 
@@ -82,8 +84,14 @@ export function SettingsSheet({ onClose, onDataCleared }: SettingsSheetProps) {
             ]}
           />
         </Section>
+        <Section title={t('klima.title')} hint={t('klima.hint')}>
+          <KlimaTicketSection />
+        </Section>
         <Section title={t('settings.data')} hint={t('settings.data.privacy')}>
           <DataSection onCleared={onDataCleared} />
+        </Section>
+        <Section title={t('lab.title')} hint={t('lab.hint')}>
+          <LabSection />
         </Section>
         <Section title={t('settings.about')}>
           <AboutSection />

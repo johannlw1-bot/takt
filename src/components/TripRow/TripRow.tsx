@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import { useI18n } from '../../i18n/context'
 import { formatDistance, formatMinutes, lineLabel, localDateTimeShort, shortStationName } from '../../lib/format'
 import { legMinutes } from '../../lib/stats'
@@ -39,9 +40,25 @@ export function TripRow({ trip, origin, destination, onSelect }: TripRowProps) {
         <span className="trip-row__title">
           {shortStationName(origin.name)} → {shortStationName(destination.name)}
         </span>
-        <span className="trip-row__meta">{meta.join(' · ')}</span>
+        {/* Each part stays whole; when the row is narrow, the date and time move to a second line. */}
+        <span className="trip-row__meta">
+          {meta.map((part, i) => (
+            <Fragment key={i}>
+              {/* No-break space: a wrapped line never starts with the dot. */}
+              {i > 0 && '\u00a0· '}
+              <span className="trip-row__part">{part}</span>
+            </Fragment>
+          ))}
+        </span>
       </span>
-      <span className="trip-row__km">{trip.distanceKm != null ? formatDistance(trip.distanceKm, units, locale) : ''}</span>
+      <span className="trip-row__end">
+        <span className="trip-row__km">{trip.distanceKm != null ? formatDistance(trip.distanceKm, units, locale) : ''}</span>
+        {trip.note?.trim() && (
+          <span className="trip-row__note" role="img" aria-label={t('home.hasNote')} title={t('home.hasNote')}>
+            <Icon name="note" size={14} />
+          </span>
+        )}
+      </span>
     </button>
   )
 }

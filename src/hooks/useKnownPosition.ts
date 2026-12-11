@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 /**
- * The user's rough position, but only if location access was already granted: takt never asks
+ * The user's rough position, but only if location access was already granted: Transitly never asks
  * just to sort search results. Used as a ranking bonus for nearby stops.
  */
 export function useKnownPosition(): { lat: number; lon: number } | undefined {

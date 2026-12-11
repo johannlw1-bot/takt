@@ -36,6 +36,8 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
+  /* Its own width (at left: 50% it would only get half the screen), up to the free space. */
+  width: max-content;
   max-width: calc(100% - 2 * var(--space-4) - var(--size-icon-button) - var(--space-3));
   padding: 6px 6px 6px var(--space-4);
   border-radius: var(--radius-pill);
@@ -44,6 +46,37 @@
   transform: translateX(-50%);
   font-size: 0.875rem;
   animation: trip-detail-in var(--duration-base) var(--ease-out);
+}
+
+.trip-detail__callout--visits {
+  border-radius: var(--radius-sm);
+}
+
+.trip-detail__callout-text {
+  display: grid;
+  min-width: 0;
+}
+
+.trip-detail__callout-line {
+  display: flex;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.trip-detail__callout-visits {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.trip-detail__callout-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
 }
 
 .trip-detail__callout-name {
@@ -75,4 +108,9 @@
 .trip-detail__callout-close svg {
   width: 16px;
   height: 16px;
+}
+
+.trip-detail__actions {
+  display: flex;
+  gap: var(--space-2);
 }

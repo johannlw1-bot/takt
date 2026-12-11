@@ -1,0 +1,60 @@
+.day-clock {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: var(--space-4);
+}
+
+.day-clock__dial {
+  width: min(100%, 280px);
+  height: auto;
+}
+
+.day-clock__track {
+  fill: none;
+  stroke: var(--color-surface-2);
+  stroke-width: 10;
+}
+
+.day-clock__tick {
+  stroke: var(--color-text-muted);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+
+.day-clock__hour {
+  fill: var(--color-text-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* Every ride one translucent arc: where rides overlap, the ring grows darker. */
+.day-clock__arc {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 10;
+  stroke-linecap: butt;
+  stroke-opacity: 0.28;
+}
+
+.day-clock__center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: var(--space-1);
+  padding: 0 30%;
+  text-align: center;
+  pointer-events: none;
+}
+
+.day-clock__type {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.day-clock__caption {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}

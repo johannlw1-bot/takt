@@ -1,0 +1,43 @@
+.frequent-routes {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.frequent-routes__title {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.frequent-routes__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* A small secondary pill (DESIGN.md → Buttons), 44 px for the thumb. */
+.frequent-routes__route {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.frequent-routes__count {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}

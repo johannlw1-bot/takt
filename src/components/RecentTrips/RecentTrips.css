@@ -1,0 +1,22 @@
+.recent-trips__search {
+  display: block;
+  margin-bottom: var(--space-3);
+  /* Scrolled to from a stop's "all trips": keep the section title in view. */
+  scroll-margin-top: calc(var(--space-8) * 2);
+}
+
+.recent-trips__count {
+  margin: 0 0 var(--space-3);
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+/* The browser's own clear button is blue (not a token); emptying the field or "show less" clears. */
+.recent-trips__search input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+/* Only there to find the rows (focus after "show more"); no box of its own. */
+.recent-trips__rows {
+  display: contents;
+}

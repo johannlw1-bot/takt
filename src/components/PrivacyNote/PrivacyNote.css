@@ -1,0 +1,30 @@
+.privacy-note {
+  margin-top: var(--space-4);
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.privacy-note summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.privacy-note p,
+.privacy-note ul {
+  margin: var(--space-2) 0 0;
+}
+
+.privacy-note ul {
+  padding-left: var(--space-4);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.privacy-note strong {
+  color: var(--color-text);
+  font-weight: 500;
+}

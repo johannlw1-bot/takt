@@ -6,12 +6,14 @@ import type { RouteShapeProvider } from '../types'
 /**
  * Road routing for buses over OpenStreetMap, on the FOSSGIS servers (valhalla1.openstreetmap.de,
  * routing.openstreetmap.de). Usage policy: at most one request per second, no heavy use,
- * attribution plus a "fix the map" link. takt asks only when a bus trip is saved without a track.
+ * attribution plus a "fix the map" link. Transitly asks only when a bus trip is saved without a track.
  */
 export const FOSSGIS_ROUTING_URL = 'https://routing.openstreetmap.de/about.html'
 const ONE_PER_SECOND = 1100
 /** Waypoints per request: start, end and evenly picked stops in between. */
 const MAX_POINTS = 20
+/** The FOSSGIS Valhalla instance refuses more locations ("Exceeded max locations: 10"). */
+export const VALHALLA_MAX_LOCATIONS = 10
 
 /** Start, end and stops spread evenly in between, at most `max` points. */
 export function sampleWaypoints(points: LonLat[], max = MAX_POINTS): LonLat[] {
@@ -30,7 +32,7 @@ export const valhallaBus: RouteShapeProvider = {
   supports: isBus,
   async shape(points, _mode, signal) {
     const request = {
-      locations: sampleWaypoints(points).map(([lon, lat], i, all) => ({ lat, lon, type: i === 0 || i === all.length - 1 ? 'break' : 'through' })),
+      locations: sampleWaypoints(points, VALHALLA_MAX_LOCATIONS).map(([lon, lat], i, all) => ({ lat, lon, type: i === 0 || i === all.length - 1 ? 'break' : 'through' })),
       costing: 'bus',
       directions_type: 'none',
     }

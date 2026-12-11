@@ -28,7 +28,9 @@ export function ConnectionsStep(props: ConnectionsStepProps) {
   const { itineraries, status, earlier, later, window, date, tz, arriveBy, selected, onSelect, onEarlier, onLater, onSave, onManual } = props
   const { t, locale } = useI18n()
   const loading = status === 'loading'
-  const empty = status === 'none' || status === 'outside-window'
+  // Nothing to choose from: say why (no timetable, offline, timetable down) and offer entering it yourself.
+  const trouble = (status === 'offline' || status === 'error') && itineraries.length === 0
+  const empty = status === 'none' || status === 'outside-window' || trouble
 
   return (
     <div className="add-trip__form">
@@ -42,9 +44,16 @@ export function ConnectionsStep(props: ConnectionsStepProps) {
       )}
       {itineraries.length > 0 && <ConnectionBoard itineraries={itineraries} selected={selected} onSelect={onSelect} date={date} tz={tz} arriveBy={arriveBy} />}
       {loading && <p className="add-trip__status">{t('add.searching')}</p>}
-      {status === 'offline' && <p className="add-trip__status">{t('add.offline')}</p>}
-      {status === 'error' && <p className="add-trip__status">{t('add.error')}</p>}
-      {empty && <NoConnections window={status === 'outside-window' ? (window ?? { from: '', to: '' }) : undefined} date={date} onManual={onManual} />}
+      {!trouble && status === 'offline' && <p className="add-trip__status">{t('add.connectionsOffline')}</p>}
+      {!trouble && status === 'error' && <p className="add-trip__status">{t('add.connectionsError')}</p>}
+      {empty && (
+        <NoConnections
+          window={status === 'outside-window' ? (window ?? { from: '', to: '' }) : undefined}
+          trouble={trouble ? (status as 'offline' | 'error') : undefined}
+          date={date}
+          onManual={onManual}
+        />
+      )}
       {later && itineraries.length > 0 && (
         <button type="button" className="btn btn--ghost" onClick={onLater} disabled={loading}>
           {t('add.laterShort')}

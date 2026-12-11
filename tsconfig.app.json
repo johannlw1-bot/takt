@@ -22,5 +22,7 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src"]
+  "include": ["src"],
+  /* Tests that need Node (files, zlib) are checked by tsconfig.node-tests.json. */
+  "exclude": ["src/**/*.live.ts", "src/**/*.node.test.ts"]
 }

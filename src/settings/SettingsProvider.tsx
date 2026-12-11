@@ -45,13 +45,14 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     }
   }, [updateSettings])
 
-  // First start (or after deleting all data): remember since when this person uses takt.
+  // First start (or after deleting all data): remember since when this person uses Transitly.
   const needsMemberSince = rows !== undefined && !settings.memberSince
   useEffect(() => {
     if (needsMemberSince) void ensureMemberSince()
   }, [needsMemberSince])
 
   const theme = useTheme(settings.appearance)
-  const value = useMemo(() => ({ settings, updateSettings, theme }), [settings, updateSettings, theme])
+  const loaded = rows !== undefined
+  const value = useMemo(() => ({ settings, updateSettings, theme, loaded }), [settings, updateSettings, theme, loaded])
   return <SettingsContext.Provider value={value}>{children}</SettingsContext.Provider>
 }
