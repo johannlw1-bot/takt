@@ -6,6 +6,7 @@ import { computeStats, filterByPeriod, realTrips } from '../../lib/stats'
 import { useSettings } from '../../settings/context'
 import type { Station, Trip } from '../../types/transit'
 import { BackupReminder } from '../BackupReminder/BackupReminder'
+import { LikeYesterday } from '../LikeYesterday/LikeYesterday'
 import { MissedPlan } from '../MissedPlan/MissedPlan'
 import { HomeActions } from '../HomeActions/HomeActions'
 import { Icon } from '../Icon/Icon'
@@ -33,6 +34,8 @@ interface TripsHomeProps {
   /** A live ride was saved (got off). */
   onRideSaved: (tripId: number) => void
   onLogPast: () => void
+  /** Log a trip's route again ("Like yesterday"). */
+  onLogAgain?: (trip: Trip) => void
   onOpenSettings: () => void
   /** Search the trip list for this (from a stop's "all trips"). */
   search?: { query: string; nonce: number }
@@ -40,7 +43,7 @@ interface TripsHomeProps {
 
 /** Start screen: greeting, map, this year's figures, actions and the recent trips. */
 export function TripsHome(props: TripsHomeProps) {
-  const { trips, stations, isDemo, visible, map, onOpenTrip, onRideNow, onRideSaved, onLogPast, onOpenSettings, search } = props
+  const { trips, stations, isDemo, visible, map, onOpenTrip, onRideNow, onRideSaved, onLogPast, onLogAgain, onOpenSettings, search } = props
   const { t, locale } = useI18n()
   const { name, units } = useSettings().settings
   // The ride you just got off: offer a note while the memory is fresh.
@@ -89,6 +92,7 @@ export function TripsHome(props: TripsHomeProps) {
       />
       {justSaved != null && <RideNote tripId={justSaved} onDone={() => setJustSaved(null)} />}
       <HomeActions onRideNow={onRideNow} onLogPast={onLogPast} />
+      {!isDemo && onLogAgain && <LikeYesterday trips={trips} stations={stations} onLog={onLogAgain} />}
       {!isDemo && <MissedPlan trips={trips} stations={stations} onOpenTrip={onOpenTrip} />}
       {!isDemo && <BackupReminder trips={trips} />}
       {upcoming.length > 0 && (

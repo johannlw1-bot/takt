@@ -923,3 +923,11 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - Geprüft, ob die Linien-Vereinfachung (05:40) die Beispielfahrten verändert: nein – deren Strecke ist absichtlich
   ein Großkreisbogen (`src/data/demoTrips.ts`), war schon immer gerade.
 - **Screenshots:** `docs/screenshots/nachtschicht/fresh-home-light.png`, `fresh-passport-dark.png`
+
+### 09:09 – Eigene Idee: „Wie gestern“ (IDEEN Nr. 187)
+- Bist du gestern um diese Uhrzeit (±90 min, Gerätezeit) gefahren und hast die Strecke heute noch nicht
+  eingetragen, steht unter „Ich fahre jetzt“ eine kleine Pille „Wie gestern: Villach → Wien, 09:00“. Ein Tipp
+  öffnet „Fahrt nachtragen“ mit beiden Halten (gleicher Weg wie „Nochmal eintragen“). Nicht bei Beispielfahrten.
+  `src/lib/likeYesterday.ts` + Test (2).
+- **Browser:** Testfahrt gestern 09:00 → Pille da; Tipp → Formular mit „Villach Hbf“ / „Wien Hauptbahnhof“ – hell + dunkel.
+- **Screenshot:** `docs/screenshots/nachtschicht/like-yesterday-{light,dark}.png`

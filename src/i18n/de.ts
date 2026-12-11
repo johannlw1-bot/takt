@@ -161,6 +161,7 @@ export const de: Record<TranslationKey, string> = {
   'missedPlan.title': 'Bist du diese Fahrt gefahren?',
   'missedPlan.yes': 'Ja, gefahren',
   'missedPlan.no': 'Nein – öffnen',
+  'home.likeYesterday': 'Wie gestern: {route}, {time}',
   'home.hasNote': 'Mit Notiz',
   'home.searchPlaceholder': 'Halt, Linie, Monat, Notiz …',
   'home.searchCount': '{count} gefunden',

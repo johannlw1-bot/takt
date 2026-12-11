@@ -84,6 +84,7 @@ function App() {
           onRideNow={add.checkIn}
           onRideSaved={saved}
           onLogPast={() => add.logPast()}
+          onLogAgain={(trip) => add.logPast(tripStops(trip, stationsById))}
           onOpenSettings={openSettings}
           map={
             <Suspense fallback={null}>

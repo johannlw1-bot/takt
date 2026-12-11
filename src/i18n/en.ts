@@ -159,6 +159,7 @@ export const en = {
   'missedPlan.title': 'Did you take this trip?',
   'missedPlan.yes': 'Yes, I did',
   'missedPlan.no': 'No – open it',
+  'home.likeYesterday': 'Like yesterday: {route}, {time}',
   'home.hasNote': 'Has a note',
   'home.searchPlaceholder': 'Stop, line, month, note …',
   'home.searchCount': '{count} found',
