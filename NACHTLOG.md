@@ -911,3 +911,8 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   (`badge.${id}.name`, `welcome.${key}.title` …); ein echter Rest – „checkin.alight“, seit dem Live-Fahrt-Umbau
   (00:38) tot – entfernt.
 - Komponenten: keine über ~150 Zeilen (größte Dateien sind Bibliotheks-/Stil-Code, unverändert).
+
+### 09:05 – Bug-Runde: alte Exportdateien (IDEEN Nr. 186)
+- Der Import wandelt alte Dateien schon um (alte Modi → Kategorien, fehlende Halte ergänzt). Bisher nur einzeln
+  getestet – jetzt ein Test mit einer kompletten Datei im Stil der ersten Versionen („long-distance“/„regional“,
+  keine Halte, keine Notiz, kein memberSince): 1 Fahrt importiert, Modus „train“, beide Halte ergänzt. Kein Fehler.

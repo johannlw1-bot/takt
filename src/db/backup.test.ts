@@ -65,6 +65,33 @@ describe('export and import', () => {
     expect(await db.trips.count()).toBe(2)
   })
 
+  it('reads an export from the first versions (old modes, no stops, no note)', async () => {
+    const old = {
+      app: 'takt',
+      version: 1,
+      exportedAt: '2026-11-20T10:00:00Z',
+      stations,
+      trips: [
+        {
+          id: 7,
+          mode: 'long-distance',
+          originId: 'a',
+          destinationId: 'b',
+          departure: '2026-11-19T07:25:00Z',
+          legs: [{ mode: 'regional', fromId: 'a', toId: 'b', departure: '2026-11-19T07:25:00Z' }],
+          source: 'manual',
+          createdAt: '2026-11-19T12:00:00Z',
+        },
+      ],
+    }
+    expect(await importDataReport(JSON.stringify(old))).toEqual({ added: 1, duplicates: 0, unreadable: 0 })
+    const [back] = await db.trips.toArray()
+    expect(back.mode).toBe('train')
+    expect(back.legs[0].mode).toBe('train')
+    expect(back.legs[0].stops?.map((s) => s.name)).toEqual(['Villach Hbf', 'Wien Hbf'])
+    expect(back.note).toBeUndefined()
+  })
+
   it('rejects files that are not an export', async () => {
     await expect(importData('{"app":"other","trips":[],"stations":[]}')).rejects.toBeInstanceOf(ImportError)
     await expect(importData('not json')).rejects.toBeInstanceOf(ImportError)

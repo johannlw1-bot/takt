@@ -257,7 +257,7 @@ Favoriten: 133 Strecke für alle ergänzen (macht den CSV-Import rund), 129 Schw
 183. **Schneller Start** – Startseite ohne Karte rendern, Karte nachladen (schon lazy) – messen.
 184. **Fehlerseite testen** – Unit-Test für ErrorBoundary.
 185. ✅ **Dexie-Export enthält Notizen?** – prüfen (note-Feld neu).
-186. **Import alter Exporte mit note** – Rückwärtskompatibilität prüfen.
+186. ✅ **Import alter Exporte mit note** – Rückwärtskompatibilität prüfen.
 187. **„Wie gestern“-Knopf** – gestern gleiche Uhrzeit gefahren → heute mit einem Tipp.
 188. **Stille Stunden** – keine Backup-Erinnerung nachts. Überflüssig – sie ist nicht laut.
 189. ✅ **Haptik** – kurzer Vibrationsimpuls beim Einchecken (Labor, navigator.vibrate).
