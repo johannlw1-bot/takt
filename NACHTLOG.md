@@ -470,3 +470,14 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Bug 3 – „0h27“:** Dauern unter einer Stunde auf der Verbindungstafel jetzt „27 min“ (ab 1 h weiter „4h17“). Test.
 - Außerdem geprüft, ohne Befund: i18n en/de deckungsgleich (Typen erzwingen es), alle dynamischen Schlüssel vorhanden.
 - **Screenshots:** `docs/screenshots/nachtschicht/labels-diagonal-{light,dark}.png`, `labels-detail-{light,dark}.png`
+
+### 04:47 – Eigene Idee: Sicherungs-Erinnerung (IDEEN Nr. 145)
+- **Warum:** Alles liegt nur auf dem Gerät – ein verlorenes Handy oder ein Browser, der Speicher räumt, und die Fahrten
+  wären weg. Schützt Nutzerdaten, ohne Konto.
+- **Was:** Ab 20 neuen Fahrten seit dem letzten Export (oder 20 ohne je einen) leise Karte auf der Startseite:
+  „31 neue Fahrten seit deiner letzten Sicherung“ · „Sicherung speichern“ (lädt den JSON-Export) · „Später“ (14 Tage
+  Ruhe). Ein JSON-Import zählt als Sicherung der importierten Fahrten. Neue Einstellungen `lastExportAt`,
+  `backupSnoozedUntil` (Key-Value, keine Schema-Änderung). Export-Download als `src/lib/downloadBackup.ts` geteilt.
+- **Tests:** `backupReminder.test.ts` (2). Browser: nach Import still; mit alter Sicherung Karte → Download
+  `transitly-trips-2026-12-11.json` → weg; „Später“ → weg – hell + dunkel.
+- **Screenshot:** `docs/screenshots/nachtschicht/backup-reminder-{light,dark}.png`

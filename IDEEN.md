@@ -210,7 +210,7 @@ Favoriten dieser Runde: 95 Umstiegszeit, 113 Onboarding, 112 Leere Zustände, 11
 142. **Halte-Zähler** – „87 verschiedene Halte“ im Profil.
 143. ✅ **Tag-Ansicht** – Tipp auf einen Kalendertag zeigt die Fahrten des Tages.
 144. **Export als GPX** – eine Fahrt als Track für andere Apps.
-145. **Backup-Erinnerung** – nach 20 neuen Fahrten ohne Export ein leiser Hinweis.
+145. ✅ **Backup-Erinnerung** – nach 20 neuen Fahrten ohne Export ein leiser Hinweis.
 146. **Mehrere Etappen manuell** – Umstieg im Formular eintragen.
 147. **Fahrt aufteilen** – lange Fahrt an einem Halt teilen (Umstieg nachträglich).
 148. **Höhenmeter** (Labor) – aus offenen Höhendaten, nur Bergbahnen.

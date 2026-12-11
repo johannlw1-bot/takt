@@ -25,6 +25,10 @@ export interface Settings {
   lab: LabFlags
   /** ISO time the welcome pages were closed; empty: not yet (first start). */
   welcomedAt: string
+  /** When the trips were last exported (backup reminder); empty: never. */
+  lastExportAt: string
+  /** "Later" on the backup reminder: quiet until then. */
+  backupSnoozedUntil: string
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -38,6 +42,8 @@ export const DEFAULT_SETTINGS: Settings = {
   activeRide: null,
   lab: {},
   welcomedAt: '',
+  lastExportAt: '',
+  backupSnoozedUntil: '',
 }
 
 /** One row per setting in the Dexie `settings` table. */

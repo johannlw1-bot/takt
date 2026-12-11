@@ -5,6 +5,7 @@ import { onThisDay } from '../../lib/onThisDay'
 import { computeStats, filterByPeriod, realTrips } from '../../lib/stats'
 import { useSettings } from '../../settings/context'
 import type { Station, Trip } from '../../types/transit'
+import { BackupReminder } from '../BackupReminder/BackupReminder'
 import { HomeActions } from '../HomeActions/HomeActions'
 import { Icon } from '../Icon/Icon'
 import { LiveRide } from '../LiveRide/LiveRide'
@@ -81,6 +82,7 @@ export function TripsHome(props: TripsHomeProps) {
       />
       {justSaved != null && <RideNote tripId={justSaved} onDone={() => setJustSaved(null)} />}
       <HomeActions onRideNow={onRideNow} onLogPast={onLogPast} />
+      {!isDemo && <BackupReminder trips={trips} />}
       {memory && (
         <PageSection title={memory.yearsAgo === 1 ? t('home.onThisDay.one') : t('home.onThisDay.other').replace('{count}', String(memory.yearsAgo))}>
           <TripList trips={memory.trips} stations={stations} onSelect={onOpenTrip} />

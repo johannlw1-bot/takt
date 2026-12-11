@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { clearAllData, exportData, ImportError, importData } from '../../db/backup'
+import { clearAllData, ImportError, importData } from '../../db/backup'
 import { useI18n } from '../../i18n/context'
+import { downloadBackup } from '../../lib/downloadBackup'
 import { isDataKept, keepData } from '../../lib/persist'
+import { useSettings } from '../../settings/context'
 import { BulkRoutes } from '../BulkRoutes/BulkRoutes'
 import { ConfirmDialog } from '../ConfirmDialog/ConfirmDialog'
 import { CsvImport } from '../CsvImport/CsvImport'
@@ -18,12 +20,10 @@ export function DataSection({ onCleared }: { onCleared: () => void }) {
     void isDataKept().then(setKept)
   }, [])
 
+  const { updateSettings } = useSettings()
   const download = async () => {
-    const { filename, blob } = await exportData()
-    const url = URL.createObjectURL(blob)
-    const a = Object.assign(document.createElement('a'), { href: url, download: filename })
-    a.click()
-    setTimeout(() => URL.revokeObjectURL(url), 1000)
+    await downloadBackup()
+    updateSettings({ lastExportAt: new Date().toISOString() })
   }
 
   const upload = async (file: File | undefined) => {
@@ -31,6 +31,8 @@ export function DataSection({ onCleared }: { onCleared: () => void }) {
     try {
       const count = await importData(await file.text())
       if (count > 0) setKept(await keepData())
+      // The file just imported is itself a backup of these trips.
+      if (count > 0) updateSettings({ lastExportAt: new Date().toISOString() })
       setMessage({ text: t('settings.data.imported').replace('{count}', String(count)) })
     } catch (e) {
       setMessage({ text: e instanceof ImportError ? t('settings.data.importError') : t('add.error'), error: true })
