@@ -60,6 +60,16 @@ describe('searchTrips', () => {
     expect(searchTrips(trips, stations, 'note semmering')).toEqual([b])
   })
 
+  it('filters by length with ">" and "<" (km, or mi)', () => {
+    const long = trip('vil', 'wien', { distanceKm: 362 } as Partial<Trip>)
+    const short = trip('vil', 'kla', { distanceKm: 38 } as Partial<Trip>)
+    const list = [long, short, a]
+    expect(searchTrips(list, stations, '>300')).toEqual([long])
+    expect(searchTrips(list, stations, '< 50 km')).toEqual([short])
+    expect(searchTrips(list, stations, '>200 mi')).toEqual([long])
+    expect(searchTrips(list, stations, 'wien >100km')).toEqual([long])
+  })
+
   it('needs every word, in any order; empty finds all', () => {
     expect(searchTrips(trips, stations, 'wien villach')).toEqual([b])
     expect(searchTrips(trips, stations, 'wien klagenfurt')).toEqual([])

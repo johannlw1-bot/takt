@@ -51,9 +51,14 @@ const textsByStations = new WeakMap<Map<string, Station>, WeakMap<Trip, string>>
 const DIRECTION = /(?:^|\s)(von|from|ab|nach|to)\s+(\S+)/g
 const FROM_WORDS = new Set(['von', 'from', 'ab'])
 
+/** ">300", "<10 km", ">200 mi": a length filter (miles converted). */
+const LENGTH = /(?:^|\s)([<>])\s*(\d+(?:[.,]\d+)?)\s*(km|mi)?(?=\s|$)/g
+const KM_PER_MI = 1.609344
+
 /**
  * The trips matching every word of the query (in any order); all of them for an empty query.
- * "von X" / "nach X" (also from/ab/to) must match where the trip starts / ends.
+ * "von X" / "nach X" (also from/ab/to) must match where the trip starts / ends; ">300" / "<10 km"
+ * filter by length.
  */
 export function searchTrips(trips: Trip[], stations: Map<string, Station>, query: string): Trip[] {
   const ends: { from: boolean; word: string }[] = []
@@ -61,8 +66,14 @@ export function searchTrips(trips: Trip[], stations: Map<string, Station>, query
     ends.push({ from: FROM_WORDS.has(dir), word })
     return ' '
   })
-  const words = rest.split(/\s+/).filter(Boolean)
-  if (words.length === 0 && ends.length === 0) return trips
+  const lengths: { more: boolean; km: number }[] = []
+  const plain = rest.replace(LENGTH, (_, sign: string, value: string, unit?: string) => {
+    const n = parseFloat(value.replace(',', '.'))
+    lengths.push({ more: sign === '>', km: unit === 'mi' ? n * KM_PER_MI : n })
+    return ' '
+  })
+  const words = plain.split(/\s+/).filter(Boolean)
+  if (words.length === 0 && ends.length === 0 && lengths.length === 0) return trips
   let texts = textsByStations.get(stations)
   if (!texts) {
     texts = new WeakMap()
@@ -77,7 +88,8 @@ export function searchTrips(trips: Trip[], stations: Map<string, Station>, query
     }
     return (
       words.every((w) => text.includes(w)) &&
-      ends.every(({ from, word }) => fold(stations.get(from ? trip.originId : trip.destinationId)?.name ?? '').includes(word))
+      ends.every(({ from, word }) => fold(stations.get(from ? trip.originId : trip.destinationId)?.name ?? '').includes(word)) &&
+      lengths.every(({ more, km }) => trip.distanceKm != null && (more ? trip.distanceKm > km : trip.distanceKm < km))
     )
   })
 }

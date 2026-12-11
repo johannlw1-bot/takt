@@ -931,3 +931,8 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   `src/lib/likeYesterday.ts` + Test (2).
 - **Browser:** Testfahrt gestern 09:00 → Pille da; Tipp → Formular mit „Villach Hbf“ / „Wien Hauptbahnhof“ – hell + dunkel.
 - **Screenshot:** `docs/screenshots/nachtschicht/like-yesterday-{light,dark}.png`
+
+### 09:11 – Eigene Idee: Suche nach Länge (IDEEN Nr. 259)
+- „>300“, „< 50 km“, „>200 mi“ (in km umgerechnet), kombinierbar („wien >100km“). Test (4 Fälle).
+- **Browser:** „>300“ → 16 gefunden = 16 Fahrten über 300 km in den Testdaten (Skript).
+- **Screenshot:** `docs/screenshots/nachtschicht/search-length-{light,dark}.png`
