@@ -723,3 +723,9 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 ### 05:28 – Bug-Runde: Zeitzonen
 - Fahrt in New York um 23:40 Ortszeit (in UTC schon der nächste Tag). Zeile, Fahrtblatt, Halteliste, Wochentag-
   Diagramm (Samstag) und Kalender (5. Dezember) zeigen übereinstimmend die Ortszeit. Keine Änderung nötig.
+
+### 05:28 – Eigene Idee: Rekord „Längste Pause“ (IDEEN Nr. 205)
+- **Was:** Unter „Rekorde“ die längste Zeit ohne Fahrt in ganzen (lokalen) Tagen, ab einer Woche:
+  „370 Tage · zwischen 28. Oktober 2025 und 3. November 2026“. Tippen öffnet die Fahrt, mit der die Pause endete.
+  Test ergänzt.
+- **Screenshot:** `docs/screenshots/nachtschicht/longest-pause-{light,dark}.png`

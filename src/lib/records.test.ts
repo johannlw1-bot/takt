@@ -47,6 +47,13 @@ describe('personal records', () => {
     expect(personalRecords(april, stations).find((x) => x.kind === 'bestMonth')).toMatchObject({ month: '2026-03', count: 4 })
   })
 
+  it('the longest pause counts whole days without a trip, from a week on', () => {
+    expect(personalRecords(trips, stations).find((x) => x.kind === 'longestPause')).toBeUndefined()
+    const later = [...trips, trip(5, 'vil', 'spi', '2026-03-20T08:00:00Z', '2026-03-20T08:30:00Z')]
+    // Last trip before: 5 March; next: 20 March → 14 days in between.
+    expect(personalRecords(later, stations).find((x) => x.kind === 'longestPause')).toMatchObject({ days: 14, from: { id: 4 }, to: { id: 5 } })
+  })
+
   it('needs two real trips', () => {
     expect(personalRecords([trips[0], { ...trips[1], source: 'demo' }], stations)).toEqual([])
   })

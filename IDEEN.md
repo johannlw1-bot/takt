@@ -282,7 +282,7 @@ Favoriten: 185/186 Notizen im Export (Datensicherheit!), 182 Datenschutz-Seite, 
 202. **Tag-Statistik** – km je Tag-Wort.
 203. ✅ **Jahresvergleich für Fahrten-Zahl** zusätzlich zu km.
 204. ✅ **Bester Monat** – in den Bestwerten.
-205. **„Längste Pause“** – längste Zeit ohne Fahrt (Rekord, augenzwinkernd).
+205. ✅ **„Längste Pause“** – längste Zeit ohne Fahrt (Rekord, augenzwinkernd).
 206. ✅ **Haltestellen-Sammlung** – „Du warst an 47 Halten“, Liste A–Z mit Besuchszahl.
 207. **Land-Flaggen** – nein: Emoji-Icons verboten. Gestrichen.
 208. ✅ **Ländernamen-Liste im Profil** – „Österreich · 31 Fahrten“.

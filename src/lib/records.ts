@@ -11,6 +11,10 @@ export type PersonalRecord =
   | { kind: 'latest'; trip: Trip; time: string }
   | { kind: 'busiestDay'; date: string; tz?: string; count: number }
   | { kind: 'bestMonth'; month: string; km: number; count: number }
+  | { kind: 'longestPause'; days: number; from: Trip; to: Trip }
+
+/** A pause shorter than a week is no record worth naming. */
+const MIN_PAUSE_DAYS = 7
 
 /** The day turns at 03:00: a 00:40 night bus is late, not early. */
 const DAY_STARTS_AT = 3 * 60
@@ -61,5 +65,14 @@ export function personalRecords(trips: Trip[], stations: Map<string, Station>): 
     const [month, best] = [...months.entries()].sort(([a, x], [b, y]) => y.km - x.km || a.localeCompare(b))[0]
     if (best.km > 0) records.push({ kind: 'bestMonth', month, km: best.km, count: best.count })
   }
+
+  // The longest stretch without a trip, in whole local days between two trips (a week at least).
+  const byDate = [...local].sort((a, b) => a.trip.departure.localeCompare(b.trip.departure))
+  let pause: { days: number; from: Trip; to: Trip } | undefined
+  for (let i = 1; i < byDate.length; i++) {
+    const days = Math.round((Date.parse(byDate[i].date) - Date.parse(byDate[i - 1].date)) / 86_400_000) - 1
+    if (!pause || days > pause.days) pause = { days, from: byDate[i - 1].trip, to: byDate[i].trip }
+  }
+  if (pause && pause.days >= MIN_PAUSE_DAYS) records.push({ kind: 'longestPause', ...pause })
   return records
 }

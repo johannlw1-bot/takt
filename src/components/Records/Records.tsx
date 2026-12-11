@@ -26,10 +26,12 @@ export function Records({ records, stations, onOpenTrip }: RecordsProps) {
           r.kind === 'longest' || r.kind === 'bestMonth' ? formatDistance(r.km, units, locale)
           : r.kind === 'longestTime' ? formatMinutes(r.minutes, { hours: t('unit.hours'), minutes: t('unit.minutes') })
           : r.kind === 'busiestDay' ? t('records.trips').replace('{count}', String(r.count))
+          : r.kind === 'longestPause' ? t('records.days').replace('{count}', String(r.days))
           : r.time
         const meta =
           r.kind === 'busiestDay' ? localDateLong(`${r.date}T12:00:00Z`, locale, r.tz)
           : r.kind === 'bestMonth' ? `${monthYear(`${r.month}-15T12:00:00Z`, locale)} · ${t('records.trips').replace('{count}', String(r.count))}`
+          : r.kind === 'longestPause' ? t('records.between').replace('{from}', when(r.from)).replace('{to}', when(r.to))
           : `${route(r.trip)} · ${when(r.trip)}`
         const body = (
           <>
@@ -38,7 +40,7 @@ export function Records({ records, stations, onOpenTrip }: RecordsProps) {
             <span className="records__meta">{meta}</span>
           </>
         )
-        const id = r.kind === 'busiestDay' || r.kind === 'bestMonth' ? undefined : r.trip.id
+        const id = r.kind === 'busiestDay' || r.kind === 'bestMonth' ? undefined : r.kind === 'longestPause' ? r.to.id : r.trip.id
         return (
           <li key={r.kind}>
             {id != null ? (
