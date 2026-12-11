@@ -309,6 +309,7 @@ export const de: Record<TranslationKey, string> = {
   'edit.notePlaceholder': 'Nebel über dem See, ein gutes Buch…',
   'edit.multiLeg': 'Zeiten und Linien einer Fahrt mit Umstieg kommen aus dem Fahrplan; eine Notiz kannst du ergänzen.',
   'edit.save': 'Änderungen speichern',
+  'add.recent': 'Zuletzt genutzt',
   'co2.title': 'CO₂-Bilanz',
   'co2.byCar': 'Mit dem Auto',
   'co2.yours': 'Deine Fahrten',

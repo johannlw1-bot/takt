@@ -286,3 +286,11 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Tests:** `guessMode.test.ts`; Such-Matrix (Fixtures) unverändert grün. Browser mit echter Suche (wenige Anfragen):
   Villach Markthalle → Congress Center = Bus.
 - **Screenshot:** `docs/screenshots/nachtschicht/guess-bus-{light,dark}.png`
+
+### 03:49 – P2: Zuletzt genutzte Haltestellen in der Suche
+- **Was:** Ein leeres Suchfeld zeigt unter „Zuletzt genutzt“ bis zu fünf eigene Halte (zuletzt benutzt zuerst, bei
+  Gleichstand die häufigeren; Demo-Fahrten zählen nicht). Kommt aus IndexedDB, also auch offline. Nur solange das Feld
+  den Fokus hat. `src/lib/recentStops.ts`, `src/hooks/useRecentStops.ts`.
+- **Tests:** `recentStops.test.ts`. Browser offline: Liste erscheint, Tipp übernimmt „Wien Hauptbahnhof“ – hell + dunkel.
+- **Offen:** Echte Favoriten (anheften) habe ich nicht gebaut – „zuletzt genutzt“ deckt den Alltag ab, ohne neue UI.
+- **Screenshot:** `docs/screenshots/nachtschicht/recent-stops-{light,dark}.png`

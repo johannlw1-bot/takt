@@ -1,4 +1,5 @@
 import { useId, useState } from 'react'
+import { useRecentStops } from '../../hooks/useRecentStops'
 import { useStationSearch } from '../../hooks/useStationSearch'
 import { useI18n } from '../../i18n/context'
 import { countryName } from '../../lib/format'
@@ -19,7 +20,14 @@ export function StationSearch({ label, value, onChange }: StationSearchProps) {
   const id = useId()
   const [query, setQuery] = useState(value?.name ?? '')
   const [open, setOpen] = useState(false)
-  const { results, status } = useStationSearch(open ? query : '', locale)
+  const search = useStationSearch(open ? query : '', locale)
+  // An empty field offers your recent stations (also offline).
+  const recent = useRecentStops()
+  // Only while the field has focus, so moving to the next field doesn't leave a list open.
+  const [focused, setFocused] = useState(false)
+  const showRecent = open && focused && search.status === 'idle' && query.trim().length < 2 && recent.length > 0
+  const results = showRecent ? recent : search.results
+  const status = search.status
 
   const choose = async (stop: StopCandidate) => {
     setQuery(stop.name)
@@ -60,11 +68,17 @@ export function StationSearch({ label, value, onChange }: StationSearchProps) {
           setOpen(true)
           if (value) onChange(null)
         }}
-        onFocus={() => setOpen(true)}
+        onFocus={() => {
+          setOpen(true)
+          setFocused(true)
+        }}
+        // Later than the tap on a suggestion (Safari doesn't focus buttons, so blur comes first).
+        onBlur={() => setTimeout(() => setFocused(false), 250)}
       />
       {open && (results.length > 0 || message) && (
         <ul id={`${id}-list`} className="station-search__results" role="listbox">
           {message && <li className="station-search__message">{message}</li>}
+          {showRecent && <li className="station-search__message">{t('add.recent')}</li>}
           {results.map((stop) => (
             <li key={stop.id} role="option" aria-selected={value?.id === stop.id}>
               <button type="button" className="station-search__option" onClick={() => void choose(stop)}>
@@ -75,7 +89,7 @@ export function StationSearch({ label, value, onChange }: StationSearchProps) {
               </button>
             </li>
           ))}
-          {results.length > 0 && (
+          {results.length > 0 && !showRecent && (
             <li className="station-search__attribution">
               <SearchAttribution />
             </li>

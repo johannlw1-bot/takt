@@ -307,6 +307,7 @@ export const en = {
   'edit.notePlaceholder': 'Fog over the lake, a good book…',
   'edit.multiLeg': 'Times and lines of a trip with changes come from the timetable; you can add a note.',
   'edit.save': 'Save changes',
+  'add.recent': 'Recently used',
   'co2.title': 'CO₂ balance',
   'co2.byCar': 'By car',
   'co2.yours': 'Your trips',
