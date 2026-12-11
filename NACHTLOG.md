@@ -344,3 +344,10 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Durchgesehen, passt schon:** leerer Pass (eigener Leerzustand), leeres Profil (gesperrte Abzeichen erklären sich),
   Startseite (Beispielfahrten + Hinweis), Check-in ohne Netz.
 - **Screenshot:** `docs/screenshots/nachtschicht/offline-connections-{light,dark}.png`
+
+### 04:08 – Eigene Idee: Kalender der Fahrtage (IDEEN Nr. 94/100)
+- **Was:** Im Pass neue Karte „Kalender“: das Jahr als 12 kleine Monatskalender, jeder Tag mit Fahrt gefüllt
+  (1 / 2 / 3+ Fahrten in drei Stufen der Textfarbe). Folgt dem Jahresfilter; bei „Gesamt“ das neueste Jahr.
+  Tage in Ortszeit der Abfahrtsstation. Statt GitHub-Streifen (53 Wochen wären auf 375 px 5 px klein).
+- **Tests:** `rideDays.test.ts` (Ortszeit über Mitternacht/Jahreswechsel, Montag-zuerst-Raster). Browser hell + dunkel.
+- **Screenshot:** `docs/screenshots/nachtschicht/calendar-{light,dark}.png`

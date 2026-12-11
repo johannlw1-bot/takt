@@ -289,3 +289,9 @@ empty, never to people who already have trips.
 A card list between badges and first times: the record's name left in 600, the figure right
 (tabular, 1.125rem), the trip and date below in muted text on one line. Rows that belong to a trip are
 buttons and open it. No trophies, no colors: the figure is the reward.
+
+### Ride calendar (passport)
+
+The year as twelve month calendars (3 a row on the phone, 4 from 600 px), Monday first, 2 px gaps, 2 px
+radius. A day is `--color-surface-2` when empty, then 30 % / 60 % / 100 % `--color-text` for 1 / 2 / 3+
+trips. No color scale: the rhythm is the picture. Caption: "31 Fahrtage im Jahr 2026".

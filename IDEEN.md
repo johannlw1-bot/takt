@@ -147,7 +147,7 @@ Jetzt, wo es Check-in und Live-Fahrt gibt: Was macht das Unterwegssein schöner?
 91. **Geräusch der Stadt** – verworfen: Audio-Aufnahmen = Datenschutz + Speicher. Lust 2 · – · hoch
 92. **Gesprächige Statistik** – Wetterbericht-Ton (Nr. 30) als zufällige Fußnote. Lust 2 · S · niedrig
 93. **Offline-Tafel** – verworfen fürs Erste: Fahrpläne offline wären groß und schnell veraltet. Lust 3 · – · hoch
-94. **Pendler-Kalender** – Kalender-Heatmap des Jahres (wie GitHub). Lust 4 · S · niedrig
+94. ✅ **Pendler-Kalender** – Kalender-Heatmap des Jahres (wie GitHub). Lust 4 · S · niedrig
 
 ## Favoriten Runde 3
 **86 Fehlerseite** (schützt Vertrauen), **82 Verkehrsmittel raten** und **81 Betreiber aufräumen** (Bug-Hunt-Funde),
@@ -160,7 +160,7 @@ Jetzt, wo es Check-in und Live-Fahrt gibt: Was macht das Unterwegssein schöner?
 97. **Bahnhofs-Stempel** – jede neue Station ein runder Stempel im Pass (Name + Datum), wie ein echtes Visum.
 98. **Rollender Zähler** – die km-Zahl auf der Startseite zählt beim Öffnen kurz hoch (respektiert reduced motion).
 99. **Wie gestern** – auf der Startseite „Wie gestern: Villach → Spittal 07:12“ mit einem Tipp nachtragen.
-100. **Pendler-Kalender** – Monatsraster mit Punkten pro gefahrenem Tag, wie GitHub-Kacheln, nur ruhig.
+100. ✅ **Pendler-Kalender** – Monatsraster mit Punkten pro gefahrenem Tag, wie GitHub-Kacheln, nur ruhig.
 101. **Notiz-Suche** – Fahrten nach Notiztext filtern („Nebel“).
 102. **Live-Punkt auf der Karte** – während der Live-Fahrt ein Punkt auf der geschätzten Position.
 103. **Zeitraffer (Labor)** – alle Fahrten eines Jahres nacheinander auf dem Globus abspielen.

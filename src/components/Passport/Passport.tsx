@@ -22,6 +22,7 @@ import { PassportHighlights } from '../PassportHighlights/PassportHighlights'
 import { PeriodFilter } from '../PeriodFilter/PeriodFilter'
 import { TopLines } from '../TopLines/TopLines'
 import { WrappedButton } from '../Wrapped/WrappedButton'
+import { RideCalendar } from '../RideCalendar/RideCalendar'
 import { WeekdayChart } from '../WeekdayChart/WeekdayChart'
 import './Passport.css'
 
@@ -131,6 +132,9 @@ export function Passport({ trips, stations, visible, onOpenTrip, onAddTrip, onOp
             </PassportSection>
             <PassportSection title={t('passport.weekdays')}>
               <WeekdayChart counts={stats.weekdays} />
+            </PassportSection>
+            <PassportSection title={t('calendar.title')}>
+              <RideCalendar trips={real} stations={stationsById} year={period === 'all' ? years[0] : period} />
             </PassportSection>
             <PassportSection title={t('passport.map')}>
               <Suspense fallback={<div className="passport__map-placeholder" />}>
