@@ -13,6 +13,7 @@ export const de: Record<TranslationKey, string> = {
   'add.title': 'Neue Fahrt',
   'add.close': 'Schließen',
   'add.back': 'Zurück',
+  'add.yourRoutes': 'Deine Strecken',
   'add.from': 'Von',
   'add.to': 'Nach',
   'add.date': 'Datum',

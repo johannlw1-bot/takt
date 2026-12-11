@@ -19,6 +19,12 @@ export function StationSearch({ label, value, onChange }: StationSearchProps) {
   const { t, locale } = useI18n()
   const id = useId()
   const [query, setQuery] = useState(value?.name ?? '')
+  // A stop set from outside (a "your routes" shortcut) shows its name; typing clears the value, not the text.
+  const [shownValue, setShownValue] = useState(value)
+  if (value !== shownValue) {
+    setShownValue(value)
+    if (value) setQuery(value.name)
+  }
   const [open, setOpen] = useState(false)
   const search = useStationSearch(open ? query : '', locale)
   // An empty field offers your recent stations (also offline).

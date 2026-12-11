@@ -553,3 +553,14 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   Element über die 390 px hinausragt (Karte/Jahres-Chips ausgenommen): **nichts**. Optisch keine Brüche, Plurale
   stimmen („31 trips“, „1 Country“ → „Countries“-Label ok).
 - **Screenshot:** `docs/screenshots/nachtschicht/english-passport-light.png`
+
+### 05:01 – Eigene Idee: „Deine Strecken“ beim Nachtragen (IDEEN Nr. 167) + Bug in der Haltesuche
+- **Was:** „Fahrt nachtragen“/„Ich fahre jetzt“ zeigen über Von/Nach bis zu drei meistgefahrene Strecken (in ihrer
+  Richtung, ab 2×) als kleine Pillen: „Villach → Wien 16×“. Ein Tipp füllt beide Felder; danach verschwinden sie.
+  Aus IndexedDB, also auch offline. `src/lib/frequentRoutes.ts` + Test (2), `components/FrequentRoutes/*`,
+  `routeStops()` aus `returnTrip.ts` herausgezogen. DESIGN.md: „Shortcut pill“.
+- **Bug gefunden und behoben:** `StationSearch` übernahm den Wert nur beim ersten Anzeigen – von außen gesetzte Halte
+  blieben als leeres Feld stehen (Wert gesetzt, Text leer). Jetzt folgt der Text einem neu gesetzten Wert; Tippen
+  leert weiterhin nur den Wert. Gegenprobe: „Rückfahrt nachtragen“ füllt weiter richtig.
+- **Browser:** Pillen → Tipp → „Villach Hbf“ / „Wien Hauptbahnhof“ – hell + dunkel.
+- **Screenshots:** `docs/screenshots/nachtschicht/your-routes-{light,dark}.png`

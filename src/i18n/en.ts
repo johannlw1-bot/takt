@@ -11,6 +11,7 @@ export const en = {
   'add.title': 'New trip',
   'add.close': 'Close',
   'add.back': 'Back',
+  'add.yourRoutes': 'Your routes',
   'add.from': 'From',
   'add.to': 'To',
   'add.date': 'Date',

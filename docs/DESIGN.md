@@ -117,6 +117,9 @@ Thin line icons, **1.7 px stroke** (`--icon-stroke`), round caps and joins, 24 �
   variant (text color) is used for the "+" next to the primary action.
 - **Link:** muted, underlined; red (`--color-danger`) for destructive actions, always confirmed.
 
+- **Shortcut pill:** a small secondary pill (44 px, 0.875rem) for one-tap choices that sit above a
+  form, e.g. "Your routes" (`Villach → Wien 16×`, the count muted). Wraps; never filled.
+
 ### Segment pill
 
 Mutually exclusive options (period, language, appearance, units): a pill on the surface with a

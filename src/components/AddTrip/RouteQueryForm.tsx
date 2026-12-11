@@ -1,6 +1,7 @@
 import type { FormEvent } from 'react'
 import { useI18n } from '../../i18n/context'
 import type { StopCandidate } from '../../providers/types'
+import { FrequentRoutes } from '../FrequentRoutes/FrequentRoutes'
 import { SegmentedControl } from '../SegmentedControl/SegmentedControl'
 import { StationSearch } from '../StationSearch/StationSearch'
 
@@ -34,6 +35,7 @@ export function RouteQueryForm({ value, onChange, onSubmit, onManual, busy }: Ro
 
   return (
     <form className="add-trip__form" onSubmit={submit}>
+      {!value.from && !value.to && <FrequentRoutes onPick={(stops) => set(stops)} />}
       <StationSearch label={t('add.from')} value={value.from} onChange={(from) => set({ from })} />
       <StationSearch label={t('add.to')} value={value.to} onChange={(to) => set({ to })} />
       <SegmentedControl

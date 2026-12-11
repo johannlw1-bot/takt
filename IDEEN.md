@@ -238,7 +238,7 @@ Favoriten: 133 Strecke für alle ergänzen (macht den CSV-Import rund), 129 Schw
 164. ✅ **Jahresvergleich** – im Pass: 2026 vs. 2025 (km, Fahrten) als zwei ruhige Balken.
 165. **Mehr Netze** – Linz, Innsbruck, Salzburg (Obus!) als gebündelte Netzlisten.
 166. **Obus als eigenes Verkehrsmittel?** – Salzburg/Linz; erst Johann fragen (Kategorie-Änderung).
-167. **Wiederholte Pendelstrecke erkennen** – „Villach ⇄ Spittal 12× – als Favorit anheften?“
+167. ✅ **Wiederholte Pendelstrecke erkennen** (als „Deine Strecken“) – „Villach ⇄ Spittal 12× – als Favorit anheften?“
 168. **Heute-Karte** – an einem Tag mit Fahrten oben „Heute: 2 Fahrten, 64 km“.
 169. **Fahrt-Teilen als Text** – „Villach → Wien, RJX 638, 3 h 34“ in die Zwischenablage.
 170. **Kalender-Export (.ics)** einer geplanten Fahrt.
