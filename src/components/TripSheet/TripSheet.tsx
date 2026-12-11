@@ -5,6 +5,7 @@ import { stopsOf } from '../../lib/stops'
 import { TIGHT_MIN, transferMinutes } from '../../lib/transfers'
 import type { Station, Trip } from '../../types/transit'
 import { BottomSheet } from '../BottomSheet/BottomSheet'
+import { CalendarExport } from '../CalendarExport/CalendarExport'
 import { LinePlate } from '../LinePlate/LinePlate'
 import { StopList } from '../StopList/StopList'
 import { TripDetailsAction } from '../TripDetailsAction/TripDetailsAction'
@@ -57,6 +58,7 @@ export function TripSheet({ trip, stations, peekHeight, onLogAgain }: TripSheetP
           </section>
         )
       })}
+      <CalendarExport trip={trip} stations={stations} />
       {onLogAgain && (
         <div className="trip-sheet__again" role="group" aria-labelledby="trip-sheet-again">
           <p id="trip-sheet-again" className="trip-sheet__again-title">{t('detail.logAgain')}</p>

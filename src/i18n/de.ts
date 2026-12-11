@@ -116,6 +116,7 @@ export const de: Record<TranslationKey, string> = {
   'unit.minutes': 'min',
   'detail.stopOnce': 'Zum ersten Mal hier',
   'detail.stopVisits': '{count} Fahrten hier · seit {first}',
+  'detail.addToCalendar': 'In den Kalender',
   'detail.closeStop': 'Schließen',
   'detail.trackMissing': "Die Halte sind bekannt; die Linie führt von Halt zu Halt, bis der genaue Streckenverlauf geladen ist.",
   'detail.roadOnly': 'Die Linie folgt dem Straßennetz. Halte und Zeiten aus dem Fahrplan fehlen noch.',

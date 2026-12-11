@@ -241,7 +241,7 @@ Favoriten: 133 Strecke für alle ergänzen (macht den CSV-Import rund), 129 Schw
 167. ✅ **Wiederholte Pendelstrecke erkennen** (als „Deine Strecken“) – „Villach ⇄ Spittal 12× – als Favorit anheften?“
 168. **Heute-Karte** – an einem Tag mit Fahrten oben „Heute: 2 Fahrten, 64 km“.
 169. ✅ **Fahrt-Teilen als Text** – „Villach → Wien, RJX 638, 3 h 34“ in die Zwischenablage.
-170. **Kalender-Export (.ics)** einer geplanten Fahrt.
+170. ✅ **Kalender-Export (.ics)** einer geplanten Fahrt.
 171. **Druck-Pass** – A4 print-CSS.
 172. **Rückwärts-Replay** (Labor) – Fahrt rückwärts abspielen. Nein: wertlos. Gestrichen.
 173. **Sitzplatz-Feld** in der Bearbeitung.

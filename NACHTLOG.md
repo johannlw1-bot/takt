@@ -595,3 +595,11 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Offen:** Die Vollbild-Panels (Nachtragen, Bearbeiten, Einchecken) schließen nicht mit Escape – bewusst nicht
   angefasst (dort gehen Eingaben verloren; bräuchte eine Rückfrage). Frage an Johann.
 - **Screenshot:** `docs/screenshots/nachtschicht/detail-focus-light.png`
+
+### 05:08 – Eigene Idee: Geplante Fahrt in den Kalender (IDEEN Nr. 170)
+- **Was:** Bei Fahrten, die noch bevorstehen, steht im Fahrtblatt „In den Kalender“. Lädt eine .ics-Datei (offline
+  erzeugt): Titel „RJX 638 Villach Hbf → Wien Hauptbahnhof“, Ort = Abfahrtshalt, Zeiten in UTC (jeder Kalender zeigt
+  sie richtig), bei Umstiegen die Teilstrecken und die Notiz in der Beschreibung; Sonderzeichen nach RFC 5545
+  maskiert. Vergangene Fahrten: kein Knopf. `src/lib/ics.ts` + Test (2), `components/CalendarExport/*`.
+- **Browser:** Download `transitly-2026-12-15.ics` ausgelesen (DTSTART 06:13Z = 07:13 Wien) – hell + dunkel.
+- **Screenshot:** `docs/screenshots/nachtschicht/calendar-export-{light,dark}.png`
