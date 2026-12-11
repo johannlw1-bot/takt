@@ -564,3 +564,11 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   leert weiterhin nur den Wert. Gegenprobe: „Rückfahrt nachtragen“ füllt weiter richtig.
 - **Browser:** Pillen → Tipp → „Villach Hbf“ / „Wien Hauptbahnhof“ – hell + dunkel.
 - **Screenshots:** `docs/screenshots/nachtschicht/your-routes-{light,dark}.png`
+
+### 05:02 – Eigene Idee: Fahrt als Text kopieren (IDEEN Nr. 169)
+- **Was:** Im „Fahrt teilen“-Dialog unter den Knöpfen ein Link „Als Text kopieren“ – für Chats, in denen ein Bild zu
+  viel ist. Drei Zeilen aus denselben Daten wie die Karte:
+  „Villach → Wien / RJX 638 · Dienstag, 15. Dez. 2026 · 07:13 – 10:47 / 375 km · 3 h 34 min · 52 kg CO₂ gespart“.
+  Status „Kopiert“ bzw. „Kopieren nicht möglich“. `shareText()` + Test.
+- **Browser:** Zwischenablage ausgelesen, Text stimmt – hell + dunkel.
+- **Screenshot:** `docs/screenshots/nachtschicht/share-text-{light,dark}.png`

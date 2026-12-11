@@ -41,3 +41,12 @@
   gap: var(--space-3);
   margin-top: var(--space-4);
 }
+
+.share-card__copy {
+  display: flex;
+  margin: var(--space-3) auto 0;
+}
+
+.share-card__copy + .share-card__note {
+  text-align: center;
+}

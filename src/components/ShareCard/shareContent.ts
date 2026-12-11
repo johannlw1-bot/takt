@@ -29,3 +29,16 @@ export function shareContent(trip: Trip, stations: Map<string, Station>, t: I18n
     attribution: t('share.attribution'),
   }
 }
+
+/**
+ * The same card as plain text, for a chat: "Villach → Wien / RJX 638 · Tue, 15 Dec 2026 · 07:13 – 10:47 /
+ * 375 km · 3 h 34 min · 52 kg CO₂ saved". Distance and time speak for themselves; the CO₂ figure keeps its label.
+ */
+export function shareText(content: ShareCardContent): string {
+  const [distance, duration, co2] = content.stats
+  return [
+    `${content.from} → ${content.to}`,
+    [content.lines.map((l) => l.label).join(', '), content.when].filter(Boolean).join(' · '),
+    [distance?.value, duration?.value, co2 && `${co2.value} ${co2.label}`].filter((v) => v && v !== '–').join(' · '),
+  ].join('\n')
+}

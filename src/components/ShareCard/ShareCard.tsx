@@ -4,7 +4,7 @@ import { shareFileName } from '../../lib/shareCard'
 import { useSettings } from '../../settings/context'
 import type { Station, Trip } from '../../types/transit'
 import { drawShareCard } from './drawShareCard'
-import { shareContent } from './shareContent'
+import { shareContent, shareText } from './shareContent'
 import './ShareCard.css'
 
 interface ShareCardProps {
@@ -24,6 +24,7 @@ export function ShareCard({ trip, stations, onClose }: ShareCardProps) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const [file, setFile] = useState<File | null>(null)
   const [failed, setFailed] = useState(false)
+  const [copied, setCopied] = useState<boolean | null>(null)
   const content = shareContent(trip, stations, t, locale, settings.units)
   const name = shareFileName(content.from, content.to, trip.departure)
 
@@ -70,6 +71,12 @@ export function ShareCard({ trip, stations, onClose }: ShareCardProps) {
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
 
+  const copy = () =>
+    navigator.clipboard
+      .writeText(shareText(content))
+      .then(() => setCopied(true))
+      .catch(() => setCopied(false))
+
   return (
     <dialog
       ref={dialog}
@@ -92,6 +99,14 @@ export function ShareCard({ trip, stations, onClose }: ShareCardProps) {
           {t(canShareFile ? 'share.share' : 'share.save')}
         </button>
       </div>
+      <button type="button" className="btn btn--link share-card__copy" onClick={() => void copy()}>
+        {t('share.copyText')}
+      </button>
+      {copied != null && (
+        <p className="share-card__note" role="status">
+          {t(copied ? 'share.copied' : 'share.copyFailed')}
+        </p>
+      )}
     </dialog>
   )
 }
