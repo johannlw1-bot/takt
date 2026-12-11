@@ -295,3 +295,9 @@ buttons and open it. No trophies, no colors: the figure is the reward.
 The year as twelve month calendars (3 a row on the phone, 4 from 600 px), Monday first, 2 px gaps, 2 px
 radius. A day is `--color-surface-2` when empty, then 30 % / 60 % / 100 % `--color-text` for 1 / 2 / 3+
 trips. No color scale: the rhythm is the picture. Caption: "31 Fahrtage im Jahr 2026".
+
+### Live dot (start map)
+
+While checked in, the start map shows where the vehicle is about now: a 6 px dot in `--color-live` with
+a 2.5 px `--color-surface` ring, above the trip lines. It moves every 10 s along the track by the
+timetable (waits at stops). The live color is right here: it is the live state.

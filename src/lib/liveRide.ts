@@ -14,8 +14,9 @@ export interface ActiveRide {
   checkedInAt: string
 }
 
-const departs = (p: MotisPlace) => Date.parse(p.departure ?? p.scheduledDeparture ?? p.arrival ?? '')
-const arrives = (p: MotisPlace) => Date.parse(p.arrival ?? p.scheduledArrival ?? p.departure ?? '')
+/** When the vehicle leaves / reaches a stop (real time if known, else scheduled). */
+export const departs = (p: MotisPlace) => Date.parse(p.departure ?? p.scheduledDeparture ?? p.arrival ?? '')
+export const arrives = (p: MotisPlace) => Date.parse(p.arrival ?? p.scheduledArrival ?? p.departure ?? '')
 
 export interface RideState {
   phase: 'before' | 'riding' | 'arrived'

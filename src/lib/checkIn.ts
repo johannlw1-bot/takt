@@ -108,7 +108,7 @@ export function boardingIndex(stops: MotisPlace[], departure: Departure): number
 }
 
 /** The point of `line` nearest to `p`, searching from index `from` on (tracks can loop). */
-function nearestIndex(line: LonLat[], p: LonLat, from: number): number {
+export function nearestIndex(line: LonLat[], p: LonLat, from: number): number {
   let best = from
   let bestKm = Infinity
   for (let i = from; i < line.length; i++) {

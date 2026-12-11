@@ -162,7 +162,7 @@ Jetzt, wo es Check-in und Live-Fahrt gibt: Was macht das Unterwegssein schöner?
 99. **Wie gestern** – auf der Startseite „Wie gestern: Villach → Spittal 07:12“ mit einem Tipp nachtragen.
 100. ✅ **Pendler-Kalender** – Monatsraster mit Punkten pro gefahrenem Tag, wie GitHub-Kacheln, nur ruhig.
 101. **Notiz-Suche** – Fahrten nach Notiztext filtern („Nebel“).
-102. **Live-Punkt auf der Karte** – während der Live-Fahrt ein Punkt auf der geschätzten Position.
+102. ✅ **Live-Punkt auf der Karte** – während der Live-Fahrt ein Punkt auf der geschätzten Position.
 103. **Zeitraffer (Labor)** – alle Fahrten eines Jahres nacheinander auf dem Globus abspielen.
 104. **Abfahrts-Ton (Labor)** – leiser Gong beim Check-in, abschaltbar.
 105. **Halte zählen** – „237 verschiedene Halte“ als Zahl im Profil.

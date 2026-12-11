@@ -363,3 +363,13 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Nachtrag:** Der erste Commit dieser Runde (9ddff9b) ging durch, obwohl `npm run build` am neuen Test scheiterte
   (`node:fs` ohne Node-Typen) – meine Befehlskette brach nicht ab. Sofort korrigiert: der Test liest die Quellen jetzt
   per `import.meta.glob`. Commits hängen ab jetzt per `&&` an Build, Lint und Tests.
+
+### 04:12 – Eigene Idee: Live-Punkt auf der Karte (IDEEN Nr. 68/102)
+- **Was:** Eingecheckt zeigt die Startkarte einen Punkt in der Live-Farbe, wo der Zug laut Fahrplan gerade ist:
+  am Einstiegshalt bis zur Abfahrt, dazwischen entlang des echten Gleisverlaufs (zeitlich zwischen zwei Halten
+  interpoliert), steht beim Halt, solange der Zug dort wartet. Alle 10 s neu. `src/lib/livePosition.ts`,
+  `components/LiveRide/LiveDot.tsx` (über `onMap`, MapLibre nur als Typ – Bundle-Wächter grün).
+- **Tests:** `livePosition.test.ts` (vor Abfahrt, unterwegs > 30 km von beiden Halten, Halt in Salzburg).
+  Browser: Check-in NJ 40236 mit Fixtures, +65 min → Punkt zwischen Villach und Salzburg – hell + dunkel.
+- **Idee für später:** Karte beim Einchecken auf die Fahrt schwenken (nicht gebaut, vorsichtig).
+- **Screenshot:** `docs/screenshots/nachtschicht/live-dot-{light,dark}.png`

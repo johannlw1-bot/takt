@@ -1,6 +1,8 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { lazy, Suspense, useMemo, useState } from 'react'
+import type { Map as MapLibreMap } from 'maplibre-gl'
 import { BadgeToast } from './components/BadgeToast/BadgeToast'
+import { LiveDot } from './components/LiveRide/LiveDot'
 import { Passport } from './components/Passport/Passport'
 import { ProfilePage } from './components/ProfilePage/ProfilePage'
 import { SettingsSheet } from './components/SettingsSheet/SettingsSheet'
@@ -27,6 +29,7 @@ function App() {
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [focus, setFocus] = useState<{ tripId: number; nonce: number } | null>(null)
   const [tab, setTab] = useState<Tab>('trips')
+  const [homeMap, setHomeMap] = useState<MapLibreMap | null>(null)
   const detail = useDetailHistory()
   const badgeNotice = useBadgeNotice()
 
@@ -76,7 +79,8 @@ function App() {
           onOpenSettings={openSettings}
           map={
             <Suspense fallback={null}>
-              <TripMap trips={trips ?? []} stations={stationsById} flyTo={focus} padding={CARD_PADDING} cooperative onSelectTrip={openTrip} />
+              <TripMap trips={trips ?? []} stations={stationsById} flyTo={focus} padding={CARD_PADDING} cooperative onSelectTrip={openTrip} onMap={setHomeMap} />
+              <LiveDot map={homeMap} />
             </Suspense>
           }
         />
