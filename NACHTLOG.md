@@ -632,3 +632,12 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Frage an Johann:** „km dieses Jahr“, Pass und Abzeichen zählen geplante Fahrten schon mit (war schon vorher so).
   Erst ab Abfahrt zählen? Nicht geändert – betrifft viele Zahlen und Abzeichen-Zeitpunkte.
 - **Screenshot:** `docs/screenshots/nachtschicht/coming-up-{light,dark}.png`
+
+### 05:15 – Eigene Idee: Import sagt, was er übersprungen hat (IDEEN Nr. 215)
+- **Was:** Der JSON-Import meldet jetzt „3 neue Fahrten importiert. 1 war schon da. 1 Eintrag war unlesbar und wurde
+  übersprungen.“ statt nur der Zahl – mit Einzahl/Mehrzahl in beiden Sprachen.
+- **Bug nebenbei:** Stand dieselbe Fahrt zweimal in einer Datei, wurde sie zweimal angelegt. Jetzt nur einmal.
+- `importDataReport()` in `src/db/backup.ts` (`importData()` bleibt, liefert weiter die Zahl); Test für
+  Duplikate (auch in der Datei) und unlesbare Einträge.
+- **Browser:** Datei mit 3 neuen, 1 doppelten, 1 kaputten Eintrag zweimal importiert – Meldungen stimmen – hell + dunkel.
+- **Screenshot:** `docs/screenshots/nachtschicht/import-report-{light,dark}.png`

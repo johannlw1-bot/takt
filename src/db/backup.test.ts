@@ -2,7 +2,7 @@ import 'fake-indexeddb/auto'
 import Dexie from 'dexie'
 import { afterEach, describe, expect, it } from 'vitest'
 import type { Station, Trip } from '../types/transit'
-import { exportData, ImportError, importData } from './backup'
+import { exportData, ImportError, importData, importDataReport } from './backup'
 import { db, saveTrip } from './db'
 
 const stations: Station[] = [
@@ -55,6 +55,14 @@ describe('export and import', () => {
     await db.trips.clear()
     expect(await importData(text)).toBe(1)
     expect((await db.trips.toArray())[0]).toMatchObject({ note: 'Nebel über dem Wörthersee', editedAt: '2026-12-02T08:00:00Z' })
+  })
+
+  it('reports duplicates (also within the file) and unreadable entries', async () => {
+    await saveTrip(trip, stations)
+    const other = { ...trip, departure: '2026-12-02T07:25:00Z' }
+    const file = { app: 'takt', version: 1, exportedAt: '', stations, trips: [trip, other, other, { broken: true }, null] }
+    expect(await importDataReport(JSON.stringify(file))).toEqual({ added: 1, duplicates: 2, unreadable: 2 })
+    expect(await db.trips.count()).toBe(2)
   })
 
   it('rejects files that are not an export', async () => {

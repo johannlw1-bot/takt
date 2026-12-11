@@ -292,7 +292,7 @@ Favoriten: 185/186 Notizen im Export (Datensicherheit!), 182 Datenschutz-Seite, 
 212. **Einstellungen: Startseite wählen** (Fahrten/Pass).
 213. **Mehrsprachige Stationsnamen** – „Wien“ statt „Vienna“ je nach Sprache (Photon liefert).
 214. **Dauer-Format überall einheitlich** – „3 h 34 min“ vs. „3h34“ prüfen.
-215. **Fehlertoleranz Import**: kaputte Einträge zählen und melden („2 übersprungen“).
+215. ✅ **Fehlertoleranz Import**: kaputte Einträge zählen und melden („2 übersprungen“).
 216. **Backup-Erinnerung auch nach Import großer CSV**? – CSV ist keine Sicherung: ja, erinnert.
 217. **Leere Zustände prüfen** – Pass mit 1 Fahrt, Profil ohne Netze-Fortschritt.
 218. ✅ **Lange Haltenamen im Fahrtblatt** – Umbruch prüfen (z. B. „Klagenfurt am Wörthersee Hauptbahnhof“).

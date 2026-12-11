@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { clearAllData, ImportError, importData } from '../../db/backup'
+import { clearAllData, ImportError, importDataReport } from '../../db/backup'
 import { useI18n } from '../../i18n/context'
 import { downloadBackup } from '../../lib/downloadBackup'
 import { isDataKept, keepData } from '../../lib/persist'
@@ -29,11 +29,18 @@ export function DataSection({ onCleared }: { onCleared: () => void }) {
   const upload = async (file: File | undefined) => {
     if (!file) return
     try {
-      const count = await importData(await file.text())
-      if (count > 0) setKept(await keepData())
+      const report = await importDataReport(await file.text())
+      if (report.added > 0) setKept(await keepData())
       // The file just imported is itself a backup of these trips.
-      if (count > 0) updateSettings({ lastExportAt: new Date().toISOString() })
-      setMessage({ text: t('settings.data.imported').replace('{count}', String(count)) })
+      if (report.added > 0) updateSettings({ lastExportAt: new Date().toISOString() })
+      const counted = (key: 'imported' | 'duplicates' | 'unreadable', count: number) =>
+        t(`settings.data.${key}.${count === 1 ? 'one' : 'other'}`).replace('{count}', String(count))
+      const parts = [
+        counted('imported', report.added),
+        report.duplicates > 0 && counted('duplicates', report.duplicates),
+        report.unreadable > 0 && counted('unreadable', report.unreadable),
+      ]
+      setMessage({ text: parts.filter(Boolean).join(' ') })
     } catch (e) {
       setMessage({ text: e instanceof ImportError ? t('settings.data.importError') : t('add.error'), error: true })
     } finally {
