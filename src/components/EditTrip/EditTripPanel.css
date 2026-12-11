@@ -1,0 +1,7 @@
+.edit-trip__note {
+  min-height: 5.5em;
+  resize: vertical;
+  font: inherit;
+  line-height: 1.4;
+  padding-block: var(--space-3);
+}

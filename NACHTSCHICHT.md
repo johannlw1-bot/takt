@@ -70,7 +70,7 @@ Arbeite in kleinen, abgeschlossenen Schritten (max. ca. 45 min pro Aufgabe). Lie
 - [ ] Barrierefreiheit: Kontraste, Fokus, Screenreader-Labels, reduzierte Bewegung.
 - [ ] Onboarding beim ersten Start (2–3 ruhige Screens: was die App kann, Standort-Erklärung).
 - [ ] Leere Zustände und Fehlermeldungen überall menschlich und hilfreich.
-- [ ] Fahrten bearbeiten (Zeiten, Linie, Verkehrsmittel, Notiz).
+- [x] Fahrten bearbeiten (Zeiten, Linie, Verkehrsmittel, Notiz).
 - [ ] Favoriten/zuletzt genutzte Haltestellen in der Suche.
 - [ ] Import: CSV und Träwelling-Export (falls offenes Format), mit Vorschau.
 

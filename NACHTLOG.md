@@ -266,3 +266,14 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   und „Kundenservice“ entfernt. Nur Anzeige – gespeicherte Daten bleiben unverändert. `src/lib/operators.ts`.
 - **Tests:** `operators.test.ts`. Browser hell + dunkel.
 - **Screenshot:** `docs/screenshots/nachtschicht/operator-{light,dark}.png`
+
+### 03:47 – P2: Fahrten bearbeiten
+- **Was:** Stift-Knopf in der Fahrtansicht (nur echte Fahrten). Einteilige Fahrten: Verkehrsmittel, Datum, Abfahrt,
+  Ankunft, Linie. Mehrteilige: nur Notiz (Zeiten kommen aus dem Fahrplan). Neu für alle: eine **Notiz**, kursiv im
+  Fahrtblatt. Neues Feld `note` (+ `editedAt`) ist nicht indiziert → keine Schema-Änderung, Export enthält es.
+- **Stimmig bleiben:** Eine neue Abfahrt verschiebt alle Zeiten (Etappe, Halte) um denselben Betrag; eine unveränderte
+  Ankunft wandert mit; eine Ankunft „vor“ der Abfahrt gilt als nächster Tag (Nachtzug).
+- **Bug unterwegs gefunden:** Erst bekam man beim Verschieben der Abfahrt um 1 min eine 24-h-Fahrt (alte Ankunft lag
+  „vorher“). Behoben, mit Test.
+- **Tests:** `editTrip.test.ts` (5). Browser: Döbriach → Spittal auf Bus, 07:42–08:15, Notiz – hell + dunkel.
+- **Screenshots:** `docs/screenshots/nachtschicht/edit-{form,saved}-{light,dark}.png`

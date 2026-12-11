@@ -37,3 +37,18 @@ export function nowLocal(): { date: string; time: string } {
     time: `${pad(d.getHours())}:${pad(d.getMinutes())}`,
   }
 }
+
+/** Wall-clock date ("YYYY-MM-DD") and time ("HH:MM") of an instant in `tz` (device zone without). */
+export function zonedParts(iso: string, tz?: string): { date: string; time: string } {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: tz,
+    hourCycle: 'h23',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).formatToParts(new Date(iso))
+  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? ''
+  return { date: `${get('year')}-${get('month')}-${get('day')}`, time: `${get('hour')}:${get('minute')}` }
+}

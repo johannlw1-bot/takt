@@ -39,6 +39,7 @@ export function TripSummary({ trip, stations }: TripSummaryProps) {
       <p className="trip-summary__when">
         {localDateLong(trip.departure, locale, tz)} · {times}
       </p>
+      {trip.note && <p className="trip-summary__note">{trip.note}</p>}
       <StatsRow
         items={[
           { label: t('detail.distance'), value: formatDistance(km, units, locale) },

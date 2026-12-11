@@ -86,4 +86,8 @@ export interface Trip {
   legs: Leg[]
   source: 'transitous' | 'manual' | 'demo'
   createdAt: string
+  /** A line of the user's own ("Nebel über dem Wörthersee"). Not indexed: no schema change. */
+  note?: string
+  /** When the user last edited the trip by hand. */
+  editedAt?: string
 }
