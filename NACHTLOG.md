@@ -647,3 +647,11 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   umgestiegen bist“, die meistgenutzten fünf mit „5ד, „Alle 9 anzeigen“ klappt die ganze Liste auf. Durchfahren zählt
   nicht – nur Orte, an denen man wirklich war. `src/lib/stopCollection.ts` + Test, `components/StopCollection/*`.
 - **Screenshot:** `docs/screenshots/nachtschicht/your-stops-{light,dark}.png`
+
+### 05:17 – Eigene Idee: Halte im Fahrtblatt antippen (IDEEN Nr. 209)
+- **Was:** Haltenamen in der Halteliste sind Knöpfe (sehen aus wie vorher). Ein Tipp klappt das Blatt ein, die Karte
+  gleitet zum Halt (Zoom mind. 11, reduzierte Bewegung: sofort) und zeigt das Callout mit Zeit und „16 Fahrten hier“.
+- **Bug nebenbei:** Bei Fahrten ohne gespeicherte Zwischenhalte fand das Callout den angetippten Endpunkt nicht
+  (suchte nur in `leg.stops`); jetzt über `stopsOf()` wie Karte und Blatt.
+- **Browser:** „Graz Hauptbahnhof“ angetippt → Kartenmitte 15,42 / 47,07, Callout „18:38 – 18:41“ – hell + dunkel.
+- **Screenshot:** `docs/screenshots/nachtschicht/sheet-stop-pick-{light,dark}.png`

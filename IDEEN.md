@@ -286,7 +286,7 @@ Favoriten: 185/186 Notizen im Export (Datensicherheit!), 182 Datenschutz-Seite, 
 206. ✅ **Haltestellen-Sammlung** – „Du warst an 47 Halten“, Liste A–Z mit Besuchszahl.
 207. **Land-Flaggen** – nein: Emoji-Icons verboten. Gestrichen.
 208. **Ländernamen-Liste im Profil** – „Österreich · 31 Fahrten“.
-209. **Fahrtblatt: Halte tippbar** – springt auf der Karte zum Halt + Callout.
+209. ✅ **Fahrtblatt: Halte tippbar** – springt auf der Karte zum Halt + Callout.
 210. **Tastenkürzel** – „n“ = nachtragen, „/“ = suchen (Desktop).
 211. **Druckansicht des Passes** – @media print.
 212. **Einstellungen: Startseite wählen** (Fahrten/Pass).

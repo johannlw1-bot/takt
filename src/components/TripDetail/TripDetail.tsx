@@ -1,6 +1,8 @@
 import type { Map as MapLibreMap } from 'maplibre-gl'
 import { lazy, Suspense, useState } from 'react'
 import { useI18n } from '../../i18n/context'
+import { reducedMotion } from '../../lib/motion'
+import { stopsOf } from '../../lib/stops'
 import { useLab } from '../../settings/lab'
 import type { Station, Trip } from '../../types/transit'
 import { ConfirmDialog } from '../ConfirmDialog/ConfirmDialog'
@@ -40,7 +42,17 @@ export function TripDetail({ trips, stations, tripId, onBack, backLabel, onDelet
   const [sharing, setSharing] = useState(false)
   const [editing, setEditing] = useState(false)
   const trip = trips.find((tr) => tr.id === tripId)
-  const pickedStop = picked && trip?.legs[picked.leg]?.stops?.[picked.stop]
+  // Through stopsOf: legs without saved stops still have their two ends (as the map and sheet show them).
+  const pickedLeg = picked && trip?.legs[picked.leg]
+  const pickedStop = pickedLeg ? stopsOf(pickedLeg, stations)[picked.stop] : undefined
+  const padding = { top: DETAIL_HEADER, bottom: SHEET_PEEK + 16, left: 64, right: 80 }
+  // A stop tapped in the sheet: pick it and bring it into view on the map.
+  const pickFromSheet = (leg: number, stop: number) => {
+    const target = trip && stopsOf(trip.legs[leg], stations)[stop]
+    if (!trip?.id || !target) return
+    setPicked({ tripId: trip.id, leg, stop })
+    map?.easeTo({ center: [target.lon, target.lat], zoom: Math.max(map.getZoom(), 11), padding, duration: reducedMotion() ? 0 : 700 })
+  }
   const backRef = useDetailKeyboard(onBack, picked ? () => setPicked(null) : undefined)
   return (
     <div className="trip-detail">
@@ -49,7 +61,7 @@ export function TripDetail({ trips, stations, tripId, onBack, backLabel, onDelet
           trips={trips}
           stations={stations}
           focusTripId={tripId}
-          padding={{ top: DETAIL_HEADER, bottom: SHEET_PEEK + 16, left: 64, right: 80 }}
+          padding={padding}
           zoomButtons
           onSelectStop={setPicked}
           onMap={setMap}
@@ -78,8 +90,8 @@ export function TripDetail({ trips, stations, tripId, onBack, backLabel, onDelet
           )}
         </div>
       </div>
-      {pickedStop && <StopCallout stop={pickedStop} tz={stations.get(trip.originId)?.tz} trips={trips} onClose={() => setPicked(null)} />}
-      {trip && <TripSheet trip={trip} stations={stations} peekHeight={SHEET_PEEK} onLogAgain={onLogAgain} />}
+      {pickedStop && trip && <StopCallout stop={pickedStop} tz={stations.get(trip.originId)?.tz} trips={trips} onClose={() => setPicked(null)} />}
+      {trip && <TripSheet trip={trip} stations={stations} peekHeight={SHEET_PEEK} onLogAgain={onLogAgain} onPickStop={pickFromSheet} />}
       {editing && trip && <EditTripPanel trip={trip} stations={stations} onClose={() => setEditing(false)} />}
       {sharing && trip && <ShareCard trip={trip} stations={stations} onClose={() => setSharing(false)} />}
       <ConfirmDialog

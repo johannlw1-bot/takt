@@ -18,10 +18,12 @@ interface TripSheetProps {
   peekHeight: number
   /** Log the way back, or the same way again (missing for demo trips). */
   onLogAgain?: (back: boolean) => void
+  /** A stop tapped in the list (leg and stop index): the sheet steps aside for the map. */
+  onPickStop?: (leg: number, stop: number) => void
 }
 
 /** The sheet over the detail map: summary on top, then the stops of every leg. */
-export function TripSheet({ trip, stations, peekHeight, onLogAgain }: TripSheetProps) {
+export function TripSheet({ trip, stations, peekHeight, onLogAgain, onPickStop }: TripSheetProps) {
   const { t } = useI18n()
   const [expanded, setExpanded] = useState(false)
   const tz = stations.get(trip.originId)?.tz
@@ -54,7 +56,17 @@ export function TripSheet({ trip, stations, peekHeight, onLogAgain }: TripSheetP
                 {leg.headsign && <span className="trip-sheet__headsign">→ {leg.headsign}</span>}
               </h3>
             )}
-            <StopList stops={stops} tz={tz} />
+            <StopList
+              stops={stops}
+              tz={tz}
+              onPick={
+                onPickStop &&
+                ((stop) => {
+                  setExpanded(false)
+                  onPickStop(i, stop)
+                })
+              }
+            />
           </section>
         )
       })}
