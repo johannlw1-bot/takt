@@ -414,3 +414,9 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   wählt zusätzlich den Treffer, der das Verkehrsmittel der Zeile bedient. Plural „1 Fahrt importieren“ korrigiert.
 - **Tests:** Regressionstest in `stops.test.ts` (gegen den alten Stand geprüft: rot), `csvImport.test.ts` +1.
   Such-Matrix unverändert grün. Browser mit echter Suche: Ziel ist jetzt `…Pat:42:2128` (ÖBB-Bahnhof).
+
+### 04:27 – Eigene Idee: Tag-Ansicht im Kalender (IDEEN Nr. 143)
+- **Was:** Gefahrene Tage im Kalender sind jetzt Knöpfe (nur die, nicht alle 365 – für Screenreader). Tipp markiert den
+  Tag mit einem Ring und zeigt seine Fahrten darunter; Tipp auf eine Fahrt öffnet sie; nochmal tippen schließt.
+- **Browser:** 1. August → Döbriach → Spittal, öffnet die Fahrt – hell + dunkel.
+- **Screenshot:** `docs/screenshots/nachtschicht/calendar-day-{light,dark}.png`

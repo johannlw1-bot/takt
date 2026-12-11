@@ -134,7 +134,7 @@ export function Passport({ trips, stations, visible, onOpenTrip, onAddTrip, onOp
               <WeekdayChart counts={stats.weekdays} />
             </PassportSection>
             <PassportSection title={t('calendar.title')}>
-              <RideCalendar trips={real} stations={stationsById} year={period === 'all' ? years[0] : period} />
+              <RideCalendar trips={real} stations={stationsById} year={period === 'all' ? years[0] : period} onOpenTrip={onOpenTrip} />
             </PassportSection>
             <PassportSection title={t('passport.map')}>
               <Suspense fallback={<div className="passport__map-placeholder" />}>

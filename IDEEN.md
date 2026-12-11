@@ -208,7 +208,7 @@ Favoriten dieser Runde: 95 Umstiegszeit, 113 Onboarding, 112 Leere Zustände, 11
 140. **Distanz-Vergleiche** – „so weit wie Wien–Paris“ unter der Gesamtstrecke.
 141. **Linienfarbe aus dem Feed** – Transitous liefert routeColor; als kleiner Punkt am Linienschild.
 142. **Halte-Zähler** – „87 verschiedene Halte“ im Profil.
-143. **Tag-Ansicht** – Tipp auf einen Kalendertag zeigt die Fahrten des Tages.
+143. ✅ **Tag-Ansicht** – Tipp auf einen Kalendertag zeigt die Fahrten des Tages.
 144. **Export als GPX** – eine Fahrt als Track für andere Apps.
 145. **Backup-Erinnerung** – nach 20 neuen Fahrten ohne Export ein leiser Hinweis.
 146. **Mehrere Etappen manuell** – Umstieg im Formular eintragen.

@@ -57,3 +57,25 @@
 .ride-calendar__day--3 {
   background: var(--color-text);
 }
+
+button.ride-calendar__day {
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+/* The day you tapped: a ring in the text color around its square. */
+.ride-calendar__day--picked {
+  outline: 2px solid var(--color-text);
+  outline-offset: 1px;
+}
+
+.ride-calendar__day-trips {
+  margin-top: var(--space-5);
+}
+
+.ride-calendar__day-title {
+  margin: 0 0 var(--space-2);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
