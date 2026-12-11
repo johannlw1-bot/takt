@@ -66,6 +66,14 @@ describe('mergeStops', () => {
     expect(merged[0].sources.sort()).toEqual(['osm', 'transitous'])
   })
 
+  it('a coach stop beside the station merges into the station, not the other way round', () => {
+    // Transitous lists the FlixBus stop first ("Spittal an der Drau (station Millstättersee)").
+    const coach = stop({ id: 'flix', transitousId: 'flix', name: 'Spittal-Millstättersee', lat: 46.7955, lon: 13.4886, kind: 'station', modes: ['bus'] })
+    const rail = stop({ id: 'oebb', transitousId: 'oebb', name: 'Spittal-Millstätter See', lat: 46.7958, lon: 13.4879, kind: 'major', modes: ['train', 'bus'], relevance: 0.8 })
+    const [merged] = mergeStops([[coach, rail]])
+    expect(merged).toMatchObject({ id: 'oebb', transitousId: 'oebb', lat: 46.7958, lon: 13.4879 })
+  })
+
   it('keeps same-named stops apart when they are far from each other', () => {
     const a = stop({ id: 'a', name: 'Hauptbahnhof', lat: 48.185, lon: 16.376 })
     const b = stop({ id: 'b', name: 'Hauptbahnhof', lat: 48.14, lon: 11.558 })

@@ -14,7 +14,11 @@ const KIND_RANK: Record<StopKind, number> = { major: 2, station: 1, stop: 0 }
 /** The better-ranked of two duplicates keeps its name; ids, city, country and time zone are combined. */
 function combine(a: StopCandidate, b: StopCandidate): StopCandidate {
   const [first, second] = a.relevance >= b.relevance ? [a, b] : [b, a]
-  const transitous = a.transitousId ? a : b.transitousId ? b : undefined
+  // Both from the timetable (a coach stop beside the station): the bigger stop is the identity,
+  // so "Spittal-Millstättersee" plans trains from the station, not from the FlixBus stop.
+  const transitous = [a, b]
+    .filter((x) => x.transitousId)
+    .sort((x, y) => KIND_RANK[y.kind] - KIND_RANK[x.kind] || (y.modes?.length ?? 0) - (x.modes?.length ?? 0))[0]
   return {
     ...first,
     // A Transitous id makes the stop usable for timetable queries: prefer it as identity.

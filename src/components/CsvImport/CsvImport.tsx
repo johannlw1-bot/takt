@@ -51,7 +51,7 @@ export function CsvImport({ onClose }: { onClose: () => void }) {
         {phase.kind === 'preview' && !phase.read.unknownFormat && (
           <>
             <p className="add-trip__status">
-              {t('csv.found').replace('{count}', String(phase.read.trips.length))}
+              {t(phase.read.trips.length === 1 ? 'csv.found.one' : 'csv.found.other').replace('{count}', String(phase.read.trips.length))}
               {phase.read.skipped.length > 0 && ` ${t(phase.read.skipped.length === 1 ? 'csv.skippedRows.one' : 'csv.skippedRows.other').replace('{count}', String(phase.read.skipped.length))}`}
             </p>
             <ul className="csv-import__rows card">
@@ -66,7 +66,7 @@ export function CsvImport({ onClose }: { onClose: () => void }) {
             <p className="csv-import__hint">{t('csv.hint')}</p>
             <div className="add-trip__footer">
               <button type="button" className="btn btn--primary" disabled={phase.read.trips.length === 0} onClick={() => void run(phase.read)}>
-                {t('csv.import').replace('{count}', String(phase.read.trips.length))}
+                {t(phase.read.trips.length === 1 ? 'csv.import.one' : 'csv.import.other').replace('{count}', String(phase.read.trips.length))}
               </button>
             </div>
           </>
@@ -78,7 +78,7 @@ export function CsvImport({ onClose }: { onClose: () => void }) {
         )}
         {phase.kind === 'done' && (
           <div className="add-trip__empty" role="status">
-            <p className="add-trip__empty-title">{t('csv.doneTitle').replace('{count}', String(phase.result.imported))}</p>
+            <p className="add-trip__empty-title">{t(phase.result.imported === 1 ? 'csv.doneTitle.one' : 'csv.doneTitle.other').replace('{count}', String(phase.result.imported))}</p>
             {phase.result.duplicates > 0 && <p className="add-trip__empty-body">{t('csv.duplicates').replace('{count}', String(phase.result.duplicates))}</p>}
             {phase.result.unknown.length > 0 && <p className="add-trip__empty-body">{t('csv.unknownStops').replace('{names}', phase.result.unknown.join(', '))}</p>}
             <button type="button" className="btn btn--primary" onClick={close}>{t('csv.close')}</button>

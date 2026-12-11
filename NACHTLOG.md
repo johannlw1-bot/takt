@@ -405,3 +405,12 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Beobachtung:** Die Suche nach „Spittal-Millstättersee“ traf eine FlixBus-Haltestelle statt des Bahnhofs (Such-
   Ranking, nicht neu). Für den CSV-Import wäre „Bahnhof bevorzugen, wenn Verkehrsmittel Zug“ eine Verbesserung.
 - **Screenshots:** `docs/screenshots/nachtschicht/bulk-routes-{offer,done}-{light,dark}.png`
+
+### 04:26 – Bug-Runde: Bahnhof statt FlixBus-Halt
+- **Bug:** Die Suche nach „Spittal-Millstättersee“ führte zur FlixBus-Haltestelle neben dem Bahnhof. Ursache: Transitous
+  liefert beide; beim Zusammenführen naher Treffer gewann einfach die ID des zuerst gelisteten. Folge: Zugfahrten
+  wurden vom Busbahnsteig aus geplant (betrifft Suche, Nachtragen und CSV-Import).
+- **Fix:** Beim Zusammenführen gewinnt die Identität des größeren Halts (Rang, dann mehr Verkehrsmittel). Der CSV-Import
+  wählt zusätzlich den Treffer, der das Verkehrsmittel der Zeile bedient. Plural „1 Fahrt importieren“ korrigiert.
+- **Tests:** Regressionstest in `stops.test.ts` (gegen den alten Stand geprüft: rot), `csvImport.test.ts` +1.
+  Such-Matrix unverändert grün. Browser mit echter Suche: Ziel ist jetzt `…Pat:42:2128` (ÖBB-Bahnhof).

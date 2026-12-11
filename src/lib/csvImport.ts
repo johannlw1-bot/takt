@@ -8,8 +8,10 @@ import { buildManualTrip } from './manualTrip'
 export const SEARCH_GAP_MS = 1100
 
 export interface CsvImportDeps {
-  /** The best stop for a name, or null. */
-  findStop: (name: string, signal: AbortSignal) => Promise<StopCandidate | null>
+  /** Stops for a name, best first. */
+  findStops: (name: string, signal: AbortSignal) => Promise<StopCandidate[]>
+  /** Complete a chosen stop (time zone, timetable id). */
+  resolve: (stop: StopCandidate, signal: AbortSignal) => Promise<StopCandidate>
   save: (trip: Trip, stations: Station[]) => Promise<number>
   saved: () => Promise<{ trips: Trip[]; stations: Map<string, Station> }>
   wait: (ms: number) => Promise<void>
@@ -33,11 +35,15 @@ export async function importCsvTrips(
   signal: AbortSignal,
 ): Promise<CsvImportResult> {
   const names = [...new Set(rows.flatMap((r) => [r.from, r.to]))]
+  // "Spittal-Millstättersee" by train is the station, not the bus stop of the same name.
+  const modeOf = (name: string) => rows.find((r) => r.from === name || r.to === name)!.mode
   const found = new Map<string, StopCandidate | null>()
   for (const [i, name] of names.entries()) {
     if (signal.aborted) throw new DOMException('Aborted', 'AbortError')
     if (i > 0) await deps.wait(SEARCH_GAP_MS)
-    found.set(name, await deps.findStop(name, signal).catch(() => null))
+    const stops = await deps.findStops(name, signal).catch(() => [])
+    const best = stops.find((s) => s.modes?.includes(modeOf(name))) ?? stops[0]
+    found.set(name, best ? await deps.resolve(best, signal).catch(() => best) : null)
     onProgress(i + 1, names.length)
   }
 

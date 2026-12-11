@@ -30,10 +30,8 @@ export function useCsvImport() {
       const result = await importCsvTrips(
         csv.trips,
         {
-          findStop: async (name, signal) => {
-            const best = (await searchStops(name, { language: locale }, signal)).stops[0]
-            return best ? resolveStop(best, signal) : null
-          },
+          findStops: async (name, signal) => (await searchStops(name, { language: locale }, signal)).stops,
+          resolve: resolveStop,
           save: saveTrip,
           saved: async () => ({ trips: await db.trips.toArray(), stations: new Map((await db.stations.toArray()).map((s) => [s.id, s])) }),
           wait: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
