@@ -614,3 +614,12 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 ### 05:10 – Bug-Runde: Produktions-Build offline nach allen neuen Funktionen
 - Build neu, Vorschau-Server, Service Worker aktiv, dann offline neu geladen: Start (5 Fahrten, 6.183 km), Suche
   („döbriach“ → 15 gefunden), „Deine Strecken“ beim Nachtragen und der Pass funktionieren ohne Netz. Keine Änderung.
+
+### 05:13 – Bug-Runde: sehr alte Fahrten, Meilen, lange Haltenamen (IDEEN Nr. 218–220)
+- Testdaten mit Fahrten aus 1994 und 2003, Einheit Meilen, ein Halt „Klagenfurt am Wörthersee Hauptbahnhof
+  (Bahnsteig 1–3)“. Ergebnis: Jahres-Chips „Gesamt 2026 2003 1994“, „Seit 4. November 1994“, Kalender 1994 mit
+  einem Fahrtag, Bestwerte („Späteste Abfahrt … 4. November 1994“), Meilen überall, langer Name auf der Karte
+  sauber umbrochen. Keine Konsolenfehler. Keine Änderung nötig.
+- **Frage an Johann:** Im Meilen-Modus steht „Noch 388 mi bis 1.000 km“ – gemischte Einheiten, laut Code gewollt
+  (Abzeichen heißen in km). Ok so, oder Ziel auch in Meilen umrechnen („bis 621 mi“)?
+- **Screenshots:** `docs/screenshots/nachtschicht/old-trips-1994-dark.png`, `long-stop-name-light.png`
