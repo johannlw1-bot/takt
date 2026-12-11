@@ -194,7 +194,7 @@ Favoriten dieser Runde: 95 Umstiegszeit, 113 Onboarding, 112 Leere Zustände, 11
 
 ## Runde 5 (Nachtschicht, 04:19) – Backlog leer, jetzt Feinschliff und Mut
 
-129. **Karte beim Einchecken auf die Fahrt schwenken** – Live-Punkt sofort im Blick.
+129. ✅ **Karte beim Einchecken auf die Fahrt schwenken** – Live-Punkt sofort im Blick.
 130. **Notiz-Suche/Filter** in „Alle Fahrten“ (Text, Linie, Halt).
 131. **Station-Detail** – Tipp auf einen Halt: wie oft, zuletzt, Fahrten von/zu hier.
 132. **Fahrt duplizieren** („gleiche Fahrt, anderer Tag“) im Fahrtblatt.

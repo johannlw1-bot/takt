@@ -33,3 +33,15 @@ export function livePosition(ride: ActiveRide, now: Date): LonLat {
   const [a, b] = [at(prev), at(next)]
   return [a[0] + (b[0] - a[0]) * fraction, a[1] + (b[1] - a[1]) * fraction]
 }
+
+/** The ridden part of the course (boarding stop to target) as a line: the track, else stop to stop. */
+export function rideTrack(ride: ActiveRide): LonLat[] {
+  const leg = ride.course.legs[0]
+  const stops = courseStops(leg).slice(ride.board, (ride.alight ?? Infinity) + 1)
+  const ends: LonLat[] = stops.map((s) => [s.lon, s.lat])
+  if (!leg.legGeometry || ends.length < 2) return ends
+  const line = decodePolyline(leg.legGeometry.points, leg.legGeometry.precision)
+  const i = nearestIndex(line, ends[0], 0)
+  const cut = line.slice(i, nearestIndex(line, ends[ends.length - 1], i) + 1)
+  return cut.length > 1 ? cut : ends
+}

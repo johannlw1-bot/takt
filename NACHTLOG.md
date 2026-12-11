@@ -426,3 +426,10 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   importieren, Netz aus, neu laden → Startseite mit allen Fahrten und Zahlen, Pass, Karte samt Linien und Labels
   (Kacheln aus dem Cache, Schrift gebündelt). Keine Seitenfehler; nur erwartete Netzfehler in der Konsole.
 - **Kein Code geändert.** Screenshot: `docs/screenshots/nachtschicht/offline-start-{light,dark}.png`
+
+### 04:29 – Eigene Idee: Karte schwenkt beim Einchecken (IDEEN Nr. 129)
+- **Was:** Eingecheckt dreht die Startkarte einmal auf die gebuchte Strecke (auch wenn du den Ausstieg änderst) und
+  zeichnet sie dünn in der Live-Farbe (Gleisverlauf aus dem Fahrplan), der Live-Punkt sitzt darauf. Reduzierte
+  Bewegung: ohne Flug. `rideTrack` in `src/lib/livePosition.ts`, Kamera in `LiveDot.tsx`.
+- **Tests:** `livePosition.test.ts` +1 (Strecke beginnt am Einstieg, endet am Ausstieg). Browser hell + dunkel.
+- **Screenshot:** `docs/screenshots/nachtschicht/live-framed-{light,dark}.png`

@@ -4,7 +4,7 @@ import course from '../providers/__fixtures__/checkin/trip-nj40236.json'
 import { courseStops } from './checkIn'
 import { haversineKm } from './geo'
 import type { ActiveRide } from './liveRide'
-import { livePosition } from './livePosition'
+import { livePosition, rideTrack } from './livePosition'
 
 // NJ 40236: Villach dep 23:45 UTC → Salzburg arr 01:55, dep 03:33.
 const trip = course as MotisItinerary
@@ -23,6 +23,13 @@ describe('live position', () => {
     const mid = livePosition(ride, new Date('2026-12-11T00:50:00Z'))
     expect(km(mid, villach)).toBeGreaterThan(30)
     expect(km(mid, salzburg)).toBeGreaterThan(30)
+  })
+
+  it('the ride track runs from the boarding stop to the chosen exit', () => {
+    const track = rideTrack({ ...ride, alight: salzburg })
+    expect(track.length).toBeGreaterThan(10)
+    expect(km(track[0], villach)).toBeLessThan(1)
+    expect(km(track[track.length - 1], salzburg)).toBeLessThan(1)
   })
 
   it('stands at a stop while the train waits there', () => {
