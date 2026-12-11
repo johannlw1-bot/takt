@@ -641,3 +641,9 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   Duplikate (auch in der Datei) und unlesbare Einträge.
 - **Browser:** Datei mit 3 neuen, 1 doppelten, 1 kaputten Eintrag zweimal importiert – Meldungen stimmen – hell + dunkel.
 - **Screenshot:** `docs/screenshots/nachtschicht/import-report-{light,dark}.png`
+
+### 05:16 – Eigene Idee: „Deine Halte“ im Profil (IDEEN Nr. 206)
+- **Was:** Neuer Abschnitt im Profil zwischen „Zum ersten Mal“ und „Netze“: „9 Halte, an denen du ein-, aus- oder
+  umgestiegen bist“, die meistgenutzten fünf mit „5ד, „Alle 9 anzeigen“ klappt die ganze Liste auf. Durchfahren zählt
+  nicht – nur Orte, an denen man wirklich war. `src/lib/stopCollection.ts` + Test, `components/StopCollection/*`.
+- **Screenshot:** `docs/screenshots/nachtschicht/your-stops-{light,dark}.png`

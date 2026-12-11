@@ -13,7 +13,9 @@ import { BadgeGrid } from '../BadgeGrid/BadgeGrid'
 import { FirstTimes } from '../FirstTimes/FirstTimes'
 import { Icon } from '../Icon/Icon'
 import { NetworkList } from '../NetworkList/NetworkList'
+import { stopCollection } from '../../lib/stopCollection'
 import { Page, PageHeader, PageSection } from '../Page/Page'
+import { StopCollection } from '../StopCollection/StopCollection'
 import { ProfileCard } from '../ProfileCard/ProfileCard'
 import { Records } from '../Records/Records'
 import { StatsRow } from '../StatsRow/StatsRow'
@@ -35,6 +37,7 @@ export function ProfilePage({ trips, stations, visible, onOpenSettings, onOpenTr
   const firsts = useMemo(() => firstTimes(trips ?? [], stations), [trips, stations])
   const records = useMemo(() => personalRecords(trips ?? [], stations), [trips, stations])
   const networks = useMemo(() => networkProgress(trips ?? [], stations), [trips, stations])
+  const stops = useMemo(() => stopCollection(trips ?? [], stations), [trips, stations])
   const earned = badges.filter((b) => b.earnedAt).length
   const since: string[] = []
   const member = memberSince ? monthYear(memberSince, locale) : ''
@@ -74,6 +77,11 @@ export function ProfilePage({ trips, stations, visible, onOpenSettings, onOpenTr
       {firsts.length > 1 && (
         <PageSection title={t('firsts.title')}>
           <FirstTimes firsts={firsts} />
+        </PageSection>
+      )}
+      {stops.length > 0 && (
+        <PageSection title={t('stops.title')}>
+          <StopCollection stops={stops} />
         </PageSection>
       )}
       <PageSection title={t('networks.title')}>
