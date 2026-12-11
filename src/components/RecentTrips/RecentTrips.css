@@ -21,3 +21,8 @@
   font-size: 0.8125rem;
   color: var(--color-text-muted);
 }
+
+/* Only there to find the rows (focus after "show more"); no box of its own. */
+.recent-trips__rows {
+  display: contents;
+}

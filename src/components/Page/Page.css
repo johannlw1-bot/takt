@@ -4,6 +4,8 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   background: var(--color-bg);
+  /* Whatever gets keyboard focus or is scrolled to stays clear of the floating tab bar. */
+  scroll-padding-bottom: calc(env(safe-area-inset-bottom) + var(--tab-bar-height) + var(--tab-bar-gap) + var(--space-4));
 }
 
 .page--hidden {

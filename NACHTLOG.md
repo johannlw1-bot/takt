@@ -948,3 +948,13 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   solange eine gültige Fahrt aktiv ist (gleiche Prüfung wie die Live-Karte).
 - **Browser (Check-in mit Fixtures, feste Uhr):** vor dem Check-in „Wie gestern: Villach → Wien, 00:30“ da, nach
   dem Einchecken in den NJ 40236 weg – hell + dunkel. (Optisch keine neue Ansicht, daher kein neuer Screenshot.)
+
+### 09:16 – Ideen-Ritual 10 + Tastatur in der langen Liste (IDEEN Nr. 302, 304)
+- **Ritual 10:** 30 Ideen (281–310) in IDEEN.md.
+- **304 Escape leert die Suche:** geht nativ schon (geprüft: Wert leer, Tipp erscheint wieder) – nur abgehakt.
+- **302:** Nach „100 weitere anzeigen“ blieb der Fokus auf dem Knopf, der nun 200 Zeilen tiefer steht. Jetzt springt
+  er auf die erste neue Zeile (geprüft: Zeile 101 der Liste).
+- **Bug nebenbei:** Fokussierte Elemente unten am Bildschirm lagen halb unter der schwebenden Leiste (Browser scrollt
+  nur knapp ins Bild). Seiten haben jetzt `scroll-padding-bottom` in Leistenhöhe – gilt für jeden Tab-Durchlauf.
+  DESIGN.md ergänzt.
+- **Screenshot:** `docs/screenshots/nachtschicht/more-focus-{light,dark}.png`

@@ -30,6 +30,14 @@ export function RecentTrips({ trips, stations, onOpenTrip, now, search }: Recent
   const [query, setQuery] = useState('')
   // The whole list draws in pages: hundreds of rows at once took a noticeable moment.
   const [limit, setLimit] = useState(PAGE)
+  // After "show more", keyboard focus moves to the first new row (the button itself moved far down).
+  const rowsRef = useRef<HTMLDivElement>(null)
+  const focusRow = useRef<number | null>(null)
+  useEffect(() => {
+    if (focusRow.current == null) return
+    rowsRef.current?.querySelectorAll<HTMLElement>('.trip-row')[focusRow.current]?.focus()
+    focusRow.current = null
+  }, [limit])
   const listRef = useRef<HTMLLabelElement>(null)
   const [handled, setHandled] = useState<number | undefined>(undefined)
   if (search && search.nonce !== handled) {
@@ -69,9 +77,18 @@ export function RecentTrips({ trips, stations, onOpenTrip, now, search }: Recent
           {found.length === 0 ? t('home.searchNone') : t('home.searchCount').replace('{count}', String(found.length))}
         </p>
       )}
-      <TripList trips={found.length > limit ? found.slice(0, limit) : found} stations={stations} onSelect={onOpenTrip} />
+      <div ref={rowsRef} className="recent-trips__rows">
+        <TripList trips={found.length > limit ? found.slice(0, limit) : found} stations={stations} onSelect={onOpenTrip} />
+      </div>
       {found.length > limit && (
-        <button type="button" className="btn btn--ghost" onClick={() => setLimit(limit + PAGE)}>
+        <button
+          type="button"
+          className="btn btn--ghost"
+          onClick={() => {
+            focusRow.current = limit
+            setLimit(limit + PAGE)
+          }}
+        >
           {t('home.showMore').replace('{count}', String(Math.min(PAGE, found.length - limit)))}
         </button>
       )}

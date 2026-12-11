@@ -372,3 +372,38 @@ Favoriten: 240 CSV-Export, 244 1000-Fahrten-Test, 242 Kontrast, 230/231 Suche na
 
 Favoriten: 278 persistenter Speicher (Datenschutz vor Verlust!), 277 Speicherbedarf, 280 Duplikate,
 267 hoher Kontrast, 258 Wochentag-Suche, 270 Fokus-Ring.
+
+## Runde 10 (Nachtschicht, 09:14) – kurz vor dem Morgen
+281. **Suchvorschläge als Chips** – die Beispiele im Tipp antippbar machen.
+282. **Gespeicherte Suchen** – „nach wien >300“ als Filter merken.
+283. **Suche im Pass** – Zeitraum = Suchergebnis („alle Samstage“ als Statistik).
+284. **Wochentag-Muster** – „Du fährst meist dienstags“ im Profil.
+285. **Pendler-Erkennung** – gleiche Strecke ≥ 3× pro Woche → „Dein Arbeitsweg“.
+286. **Pendel-Statistik** – Zeit pro Monat auf dem Arbeitsweg.
+287. **„Wie gestern“ auch „wie letzte Woche“** – gleicher Wochentag.
+288. **Verpasste Planung gesammelt** – mehrere offene auf einmal bestätigen.
+289. **Rückgängig nach „Ja, gefahren“** – kurze Leiste.
+290. **Notiz-Vorschau beim langen Drücken** – Zeile zeigt Notiztext.
+291. **Notizen in Wrapped** – schönste Notiz als Story-Bild.
+292. **CSV-Export nach Jahr** – Auswahl im Dialog.
+293. **CSV mit Halten** – Spalte „via“.
+294. **Export als GPX** – Strecken für andere Karten-Apps.
+295. **Export als GeoJSON** – für Bastler.
+296. **Druckansicht** – Jahresübersicht als PDF über den Browser-Druck.
+297. **Speicher aufräumen** – Kartenkacheln-Cache leeren.
+298. **Datenbank-Gesundheit** – Fahrten ohne Halt-Datensatz finden und reparieren.
+299. **Dexie immutable cache** – mit Test, dass niemand Abfrageergebnisse verändert.
+300. **Startbild aus dem Cache** – letzte Kennzahlen sofort zeigen, dann aktualisieren.
+301. **Liste virtualisieren** – statt 100er-Seiten echtes Fenster-Scrollen.
+302. ✅ **Fokus nach „weitere anzeigen“** – auf die erste neue Zeile.
+303. **Tastenkürzel „/“** – springt in die Suche (Desktop).
+304. ✅ **Escape leert die Suche** (nativ schon so, geprüft).
+305. **Ankündigung der Trefferzahl** – nur nach Tipp-Pause (weniger Geplapper).
+306. **Kontrast im Kartenstil** – Beschriftungen bei „Kontrast erhöhen“ dunkler.
+307. **Große Schrift auf der Karte** – Label-Größe folgt rem.
+308. **Farbenblind-Check** – Verkehrsmittel-Farben simulieren.
+309. **Linienfarben echter Netze** – U1 rot, U2 lila … (aus Netzdateien).
+310. **„Heute vor einem Jahr“ auch für Halte** – „Vor einem Jahr warst du in Graz“.
+
+Favoriten: 302 Fokus nach „weitere anzeigen“, 304 Escape leert Suche, 281 Chips, 288 gesammelt bestätigen,
+299 Dexie immutable (mit Johann), 285 Pendler-Erkennung.

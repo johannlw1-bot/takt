@@ -152,7 +152,8 @@ than cutting the time off; the "·" stays at the end of a line, never starts one
 shows a small muted "note" mark (three lines) under its distance.
 
 **Keyboard focus.** Every focusable element shows a 2 px ring in `--color-text` (`:focus-visible`,
-2 px outside). Inside containers that clip (rounded lists, the map) the ring sits 2 px inside.
+2 px outside). Inside containers that clip (rounded lists, the map) the ring sits 2 px inside. Pages keep a
+bottom scroll padding the height of the floating tab bar, so a focused element is never hidden under it.
 
 **Reduced transparency** (`prefers-reduced-transparency: reduce`): the map attribution, the only
 see-through surface, becomes solid `--map-land`.
