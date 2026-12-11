@@ -970,3 +970,10 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   Kalender, Halt-Tipp, Halt-Besuche, Englisch, Wrapped, Teilen, Bearbeiten, CSV, Rückfahrt, Nochmal, Tauschen,
   Deine Strecken, Willkommen, Rekorde, Wochentage, Demnächst, Tastatur. **Kein Fehlschlag, keine Konsolenfehler**
   – die Änderungen seit 08:40 haben nichts Früheres kaputt gemacht.
+
+### 09:18 – Eigene Idee: Kartenbeschriftungen folgen der Textgröße (IDEEN Nr. 307)
+- Im 150-%-Test (08:41) blieben die Kartennamen klein – MapLibre rechnet in Pixeln. Jetzt werden alle Label-Größen
+  (Orte, Länder, Gewässer, Halte der Fahrt) mit `textScale()` multipliziert (Wurzel-Schrift / 16, zwischen 1 und 2).
+  Bei normaler Schrift unverändert. `src/lib/textScale.ts` + Test. DESIGN.md ergänzt.
+- **Browser:** 150 % → Halt-Beschriftung 18 statt 12 px, Detail gut lesbar – hell + dunkel.
+- **Screenshot:** `docs/screenshots/nachtschicht/large-text-map-{light,dark}.png`

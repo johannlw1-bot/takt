@@ -1,3 +1,4 @@
+import { textScale } from '../../lib/textScale'
 import type { ExpressionSpecification, FilterSpecification, GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
 import { TRANSITOUS_SOURCES_URL } from '../../api/transitous'
 import { readTokens } from '../../lib/tokens'
@@ -106,7 +107,7 @@ export function addTripLayers(map: MapLibreMap, trips: Trip[], stations: Map<str
       'icon-image': HITBOX,
       'icon-allow-overlap': true,
       'text-font': FONT_MEDIUM,
-      'text-size': 12,
+      'text-size': 12 * textScale(),
       'text-variable-anchor-offset': labelSides(span),
       'text-justify': 'auto',
       'text-optional': true,

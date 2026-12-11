@@ -1,3 +1,4 @@
+import { textScale } from '../../lib/textScale'
 import type { ExpressionSpecification, LayerSpecification, StyleSpecification } from 'maplibre-gl'
 import { readTokens } from '../../lib/tokens'
 import type { Theme } from '../../settings/useTheme'
@@ -76,6 +77,8 @@ const PLACES = [
  * names, no POIs. Colors come from the map tokens of the given theme. See docs/DESIGN.md → Map.
  */
 export function createMapStyle(locale: string, theme: Theme): StyleSpecification {
+  // Labels grow with a larger system text size, like the rest of the app.
+  const k = textScale()
   const c = readTokens(MAP_TOKENS, theme)
   const labelPaint = {
     'text-color': c['--map-label'],
@@ -93,7 +96,7 @@ export function createMapStyle(locale: string, theme: Theme): StyleSpecification
     layout: {
       'text-field': labelText(locale),
       'text-font': FONT_REGULAR,
-      'text-size': ['interpolate', ['linear'], ['zoom'], minzoom, small, minzoom + 6, large],
+      'text-size': ['interpolate', ['linear'], ['zoom'], minzoom, small * k, minzoom + 6, large * k],
       'text-max-width': 8,
     },
     paint: labelPaint,
@@ -197,7 +200,7 @@ export function createMapStyle(locale: string, theme: Theme): StyleSpecification
         layout: {
           'text-field': labelText(locale),
           'text-font': FONT_REGULAR,
-          'text-size': 11,
+          'text-size': 11 * k,
           'symbol-placement': 'point',
           'text-max-width': 8,
         },
@@ -214,7 +217,7 @@ export function createMapStyle(locale: string, theme: Theme): StyleSpecification
         layout: {
           'text-field': labelText(locale),
           'text-font': FONT_MEDIUM,
-          'text-size': ['interpolate', ['linear'], ['zoom'], 3, 10, 6, 12],
+          'text-size': ['interpolate', ['linear'], ['zoom'], 3, 10 * k, 6, 12 * k],
           'text-letter-spacing': 0.08,
           'text-transform': 'uppercase',
           'text-max-width': 8,

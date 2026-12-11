@@ -333,6 +333,9 @@ a muted hint about what happens, one primary button. Progress and the result are
 
 ### Map labels: where a name goes
 
+Label sizes are in pixels (MapLibre has no rem), multiplied by the user's text size (`textScale()`:
+root font size / 16, between 1 and 2), so a larger system text size enlarges map names too.
+
 Beside its dot, best first: diagonally above, then diagonally below, towards the middle of the frame;
 then straight inwards, above, below, outwards. Diagonal first, because a route leaving a dot sideways
 (or up/down) would otherwise run under the name's halo and look cut off. In the outer quarter of the
