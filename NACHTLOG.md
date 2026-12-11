@@ -537,5 +537,5 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   „31 Fahrten zwischen 4 Orten. Alle Fahrten stehen auch als Liste auf dieser Seite.“ bzw. im Detail „Die Strecke von
   Villach Hbf nach Wien Hauptbahnhof. Ihre Halte stehen darunter als Liste.“ `src/lib/mapSummary.ts` + Test (2).
   Im Browser geprüft (Beschreibung je Karte ausgelesen). Unsichtbar → kein Screenshot.
-- **Beobachtung (offen):** Unter der geöffneten Fahrt bleibt die Startseiten-Karte im Barrierefreiheitsbaum; ein
-  `inert` auf der Seite darunter wäre sauberer – Detail ist kein Dialog, daher nicht nebenbei geändert.
+- ~~Beobachtung: Startseiten-Karte bleibt unter dem Detail im Barrierefreiheitsbaum~~ – geprüft, falscher Alarm: die
+  verdeckte Seite hat `visibility: hidden` (raus aus dem Baum); mein Test prüfte nur `offsetParent`.
