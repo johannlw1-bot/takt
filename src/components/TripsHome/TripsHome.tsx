@@ -10,6 +10,7 @@ import { HomeActions } from '../HomeActions/HomeActions'
 import { Icon } from '../Icon/Icon'
 import { LiveRide } from '../LiveRide/LiveRide'
 import { MapCard } from '../MapCard/MapCard'
+import { upcomingTrips } from '../../lib/upcoming'
 import { RecentTrips } from '../RecentTrips/RecentTrips'
 import { RideNote } from '../RideNote/RideNote'
 import { Page, PageHeader, PageSection } from '../Page/Page'
@@ -51,6 +52,7 @@ export function TripsHome(props: TripsHomeProps) {
   const total = useMemo(() => computeStats(real, stations).summary, [real, stations])
   // Demo trips have no past; only real ones are remembered.
   const memory = useMemo(() => (isDemo ? null : onThisDay(real, stations, today)), [isDemo, real, stations, today])
+  const upcoming = useMemo(() => (isDemo ? [] : upcomingTrips(trips, today)), [isDemo, trips, today])
   const greeting = name.trim() ? t('home.greeting').replace('{name}', name.trim()) : t('home.greetingAnonymous')
 
   return (
@@ -81,6 +83,11 @@ export function TripsHome(props: TripsHomeProps) {
       {justSaved != null && <RideNote tripId={justSaved} onDone={() => setJustSaved(null)} />}
       <HomeActions onRideNow={onRideNow} onLogPast={onLogPast} />
       {!isDemo && <BackupReminder trips={trips} />}
+      {upcoming.length > 0 && (
+        <PageSection title={t('home.upcoming')}>
+          <TripList trips={upcoming} stations={stations} onSelect={onOpenTrip} />
+        </PageSection>
+      )}
       {memory && (
         <PageSection title={memory.yearsAgo === 1 ? t('home.onThisDay.one') : t('home.onThisDay.other').replace('{count}', String(memory.yearsAgo))}>
           <TripList trips={memory.trips} stations={stations} onSelect={onOpenTrip} />
@@ -89,7 +96,7 @@ export function TripsHome(props: TripsHomeProps) {
       {sorted.length > 0 && (
         <PageSection title={t('home.recent')}>
           {isDemo && <p className="trips-home__hint">{t('sheet.demoHint')}</p>}
-          <RecentTrips trips={sorted} stations={stations} onOpenTrip={onOpenTrip} />
+          <RecentTrips trips={sorted} stations={stations} onOpenTrip={onOpenTrip} now={isDemo ? undefined : today} />
         </PageSection>
       )}
     </Page>

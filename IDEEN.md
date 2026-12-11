@@ -276,7 +276,7 @@ Favoriten: 185/186 Notizen im Export (Datensicherheit!), 182 Datenschutz-Seite, 
 196. **Halte-Callout: „Fahrten von hier“** – Tipp öffnet Suche mit dem Haltenamen.
 197. **Suche per Link** – `?q=villach` öffnet die gefilterte Liste (Teilen unter eigenen Geräten).
 198. **Kalender-Export für mehrere Fahrten** – alle kommenden auf einmal.
-199. **Kommende Fahrten oben** – „Demnächst: Di. 07:13 Villach → Wien“ auf der Startseite.
+199. ✅ **Kommende Fahrten oben** – „Demnächst: Di. 07:13 Villach → Wien“ auf der Startseite.
 200. **Countdown bis zur nächsten geplanten Fahrt** (nur Text, keine Live-Farbe).
 201. **Mehrere Notizen/Tags** – #urlaub, #pendeln; Filter danach.
 202. **Tag-Statistik** – km je Tag-Wort.

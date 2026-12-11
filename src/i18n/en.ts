@@ -144,6 +144,7 @@ export const en = {
   'home.kmThisYear': 'this year',
   'home.trips': 'Trips',
   'home.countries': 'Countries',
+  'home.upcoming': 'Coming up',
   'home.recent': 'Recent trips',
   'home.showAll': 'Show all {count} trips',
   'home.search': 'Search trips',

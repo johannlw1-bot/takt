@@ -623,3 +623,12 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Frage an Johann:** Im Meilen-Modus steht „Noch 388 mi bis 1.000 km“ – gemischte Einheiten, laut Code gewollt
   (Abzeichen heißen in km). Ok so, oder Ziel auch in Meilen umrechnen („bis 621 mi“)?
 - **Screenshots:** `docs/screenshots/nachtschicht/old-trips-1994-dark.png`, `long-stop-name-light.png`
+
+### 05:14 – Eigene Idee: „Demnächst“ auf der Startseite (IDEEN Nr. 199)
+- **Problem vorher:** Geplante Fahrten (14./15. Dez.) standen ganz oben unter „Letzte Fahrten“.
+- **Jetzt:** Eigener Abschnitt „Demnächst“ (bis zu 3, früheste zuerst) über „Letzte Fahrten“; dort nur Fahrten, die
+  schon abgefahren sind. „Alle 31 Fahrten anzeigen“ + Suche umfassen weiter alles. Demo-Fahrten unverändert.
+  `src/lib/upcoming.ts` + Test (2).
+- **Frage an Johann:** „km dieses Jahr“, Pass und Abzeichen zählen geplante Fahrten schon mit (war schon vorher so).
+  Erst ab Abfahrt zählen? Nicht geändert – betrifft viele Zahlen und Abzeichen-Zeitpunkte.
+- **Screenshot:** `docs/screenshots/nachtschicht/coming-up-{light,dark}.png`
