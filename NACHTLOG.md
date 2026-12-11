@@ -454,3 +454,19 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   denselben Halten und der aktuellen Zeit (Pendeln ohne Tippen). `tripStops` in `src/lib/returnTrip.ts`.
 - **Tests:** `returnTrip.test.ts` +1. Browser: Formular Villach Hbf → Wien Hauptbahnhof – hell + dunkel.
 - **Screenshots:** `docs/screenshots/nachtschicht/log-again-{light,dark}.png`
+
+### 04:45 – Bug-Runde: echter Durchlauf mit Live-Daten
+- **Durchlauf:** Neue Fahrt suchen (Villach → Klagenfurt), Verbindung wählen, speichern – mit echter Transitous-Suche
+  (wenige Anfragen). Keine App-Fehler in der Konsole. Dabei gefunden:
+- **Bug 1 – Linie schien vor den Halten zu enden:** Labels standen „zur Mitte hin“ direkt neben dem Punkt, bei Ost-West-
+  Strecken also genau auf der Linie; ihr Halo verdeckte sie. Jetzt zuerst schräg oben/unten (wie auf Netzplänen) –
+  Linien laufen sichtbar bis an die Punkte, im Detail passen sogar mehr Namen (DESIGN.md: „Map labels“).
+- **Bug 2 – Rand-Punkt nach Import (die Beobachtung von vorhin, jetzt verstanden):** Fahrten und Stationen kommen aus
+  zwei Live-Abfragen; eine neue Fahrt kam manchmal eine Darstellung *vor* ihrer Station an, dann wurde ohne sie
+  gerahmt und nie nachgerahmt (Spittal bei x = 1 px). Der Rahmen-Schlüssel zählt jetzt die Punkte mit (x = 40 px =
+  Innenabstand). Damit das den Flug zur gerade gespeicherten Fahrt nicht zurückholt: 5 s Ruhe nach einem Flug, und der
+  Flug verfeinert sich, sobald die Stationen da sind. Geprüft: mit vorhandenen Fahrten bleibt die Ansicht nach 8 s auf
+  Villach–Klagenfurt.
+- **Bug 3 – „0h27“:** Dauern unter einer Stunde auf der Verbindungstafel jetzt „27 min“ (ab 1 h weiter „4h17“). Test.
+- Außerdem geprüft, ohne Befund: i18n en/de deckungsgleich (Typen erzwingen es), alle dynamischen Schlüssel vorhanden.
+- **Screenshots:** `docs/screenshots/nachtschicht/labels-diagonal-{light,dark}.png`, `labels-detail-{light,dark}.png`

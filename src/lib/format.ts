@@ -29,9 +29,10 @@ export function localDate(iso: string, locale: Locale, tz?: string): string {
   )
 }
 
-/** Board-style duration, e.g. "4h17". */
+/** Board-style duration, e.g. "4h17"; under an hour "27 min" (not "0h27"). */
 export function duration(fromIso: string, toIso: string): string {
   const minutes = Math.round((Date.parse(toIso) - Date.parse(fromIso)) / 60000)
+  if (minutes < 60) return `${minutes} min`
   const h = Math.floor(minutes / 60)
   const m = String(minutes % 60).padStart(2, '0')
   return `${h}h${m}`

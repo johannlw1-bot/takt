@@ -309,3 +309,10 @@ part once. The live color is right here: it is the live state.
 A full-screen dialog over the settings (own top layer), built from the add-trip panel's parts: intro
 with an example in `--font-mono` (scrolls sideways, never wraps), a preview card of the first five rows,
 a muted hint about what happens, one primary button. Progress and the result are plain sentences.
+
+### Map labels: where a name goes
+
+Beside its dot, best first: diagonally above, then diagonally below, towards the middle of the frame;
+then straight inwards, above, below, outwards. Diagonal first, because a route leaving a dot sideways
+(or up/down) would otherwise run under the name's halo and look cut off. In the outer quarter of the
+frame only the inward places are allowed: rather no label than half a label.
