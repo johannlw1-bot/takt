@@ -429,6 +429,8 @@ export const de: Record<TranslationKey, string> = {
   'privacy.photon': 'Haltestellennamen, die du suchst (als zweite Quelle).',
   'privacy.fossgis': 'die Halte einer Busfahrt, um ihren Weg entlang der Straßen zu zeichnen.',
   'privacy.none': 'Wie jede Website sehen diese Dienste deine IP-Adresse. An uns geht nichts – es gibt keinen eigenen Server.',
+  'weekday.busiest': 'Am meisten unterwegs: {days}',
+  'weekday.even': 'Ziemlich gleichmäßig über die Woche',
   'weekday.all': 'Alle Fahrten an einem {day}',
   'weekday.latest': 'Die letzten {shown} von {count} an einem {day}',
   'stops.title': 'Deine Halte',

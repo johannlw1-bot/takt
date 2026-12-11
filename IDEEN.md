@@ -377,7 +377,7 @@ Favoriten: 278 persistenter Speicher (Datenschutz vor Verlust!), 277 Speicherbed
 281. ✅ **Suchvorschläge als Chips** – die Beispiele im Tipp antippbar machen.
 282. **Gespeicherte Suchen** – „nach wien >300“ als Filter merken.
 283. **Suche im Pass** – Zeitraum = Suchergebnis („alle Samstage“ als Statistik).
-284. **Wochentag-Muster** – „Du fährst meist dienstags“ im Profil.
+284. ✅ **Wochentag-Muster** – „Du fährst meist dienstags“ im Profil.
 285. **Pendler-Erkennung** – gleiche Strecke ≥ 3× pro Woche → „Dein Arbeitsweg“.
 286. **Pendel-Statistik** – Zeit pro Monat auf dem Arbeitsweg.
 287. **„Wie gestern“ auch „wie letzte Woche“** – gleicher Wochentag.

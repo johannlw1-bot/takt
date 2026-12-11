@@ -427,6 +427,8 @@ export const en = {
   'privacy.photon': 'station names you search for (as a second source).',
   'privacy.fossgis': 'the stops of a bus trip, to draw its route along the roads.',
   'privacy.none': 'Like every website, these services see your IP address. Nothing is sent to us – there is no "us" server.',
+  'weekday.busiest': 'Busiest: {days}',
+  'weekday.even': 'Spread fairly evenly over the week',
   'weekday.all': 'All trips on a {day}',
   'weekday.latest': 'The latest {shown} of {count} on a {day}',
   'stops.title': 'Your stops',

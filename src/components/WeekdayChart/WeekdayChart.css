@@ -101,3 +101,9 @@
 .weekday-chart__day--top .weekday-chart__label {
   color: var(--color-text);
 }
+
+.weekday-chart__busiest {
+  margin: var(--space-3) 0 0;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}

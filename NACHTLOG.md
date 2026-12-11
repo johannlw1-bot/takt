@@ -998,3 +998,11 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Browser:** Start „/“ → Suchfeld fokussiert; im Feld „bus/“ getippt → Schrägstrich kommt an; im Pass „/“ → nichts
   – hell + dunkel.
 - **Screenshot:** `docs/screenshots/nachtschicht/slash-search-{light,dark}.png`
+
+### 09:23 – Eigene Idee: „Am meisten unterwegs: Dienstag und Mittwoch“ (IDEEN Nr. 284)
+- Unter „Fahrten pro Wochentag“ steht ab 3 Fahrten der Spitzentag (bei Gleichstand bis zu zwei, per
+  Intl.ListFormat verbunden). Teilen sich mehr als zwei Tage die Spitze, heißt es ehrlich „Ziemlich gleichmäßig über
+  die Woche“ (erster Versuch zählte vier Tage auf – nichtssagend). Ausgeblendet, solange ein Tag gewählt ist.
+- **Browser:** Datensatz A → „Dienstag und Mittwoch“ (6/6), Datensatz B (5/4/5/5/5/4/3) → „Ziemlich gleichmäßig …“
+  – hell + dunkel.
+- **Screenshot:** `docs/screenshots/nachtschicht/busiest-day-{light,dark}.png`

@@ -10,6 +10,10 @@ import './WeekdayChart.css'
 const MONDAY_FIRST = Array.from({ length: 7 }, (_, i) => new Date(Date.UTC(2024, 0, 1 + i)))
 /** Trips listed under a picked weekday, newest first. */
 const LIST_LIMIT = 10
+/** Fewer trips say nothing about habits: no "busiest day" line. */
+const MIN_FOR_BUSIEST = 3
+/** More days than this sharing the top is no habit: "spread over the week" instead. */
+const MAX_TOP_DAYS = 2
 
 interface WeekdayChartProps {
   counts: number[]
@@ -26,6 +30,8 @@ export function WeekdayChart({ counts, trips, stations, onOpenTrip }: WeekdayCha
   const short = new Intl.DateTimeFormat(dateLocale(locale), { weekday: 'short', timeZone: 'UTC' })
   const long = new Intl.DateTimeFormat(dateLocale(locale), { weekday: 'long', timeZone: 'UTC' })
   const max = Math.max(...counts, 1)
+  const total = counts.reduce((a, b) => a + b, 0)
+  const topDays = counts.flatMap((count, i) => (count === max ? [i] : []))
   const dayTrips = useMemo(
     () =>
       picked == null
@@ -60,6 +66,13 @@ export function WeekdayChart({ counts, trips, stations, onOpenTrip }: WeekdayCha
           </li>
         ))}
       </ol>
+      {picked == null && total >= MIN_FOR_BUSIEST && (
+        <p className="weekday-chart__busiest">
+          {topDays.length > MAX_TOP_DAYS
+            ? t('weekday.even')
+            : t('weekday.busiest').replace('{days}', new Intl.ListFormat(dateLocale(locale), { type: 'conjunction' }).format(topDays.map((i) => long.format(MONDAY_FIRST[i]))))}
+        </p>
+      )}
       {picked != null && dayTrips.length > 0 && (
         <div className="weekday-chart__trips">
           <p className="weekday-chart__trips-title">
