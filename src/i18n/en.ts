@@ -161,6 +161,7 @@ export const en = {
   'missedPlan.no': 'No – open it',
   'home.likeYesterday': 'Like yesterday: {route}, {time}',
   'home.hasNote': 'Has a note',
+  'home.searchTip': 'Also try: “saturday”, “november 2025”, “to vienna”, “bus”, “\u2060>300”, “note”.',
   'home.searchPlaceholder': 'Stop, line, month, note …',
   'home.searchCount': '{count} found',
   'home.searchNone': 'No trip found',

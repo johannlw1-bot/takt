@@ -936,3 +936,9 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - „>300“, „< 50 km“, „>200 mi“ (in km umgerechnet), kombinierbar („wien >100km“). Test (4 Fälle).
 - **Browser:** „>300“ → 16 gefunden = 16 Fahrten über 300 km in den Testdaten (Skript).
 - **Screenshot:** `docs/screenshots/nachtschicht/search-length-{light,dark}.png`
+
+### 09:12 – Eigene Idee: Such-Tipp
+- Die Suche kann inzwischen viel mehr als Namen, verrät es aber nicht. Unter dem leeren Suchfeld steht jetzt:
+  „Auch: „samstag“, „november 2025“, „nach wien“, „bus“, „>300“, „notiz“.“ – verschwindet beim Tippen.
+  Ein Wortverbinder hält „>300“ mit seinem Anführungszeichen zusammen (vorher stand „ allein am Zeilenende).
+- **Screenshot:** `docs/screenshots/nachtschicht/search-tip-{light,dark}.png`

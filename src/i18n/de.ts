@@ -163,6 +163,7 @@ export const de: Record<TranslationKey, string> = {
   'missedPlan.no': 'Nein – öffnen',
   'home.likeYesterday': 'Wie gestern: {route}, {time}',
   'home.hasNote': 'Mit Notiz',
+  'home.searchTip': 'Auch: „samstag“, „november 2025“, „nach wien“, „bus“, „\u2060>300“, „notiz“.',
   'home.searchPlaceholder': 'Halt, Linie, Monat, Notiz …',
   'home.searchCount': '{count} gefunden',
   'home.searchNone': 'Keine Fahrt gefunden',

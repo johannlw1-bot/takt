@@ -62,6 +62,8 @@ export function RecentTrips({ trips, stations, onOpenTrip, now, search }: Recent
           />
         </label>
       )}
+      {/* The search understands more than names: show it while the field is empty. */}
+      {showAll && !query.trim() && <p className="recent-trips__tip">{t('home.searchTip')}</p>}
       {showAll && query.trim() && (
         <p className="recent-trips__count" role="status">
           {found.length === 0 ? t('home.searchNone') : t('home.searchCount').replace('{count}', String(found.length))}
