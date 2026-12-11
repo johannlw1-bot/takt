@@ -219,7 +219,7 @@ Favoriten dieser Runde: 95 Umstiegszeit, 113 Onboarding, 112 Leere Zustände, 11
 151. **Kartenstil „Papier“** (Labor) – noch ruhigerer Stil für Screenshots.
 152. **Datenschutz-Seite in der App** – was wo liegt, welche Dienste wann gefragt werden.
 153. **Undo statt Löschdialog** – (Frage an Johann offen).
-154. **Leerlauf-Test offline** – automatischer Test: App startet ohne Netz mit Daten.
+154. ✅ **Leerlauf-Test offline** – automatischer Test: App startet ohne Netz mit Daten.
 155. **Länderflaggen als Stein-Stempel** – nein, Emoji-frei: Länderkürzel im Kreis.
 156. **Verkehrsmittel-Wechsel-Statistik** – wie oft Bus→Zug usw.
 157. **„Erste Fahrt mit…“-Toast** beim Speichern (aus firsts.ts).

@@ -420,3 +420,9 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   Tag mit einem Ring und zeigt seine Fahrten darunter; Tipp auf eine Fahrt öffnet sie; nochmal tippen schließt.
 - **Browser:** 1. August → Döbriach → Spittal, öffnet die Fahrt – hell + dunkel.
 - **Screenshot:** `docs/screenshots/nachtschicht/calendar-day-{light,dark}.png`
+
+### 04:28 – Qualität: Offline-Start am Produktions-Build geprüft (IDEEN Nr. 154)
+- **Geprüft** (Regel 2) mit `npm run build` + Preview: einmal online laden (Service Worker übernimmt: ja), 31 Fahrten
+  importieren, Netz aus, neu laden → Startseite mit allen Fahrten und Zahlen, Pass, Karte samt Linien und Labels
+  (Kacheln aus dem Cache, Schrift gebündelt). Keine Seitenfehler; nur erwartete Netzfehler in der Konsole.
+- **Kein Code geändert.** Screenshot: `docs/screenshots/nachtschicht/offline-start-{light,dark}.png`
