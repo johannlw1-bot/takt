@@ -942,3 +942,9 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   „Auch: „samstag“, „november 2025“, „nach wien“, „bus“, „>300“, „notiz“.“ – verschwindet beim Tippen.
   Ein Wortverbinder hält „>300“ mit seinem Anführungszeichen zusammen (vorher stand „ allein am Zeilenende).
 - **Screenshot:** `docs/screenshots/nachtschicht/search-tip-{light,dark}.png`
+
+### 09:13 – Bug-Runde: „Wie gestern“ während einer Live-Fahrt
+- Die Pille stand auch während einer laufenden Fahrt unter den Aktionen – dort sinnlos. Jetzt ausgeblendet,
+  solange eine gültige Fahrt aktiv ist (gleiche Prüfung wie die Live-Karte).
+- **Browser (Check-in mit Fixtures, feste Uhr):** vor dem Check-in „Wie gestern: Villach → Wien, 00:30“ da, nach
+  dem Einchecken in den NJ 40236 weg – hell + dunkel. (Optisch keine neue Ansicht, daher kein neuer Screenshot.)
