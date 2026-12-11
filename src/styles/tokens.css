@@ -49,6 +49,8 @@
 
   /* Typography */
   --font-ui: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Only for file formats shown as text (the CSV example); the system's own monospace. */
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   /* Spacing */
   --space-1: 4px;

@@ -301,3 +301,9 @@ trips. No color scale: the rhythm is the picture. Caption: "31 Fahrtage im Jahr 
 While checked in, the start map shows where the vehicle is about now: a 6 px dot in `--color-live` with
 a 2.5 px `--color-surface` ring, above the trip lines. It moves every 10 s along the track by the
 timetable (waits at stops). The live color is right here: it is the live state.
+
+### CSV import
+
+A full-screen dialog over the settings (own top layer), built from the add-trip panel's parts: intro
+with an example in `--font-mono` (scrolls sideways, never wraps), a preview card of the first five rows,
+a muted hint about what happens, one primary button. Progress and the result are plain sentences.

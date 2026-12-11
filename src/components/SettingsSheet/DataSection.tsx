@@ -3,14 +3,16 @@ import { clearAllData, exportData, ImportError, importData } from '../../db/back
 import { useI18n } from '../../i18n/context'
 import { isDataKept, keepData } from '../../lib/persist'
 import { ConfirmDialog } from '../ConfirmDialog/ConfirmDialog'
+import { CsvImport } from '../CsvImport/CsvImport'
 
-/** Export / import trips as JSON, delete everything. */
+/** Export / import trips as JSON, import a spreadsheet (CSV), delete everything. */
 export function DataSection({ onCleared }: { onCleared: () => void }) {
   const { t } = useI18n()
   const fileRef = useRef<HTMLInputElement>(null)
   const [message, setMessage] = useState<{ text: string; error?: boolean } | null>(null)
   const [confirming, setConfirming] = useState(false)
   const [kept, setKept] = useState<boolean | null>(null)
+  const [csv, setCsv] = useState(false)
   useEffect(() => {
     void isDataKept().then(setKept)
   }, [])
@@ -44,6 +46,10 @@ export function DataSection({ onCleared }: { onCleared: () => void }) {
       <button type="button" className="btn btn--ghost" onClick={() => fileRef.current?.click()}>
         {t('settings.data.import')}
       </button>
+      <button type="button" className="btn btn--ghost" onClick={() => setCsv(true)}>
+        {t('csv.open')}
+      </button>
+      {csv && <CsvImport onClose={() => setCsv(false)} />}
       <input
         ref={fileRef}
         type="file"

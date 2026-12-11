@@ -165,9 +165,10 @@ export function TripMap(props: TripMapProps) {
   useEffect(() => {
     const map = mapRef.current
     if (!map || !styleVersion) return
-    // Demo trips give way to real ones (first trip, import): frame those anew.
+    // Frame anew when trips come or go (first trip, an import saving one by one, a delete); a
+    // single saved trip is then flown to by the flyTo effect below, which runs after this one.
     const demo = trips.some((trip) => trip.source === 'demo')
-    const key = focusTripId == null ? `all:${allPoints.length > 0}:${demo}` : `trip:${focusTripId}`
+    const key = focusTripId == null ? `all:${trips.length}:${demo}` : `trip:${focusTripId}`
     if (framedFor.current === key) return
     const first = framedFor.current === null
     framedFor.current = key
@@ -175,7 +176,7 @@ export function TripMap(props: TripMapProps) {
     else frame(map, allPoints, { maxZoom: 6.5, animate: true })
     // Padding is applied with the next framing, not on its own.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [styleVersion, focusTripId, focusPoints, allPoints])
+  }, [styleVersion, focusTripId, focusPoints, allPoints, trips])
 
   // Fly to a trip on request (overview).
   const flownTo = useRef<number | null>(null)

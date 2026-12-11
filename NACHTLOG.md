@@ -373,3 +373,21 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   Browser: Check-in NJ 40236 mit Fixtures, +65 min → Punkt zwischen Villach und Salzburg – hell + dunkel.
 - **Idee für später:** Karte beim Einchecken auf die Fahrt schwenken (nicht gebaut, vorsichtig).
 - **Screenshot:** `docs/screenshots/nachtschicht/live-dot-{light,dark}.png`
+
+### 04:19 – P2: CSV-Import mit Vorschau
+- **Was:** Einstellungen → Daten → „Aus Tabelle importieren (CSV)“. Komma oder Semikolon, Anführungszeichen, BOM;
+  Spalten werden an deutschen/englischen Namen erkannt (von/from/origin, nach/to/destination, datum, abfahrt –
+  auch als Zeitstempel –, ankunft, verkehrsmittel, linie, notiz). Vorschau der ersten 5 Zeilen, unlesbare Zeilen
+  werden gezählt. Beim Import: jeder Haltestellenname **einmal** gesucht, **eine Suche pro Sekunde**, bereits
+  gespeicherte Fahrten (gleiche Zeit/gleicher Ort) und Doppelte in der Datei übersprungen, Notiz übernommen.
+  Strecken bleiben gestrichelt (kein Massen-Routing); „Strecke ergänzen“ geht je Fahrt.
+  `src/lib/{csv,csvTrips,csvImport}.ts`, `components/CsvImport/*`. Neues Token `--font-mono` (DESIGN.md).
+- **Unterwegs gefunden:** (1) Die Übersichtskarte rahmte nur beim ersten Trip neu – bei einem Import lagen spätere
+  Fahrten außerhalb. Jetzt rahmt sie neu, wenn sich die Zahl der Fahrten ändert. (2) Am Rand wich ein langes Label
+  nach oben *zentriert* aus und ragte hinaus – am Rand laufen oben/unten jetzt nach innen.
+- **Tests:** `csvTrips.test.ts` (4), `csvImport.test.ts` (2, mit Fake-Suche: Takt, Duplikate, Unbekannte).
+  Browser mit echter Suche (3 Namen): 3 importiert, 1 Zeile übersprungen – hell + dunkel.
+- **Frage:** Träwellings Exportformat ist nicht öffentlich dokumentiert (Websuche ergebnislos). Hast du eine
+  Beispieldatei? Dann ergänze ich die Spaltennamen. Bis dahin: allgemeines CSV.
+- **Beobachtung:** Im dunklen Lauf lag der Spittal-Punkt nach dem Import knapp am Kartenrand (Label aber ganz).
+- **Screenshots:** `docs/screenshots/nachtschicht/csv-{pick,preview,done,home}-{light,dark}.png`

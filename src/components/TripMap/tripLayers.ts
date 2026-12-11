@@ -122,9 +122,12 @@ export function addTripLayers(map: MapLibreMap, trips: Trip[], stations: Map<str
 // When that side is taken, above or below (centred, half as wide) before the far side.
 const EAST_FIRST = ['right', [-0.9, 0], 'top', [0, 0.9], 'bottom', [0, -0.9], 'left', [0.9, 0]]
 const WEST_FIRST = ['left', [0.9, 0], 'top', [0, 0.9], 'bottom', [0, -0.9], 'right', [-0.9, 0]]
-/** Near an edge: never the outward side (rather no label than half a label). */
-const EAST_EDGE = EAST_FIRST.slice(0, 6)
-const WEST_EDGE = WEST_FIRST.slice(0, 6)
+/**
+ * Near an edge: never the outward side, and above/below the dot the name runs inwards from it
+ * instead of centered (a centered long name would still stick out). Rather no label than half.
+ */
+const WEST_EDGE = ['left', [0.9, 0], 'top-left', [0.3, 0.7], 'bottom-left', [0.3, -0.7]]
+const EAST_EDGE = ['right', [-0.9, 0], 'top-right', [-0.3, 0.7], 'bottom-right', [-0.3, -0.7]]
 /** The outer share of the framed width that counts as "near the edge". */
 const EDGE_SHARE = 0.25
 

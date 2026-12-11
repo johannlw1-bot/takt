@@ -72,7 +72,7 @@ Arbeite in kleinen, abgeschlossenen Schritten (max. ca. 45 min pro Aufgabe). Lie
 - [x] Leere Zustände und Fehlermeldungen überall menschlich und hilfreich.
 - [x] Fahrten bearbeiten (Zeiten, Linie, Verkehrsmittel, Notiz).
 - [x] Favoriten/zuletzt genutzte Haltestellen in der Suche.
-- [ ] Import: CSV und Träwelling-Export (falls offenes Format), mit Vorschau.
+- [x] Import: CSV und Träwelling-Export (falls offenes Format), mit Vorschau.
 
 ### Eigene Ideen
 Stehen in `IDEEN.md` (siehe Ideen-Ritual). Setze sie im Wechsel mit dem Backlog um, sobald P0 erledigt ist – nicht erst am Ende. Die Reihenfolge innerhalb von P1/P2 darfst du frei ändern, wenn du gute Gründe hast (im Log begründen).
