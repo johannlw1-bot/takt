@@ -655,3 +655,9 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   (suchte nur in `leg.stops`); jetzt über `stopsOf()` wie Karte und Blatt.
 - **Browser:** „Graz Hauptbahnhof“ angetippt → Kartenmitte 15,42 / 47,07, Callout „18:38 – 18:41“ – hell + dunkel.
 - **Screenshot:** `docs/screenshots/nachtschicht/sheet-stop-pick-{light,dark}.png`
+
+### 05:18 – Bug-Runde: Dauer-Format (IDEEN Nr. 214)
+- Alle Dauer-Anzeigen durchgesehen. Die Tafel-Schreibweise „3h34“ stand außer auf der Verbindungstafel auch in den
+  Pass-Highlights („375 km · 3h34 · …“) – überall sonst „3 h 34 min“. Highlights jetzt einheitlich
+  „375 km · 3 h 34 min · Di., 15. Dez. 2026“. Die Tafel behält ihr Format (dort gewollt, kompakt).
+- **Screenshot:** `docs/screenshots/nachtschicht/highlights-duration-{light,dark}.png`
