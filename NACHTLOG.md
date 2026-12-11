@@ -539,3 +539,11 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   Im Browser geprüft (Beschreibung je Karte ausgelesen). Unsichtbar → kein Screenshot.
 - ~~Beobachtung: Startseiten-Karte bleibt unter dem Detail im Barrierefreiheitsbaum~~ – geprüft, falscher Alarm: die
   verdeckte Seite hat `visibility: hidden` (raus aus dem Baum); mein Test prüfte nur `offsetParent`.
+
+### 04:58 – Eigene Idee: Jahresvergleich im Pass (IDEEN Nr. 164)
+- **Was:** Wählt man im Pass ein Jahr, steht unter dem Umschalter ein ruhiger Rückblick aufs Vorjahr. Fair gerechnet:
+  im laufenden Jahr „2025 bis zum selben Tag: 1.306 km“, für ein abgeschlossenes Jahr das ganze Vorjahr („2025: …“).
+  Ohne Fahrten im Vorjahr keine Zeile. „Gesamt“ behält „Seit 1. August 2025“. Beides jetzt in
+  `usePeriodCaption` (Passport schlanker); Logik in `src/lib/yearCompare.ts` + Test (3).
+- **Browser:** Testdaten mit 18 Fahrten in 2025 – Zeile stimmt; bei 2025 (kein 2024) keine Zeile – hell + dunkel.
+- **Screenshot:** `docs/screenshots/nachtschicht/year-compare-{light,dark}.png`

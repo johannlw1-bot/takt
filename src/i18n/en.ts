@@ -200,6 +200,8 @@ export const en = {
   'profile.badges': 'Badges',
   'profile.memberSince': 'Member since {date}',
   'profile.tripsSince': 'Trips since {date}',
+  'passport.prevYear': '{year}: {km}',
+  'passport.prevYearToDate': '{year} up to this day: {km}',
   'passport.since': 'Since {date}',
   'dayClock.title': 'When you ride',
   'dayClock.type.early': 'Early bird',

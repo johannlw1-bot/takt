@@ -202,6 +202,8 @@ export const de: Record<TranslationKey, string> = {
   'profile.badges': 'Abzeichen',
   'profile.memberSince': 'Dabei seit {date}',
   'profile.tripsSince': 'Fahrten seit {date}',
+  'passport.prevYear': '{year}: {km}',
+  'passport.prevYearToDate': '{year} bis zum selben Tag: {km}',
   'passport.since': 'Seit {date}',
   'dayClock.title': 'Wann du fährst',
   'dayClock.type.early': 'Frühaufsteher',

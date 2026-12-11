@@ -1,0 +1,28 @@
+import { useMemo } from 'react'
+import { useI18n } from '../i18n/context'
+import { dayMonthYear, formatDistance } from '../lib/format'
+import { firstTripStart } from '../lib/memberSince'
+import type { Period, StationIndex } from '../lib/stats'
+import { yearCompare } from '../lib/yearCompare'
+import { useSettings } from '../settings/context'
+import type { Trip } from '../types/transit'
+
+/**
+ * The line under the period switch: "All time" names its real span ("Since 1 August 2026"), a year
+ * looks back at the one before ("2025 up to today: 3,104 km").
+ */
+export function usePeriodCaption(trips: Trip[], stations: StationIndex, period: Period): string | undefined {
+  const { t, locale } = useI18n()
+  const { units } = useSettings().settings
+  return useMemo(() => {
+    if (period === 'all') {
+      const start = firstTripStart(trips, stations)
+      return start ? t('passport.since').replace('{date}', dayMonthYear(start.iso, locale, start.tz)) : undefined
+    }
+    const prev = yearCompare(trips, stations, period)
+    if (!prev) return undefined
+    return t(prev.toDate ? 'passport.prevYearToDate' : 'passport.prevYear')
+      .replace('{year}', String(prev.year))
+      .replace('{km}', formatDistance(prev.km, units, locale))
+  }, [trips, stations, period, t, locale, units])
+}
