@@ -1,0 +1,15 @@
+.recent-trips__search {
+  display: block;
+  margin-bottom: var(--space-3);
+}
+
+.recent-trips__count {
+  margin: 0 0 var(--space-3);
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+/* The browser's own clear button is blue (not a token); emptying the field or "show less" clears. */
+.recent-trips__search input::-webkit-search-cancel-button {
+  appearance: none;
+}

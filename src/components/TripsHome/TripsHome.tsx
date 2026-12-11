@@ -10,14 +10,13 @@ import { HomeActions } from '../HomeActions/HomeActions'
 import { Icon } from '../Icon/Icon'
 import { LiveRide } from '../LiveRide/LiveRide'
 import { MapCard } from '../MapCard/MapCard'
+import { RecentTrips } from '../RecentTrips/RecentTrips'
 import { RideNote } from '../RideNote/RideNote'
 import { Page, PageHeader, PageSection } from '../Page/Page'
 import { StatsRow } from '../StatsRow/StatsRow'
 import { TripList } from '../TripList/TripList'
 import './TripsHome.css'
 
-/** Rows shown before "Show all". */
-const RECENT_COUNT = 5
 
 interface TripsHomeProps {
   /** Trips to list (the demo trips while nothing is saved). */
@@ -40,7 +39,6 @@ export function TripsHome(props: TripsHomeProps) {
   const { trips, stations, isDemo, visible, map, onOpenTrip, onRideNow, onRideSaved, onLogPast, onOpenSettings } = props
   const { t, locale } = useI18n()
   const { name, units } = useSettings().settings
-  const [showAll, setShowAll] = useState(false)
   // The ride you just got off: offer a note while the memory is fresh.
   const [justSaved, setJustSaved] = useState<number | null>(null)
   // The day the screen was opened; enough for a greeting and "this year".
@@ -91,12 +89,7 @@ export function TripsHome(props: TripsHomeProps) {
       {sorted.length > 0 && (
         <PageSection title={t('home.recent')}>
           {isDemo && <p className="trips-home__hint">{t('sheet.demoHint')}</p>}
-          <TripList trips={showAll ? sorted : sorted.slice(0, RECENT_COUNT)} stations={stations} onSelect={onOpenTrip} />
-          {sorted.length > RECENT_COUNT && (
-            <button type="button" className="btn btn--secondary" onClick={() => setShowAll(!showAll)}>
-              {showAll ? t('home.showLess') : t('home.showAll').replace('{count}', String(sorted.length))}
-            </button>
-          )}
+          <RecentTrips trips={sorted} stations={stations} onOpenTrip={onOpenTrip} />
         </PageSection>
       )}
     </Page>

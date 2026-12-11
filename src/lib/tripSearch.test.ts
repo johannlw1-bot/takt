@@ -1,0 +1,33 @@
+import { describe, expect, it } from 'vitest'
+import type { Station, Trip } from '../types/transit'
+import { searchTrips } from './tripSearch'
+
+const st = (id: string, name: string): [string, Station] => [id, { id, name, lat: 0, lon: 0 } as Station]
+const stations = new Map([st('vil', 'Villach Hbf'), st('kla', 'Klagenfurt am Wörthersee'), st('wien', 'Wien Hbf')])
+const trip = (from: string, to: string, extra: Partial<Trip> = {}, stops: string[] = []) =>
+  ({
+    originId: from,
+    destinationId: to,
+    departure: '2026-01-01T00:00:00Z',
+    legs: [{ fromId: from, toId: to, line: extra.line, stops: stops.map((name) => ({ id: name, name, lat: 0, lon: 0 })) }],
+    ...extra,
+  }) as unknown as Trip
+
+describe('searchTrips', () => {
+  const a = trip('vil', 'kla', { line: 'S1' })
+  const b = trip('vil', 'wien', { line: 'RJX 638', note: 'Nebel im Semmering' }, ['Bruck/Mur'])
+  const trips = [a, b]
+
+  it('finds by station without accents, line, stop on the way and note', () => {
+    expect(searchTrips(trips, stations, 'worthersee')).toEqual([a])
+    expect(searchTrips(trips, stations, 'rjx')).toEqual([b])
+    expect(searchTrips(trips, stations, 'bruck')).toEqual([b])
+    expect(searchTrips(trips, stations, 'nebel')).toEqual([b])
+  })
+
+  it('needs every word, in any order; empty finds all', () => {
+    expect(searchTrips(trips, stations, 'wien villach')).toEqual([b])
+    expect(searchTrips(trips, stations, 'wien klagenfurt')).toEqual([])
+    expect(searchTrips(trips, stations, '  ')).toEqual(trips)
+  })
+})

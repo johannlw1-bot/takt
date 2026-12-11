@@ -521,3 +521,11 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Beobachtung:** Tippt man genau auf „Wien Meidling“, gewinnt der nahe Endpunkt „Wien Hbf“ – vermutlich gewollt
   (Endpunkte zuerst), aber bei Zoom-Stufe Übersicht etwas grob. Offen.
 - **Screenshot:** `docs/screenshots/nachtschicht/stop-visits-{light,dark}.png`
+
+### 04:54 – Eigene Idee: Suche in „Alle Fahrten“ (IDEEN Nr. 163, deckt auch Nr. 130 Notizsuche ab)
+- **Was:** „Alle 31 Fahrten anzeigen“ öffnet die Liste mit einem Suchfeld („Halt, Linie oder Notiz“). Sucht über
+  Start/Ziel, Halte unterwegs, Linien, Richtung, Betreiber und Notiz; ohne Akzente („worthersee“), alle Wörter in
+  beliebiger Reihenfolge („wien villach“). „15 gefunden“ / „Keine Fahrt gefunden“ als Status. „Weniger anzeigen“
+  leert die Suche. Die Liste ist jetzt eine eigene Komponente `RecentTrips` (TripsHome kleiner).
+- **Tests:** `tripSearch.test.ts` (2). Browser: „spittal“ → 15 Treffer, „zzz“ → keine – hell + dunkel.
+- **Screenshot:** `docs/screenshots/nachtschicht/search-{light,dark}.png`
