@@ -164,7 +164,7 @@ export const de: Record<TranslationKey, string> = {
   'home.likeYesterday': 'Wie gestern: {route}, {time}',
   'home.hasNote': 'Mit Notiz',
   'home.searchTip': 'Suchbeispiele',
-  'home.searchExamples': 'samstag|november 2025|nach wien|bus|>300|notiz',
+  'home.searchExamples': 'samstag|{month}|nach {place}|bus|bim|>300|notiz|sonntag|zug|<20',
   'home.searchPlaceholder': 'Halt, Linie, Monat, Notiz …',
   'home.searchCount': '{count} gefunden',
   'home.searchNone': 'Keine Fahrt gefunden',

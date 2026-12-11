@@ -1006,3 +1006,13 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Browser:** Datensatz A → „Dienstag und Mittwoch“ (6/6), Datensatz B (5/4/5/5/5/4/3) → „Ziemlich gleichmäßig …“
   – hell + dunkel.
 - **Screenshot:** `docs/screenshots/nachtschicht/busiest-day-{light,dark}.png`
+
+### 09:26 – Bug-Runde: Such-Beispiele, die nichts finden (eigener Fehler von 09:17)
+- Auf Englisch fand „to vienna“ nichts (Halte heißen in Landessprache „Wien Hbf“), „november 2025“, „bus“ und „notiz“
+  fanden in vielen Datensätzen ebenfalls nichts – ein Beispiel, das ins Leere führt, ist schlimmer als keins.
+- **Fix:** eigene Komponente `SearchExamples` (RecentTrips blieb so unter 150 Zeilen). Ort und Monat kommen aus den
+  eigenen Fahrten (häufigstes Ziel, Monat der letzten Fahrt); aus einem Vorrat von 10 Beispielen werden nur die
+  ersten 6 gezeigt, die bei dir **wirklich etwas finden**.
+- **Browser:** jede Pille angetippt – de: samstag 4, dezember 2026 5, nach wien 16, >300 16, sonntag 3, zug 31;
+  en entsprechend („to wien“) – hell + dunkel.
+- **Screenshots:** `docs/screenshots/nachtschicht/search-tip-{light,dark}.png` (aktualisiert), `search-tip-en-dark.png`

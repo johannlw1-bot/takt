@@ -6,6 +6,7 @@ import { reducedMotion } from '../../lib/motion'
 import { searchTrips } from '../../lib/tripSearch'
 import { hasLeft } from '../../lib/upcoming'
 import type { Station, Trip } from '../../types/transit'
+import { SearchExamples } from '../SearchExamples/SearchExamples'
 import { TripList } from '../TripList/TripList'
 import './RecentTrips.css'
 
@@ -91,17 +92,7 @@ export function RecentTrips({ trips, stations, onOpenTrip, now, search }: Recent
         </label>
       )}
       {/* The search understands more than names: show it while the field is empty. */}
-      {showAll && !query.trim() && (
-        <div className="recent-trips__tip" role="group" aria-label={t('home.searchTip')}>
-          {t('home.searchExamples')
-            .split('|')
-            .map((example) => (
-              <button key={example} type="button" className="recent-trips__example" onClick={() => setQuery(example)}>
-                {example}
-              </button>
-            ))}
-        </div>
-      )}
+      {showAll && !query.trim() && <SearchExamples trips={trips} stations={stations} onPick={setQuery} />}
       {countText && <p className="recent-trips__count">{countText}</p>}
       {/* Screen readers hear the count once typing pauses, not after every key. */}
       <p className="sr-only" role="status">

@@ -162,7 +162,7 @@ export const en = {
   'home.likeYesterday': 'Like yesterday: {route}, {time}',
   'home.hasNote': 'Has a note',
   'home.searchTip': 'Search examples',
-  'home.searchExamples': 'saturday|november 2025|to vienna|bus|>300|note',
+  'home.searchExamples': 'saturday|{month}|to {place}|bus|tram|>300|note|sunday|train|<20',
   'home.searchPlaceholder': 'Stop, line, month, note …',
   'home.searchCount': '{count} found',
   'home.searchNone': 'No trip found',
