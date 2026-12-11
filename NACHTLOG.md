@@ -510,3 +510,14 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Frage an Johann:** Formulierung „es gibt keinen eigenen Server“ – stimmt, solange es kein Hosting mit Logs gibt.
   Beim Hosten (z. B. GitHub Pages) evtl. ergänzen.
 - **Screenshot:** `docs/screenshots/nachtschicht/privacy-{light,dark}.png`
+
+### 04:53 – Eigene Idee: „16 Fahrten hier“ (IDEEN Nr. 161, kleine Fassung)
+- **Was:** Tippt man auf der Detailkarte auf einen Halt, zeigt das Callout unter Name und Zeit jetzt
+  „16 Fahrten hier · seit 16. Oktober 2026“ bzw. „Zum ersten Mal hier“. Gezählt werden echte Fahrten, die dort
+  ein-, aus-, umsteigen oder durchfahren (Id, sonst Name – Ids einer Station unterscheiden sich je Quelle).
+  `src/lib/stopVisits.ts` + Test (2).
+- **Bug nebenbei:** Das Callout war nur halb so breit wie möglich (absolut bei `left: 50%`), Namen wurden schon nach
+  „Wien Haupt…“ abgeschnitten. Jetzt `width: max-content` bis zum freien Platz.
+- **Beobachtung:** Tippt man genau auf „Wien Meidling“, gewinnt der nahe Endpunkt „Wien Hbf“ – vermutlich gewollt
+  (Endpunkte zuerst), aber bei Zoom-Stufe Übersicht etwas grob. Offen.
+- **Screenshot:** `docs/screenshots/nachtschicht/stop-visits-{light,dark}.png`

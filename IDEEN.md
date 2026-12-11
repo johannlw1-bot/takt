@@ -232,7 +232,7 @@ Favoriten: 133 Strecke für alle ergänzen (macht den CSV-Import rund), 129 Schw
 
 ## Runde 6 (Nachtschicht, 04:49) – nach dem Rundgang
 
-161. **Halte-Detail** – Tipp auf einen Halt im Fahrtblatt: wie oft dort, zuletzt, alle Fahrten von/zu hier.
+161. ✅ **Halte-Detail** (als Zeile im Callout) – Tipp auf einen Halt im Fahrtblatt: wie oft dort, zuletzt, alle Fahrten von/zu hier.
 162. **Linie-Detail** – Tipp auf eine Top-Linie: alle Fahrten dieser Linie, km, erste/letzte.
 163. **Suche in „Alle Fahrten“** – Text über Halt, Linie, Notiz.
 164. **Jahresvergleich** – im Pass: 2026 vs. 2025 (km, Fahrten) als zwei ruhige Balken.

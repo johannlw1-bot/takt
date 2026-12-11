@@ -36,6 +36,8 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
+  /* Its own width (at left: 50% it would only get half the screen), up to the free space. */
+  width: max-content;
   max-width: calc(100% - 2 * var(--space-4) - var(--size-icon-button) - var(--space-3));
   padding: 6px 6px 6px var(--space-4);
   border-radius: var(--radius-pill);
@@ -44,6 +46,29 @@
   transform: translateX(-50%);
   font-size: 0.875rem;
   animation: trip-detail-in var(--duration-base) var(--ease-out);
+}
+
+.trip-detail__callout--visits {
+  border-radius: var(--radius-sm);
+}
+
+.trip-detail__callout-text {
+  display: grid;
+  min-width: 0;
+}
+
+.trip-detail__callout-line {
+  display: flex;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.trip-detail__callout-visits {
+  overflow: hidden;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .trip-detail__callout-name {

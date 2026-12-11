@@ -76,7 +76,7 @@ export function TripDetail({ trips, stations, tripId, onBack, backLabel, onDelet
           )}
         </div>
       </div>
-      {pickedStop && <StopCallout stop={pickedStop} tz={stations.get(trip.originId)?.tz} onClose={() => setPicked(null)} />}
+      {pickedStop && <StopCallout stop={pickedStop} tz={stations.get(trip.originId)?.tz} trips={trips} onClose={() => setPicked(null)} />}
       {trip && <TripSheet trip={trip} stations={stations} peekHeight={SHEET_PEEK} onLogAgain={onLogAgain} />}
       {editing && trip && <EditTripPanel trip={trip} stations={stations} onClose={() => setEditing(false)} />}
       {sharing && trip && <ShareCard trip={trip} stations={stations} onClose={() => setSharing(false)} />}

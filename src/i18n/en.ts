@@ -111,6 +111,8 @@ export const en = {
   'unit.days': 'd',
   'unit.hours': 'h',
   'unit.minutes': 'min',
+  'detail.stopOnce': 'Your first time here',
+  'detail.stopVisits': '{count} trips here · since {first}',
   'detail.closeStop': 'Close',
   'detail.trackMissing': "The stops are known; the line runs from stop to stop until the exact route is loaded.",
   'detail.roadOnly': 'The line follows the road network. Stops and times from the timetable are still missing.',
