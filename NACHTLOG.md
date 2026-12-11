@@ -983,3 +983,10 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   Werte des Sekundärtexts an: 7,8:1 hell, 9,3:1 dunkel (nachgerechnet). Kartenstil liest Tokens berechnet, daher
   reicht der Token. tokens.css + DESIGN.md.
 - **Screenshot:** `docs/screenshots/nachtschicht/high-contrast-map-{light,dark}.png`
+
+### 09:20 – Eigene Idee: Trefferzahl erst nach der Tipp-Pause ansagen (IDEEN Nr. 305)
+- Die Trefferzahl war eine Live-Region: Screenreader sagten bei jedem Buchstaben „… gefunden“. Jetzt erscheint die
+  Zahl sofort sichtbar, angesagt wird sie erst 0,7 s nach dem letzten Tastendruck (`useSettled`).
+- **Browser:** „villach“ Zeichen für Zeichen getippt → genau eine Ansage „16 gefunden“ (MutationObserver) – hell +
+  dunkel; sichtbar unverändert.
+- **Screenshot:** `docs/screenshots/nachtschicht/search-count-{light,dark}.png`

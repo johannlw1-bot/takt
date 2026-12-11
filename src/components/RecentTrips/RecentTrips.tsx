@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { useSettled } from '../../hooks/useSettled'
 import { useI18n } from '../../i18n/context'
 import { reducedMotion } from '../../lib/motion'
 import { searchTrips } from '../../lib/tripSearch'
@@ -11,6 +12,8 @@ import './RecentTrips.css'
 const RECENT_COUNT = 5
 /** Rows per page of the whole list. */
 const PAGE = 100
+/** Typing pause after which the result count is announced. */
+const ANNOUNCE_AFTER_MS = 700
 
 interface RecentTripsProps {
   /** Newest first. */
@@ -53,6 +56,10 @@ export function RecentTrips({ trips, stations, onOpenTrip, now, search }: Recent
   const recent = useMemo(() => (now ? trips.filter((trip) => hasLeft(trip, now)) : trips).slice(0, RECENT_COUNT), [trips, now])
   const found = useMemo(() => (showAll ? searchTrips(trips, stations, query) : recent), [showAll, trips, stations, query, recent])
 
+  const countText =
+    showAll && query.trim() ? (found.length === 0 ? t('home.searchNone') : t('home.searchCount').replace('{count}', String(found.length))) : ''
+  const spokenCount = useSettled(countText, ANNOUNCE_AFTER_MS)
+
   return (
     <>
       {showAll && (
@@ -82,11 +89,11 @@ export function RecentTrips({ trips, stations, onOpenTrip, now, search }: Recent
             ))}
         </div>
       )}
-      {showAll && query.trim() && (
-        <p className="recent-trips__count" role="status">
-          {found.length === 0 ? t('home.searchNone') : t('home.searchCount').replace('{count}', String(found.length))}
-        </p>
-      )}
+      {countText && <p className="recent-trips__count">{countText}</p>}
+      {/* Screen readers hear the count once typing pauses, not after every key. */}
+      <p className="sr-only" role="status">
+        {spokenCount}
+      </p>
       <div ref={rowsRef} className="recent-trips__rows">
         <TripList trips={found.length > limit ? found.slice(0, limit) : found} stations={stations} onSelect={onOpenTrip} />
       </div>

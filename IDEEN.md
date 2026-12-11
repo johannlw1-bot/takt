@@ -398,7 +398,7 @@ Favoriten: 278 persistenter Speicher (Datenschutz vor Verlust!), 277 Speicherbed
 302. ✅ **Fokus nach „weitere anzeigen“** – auf die erste neue Zeile.
 303. **Tastenkürzel „/“** – springt in die Suche (Desktop).
 304. ✅ **Escape leert die Suche** (nativ schon so, geprüft).
-305. **Ankündigung der Trefferzahl** – nur nach Tipp-Pause (weniger Geplapper).
+305. ✅ **Ankündigung der Trefferzahl** – nur nach Tipp-Pause (weniger Geplapper).
 306. ✅ **Kontrast im Kartenstil** – Beschriftungen bei „Kontrast erhöhen“ dunkler.
 307. ✅ **Große Schrift auf der Karte** – Label-Größe folgt rem.
 308. **Farbenblind-Check** – Verkehrsmittel-Farben simulieren.
