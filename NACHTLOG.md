@@ -817,3 +817,11 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
 - **Frage an Johann:** Soll „Nein“ direkt löschen dürfen (mit Rückgängig)? Und zählen geplante Fahrten bis zur
   Bestätigung schon in der Statistik (heute: ja)?
 - **Screenshot:** `docs/screenshots/nachtschicht/missed-plan-{light,dark}.png`
+
+### 08:49 – Ideen-Ritual 9 + Speicherbedarf (IDEEN Nr. 277)
+- **Ritual 9:** 30 Ideen (251–280) in IDEEN.md. Nr. 278 (Browser um dauerhaften Speicher bitten) gab es schon
+  (`src/lib/persist.ts`) – abgehakt mit Vermerk.
+- **Was:** Unter Daten steht jetzt „Transitly belegt 1,9 MB auf diesem Gerät (Fahrten, Strecken, Kartenkacheln).“
+  (`navigator.storage.estimate()`; ohne API oder bei Fehler einfach nicht angezeigt). `src/lib/storageUsage.ts`
+  + Test (2).
+- **Screenshot:** `docs/screenshots/nachtschicht/storage-{light,dark}.png`

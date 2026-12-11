@@ -255,6 +255,7 @@ export const en = {
   'share.close': 'Close',
   'share.failed': 'The image could not be created.',
   'share.attribution': 'Route data © OpenStreetMap contributors · Transitous',
+  'settings.data.used': 'Transitly uses {size} on this device (trips, routes, map tiles).',
   'settings.data.kept': 'Your browser keeps this data for good.',
   'settings.data.notKept': 'Your browser may clear this data when space runs low. Export a backup now and then.',
   'klima.title': 'KlimaTicket',

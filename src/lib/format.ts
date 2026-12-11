@@ -2,6 +2,9 @@ import type { Locale } from '../i18n/context'
 
 /** BCP 47 tags used for formatting. German uses "." as thousands separator, English ",". */
 const FORMAT_LOCALE: Record<Locale, string> = { en: 'en-US', de: 'de-DE' }
+
+/** The locale numbers are written in. */
+export const numberLocale = (locale: Locale) => FORMAT_LOCALE[locale]
 /**
  * Dates read Austrian ("Jänner", "Jän.") like the rest of the app ("Servus!"); numbers keep de-DE's
  * plain "6.183" (de-AT would write "6 183").

@@ -3,7 +3,9 @@ import { clearAllData, ImportError, importDataReport } from '../../db/backup'
 import { useI18n } from '../../i18n/context'
 import { downloadBackup } from '../../lib/downloadBackup'
 import { downloadCsv } from '../../lib/downloadCsv'
+import { numberLocale } from '../../lib/format'
 import { isDataKept, keepData } from '../../lib/persist'
+import { formatBytes, storageUsed } from '../../lib/storageUsage'
 import { useSettings } from '../../settings/context'
 import { BulkRoutes } from '../BulkRoutes/BulkRoutes'
 import { ConfirmDialog } from '../ConfirmDialog/ConfirmDialog'
@@ -11,14 +13,16 @@ import { CsvImport } from '../CsvImport/CsvImport'
 
 /** Export / import trips as JSON, import a spreadsheet (CSV), delete everything. */
 export function DataSection({ onCleared }: { onCleared: () => void }) {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const fileRef = useRef<HTMLInputElement>(null)
   const [message, setMessage] = useState<{ text: string; error?: boolean } | null>(null)
   const [confirming, setConfirming] = useState(false)
   const [kept, setKept] = useState<boolean | null>(null)
   const [csv, setCsv] = useState(false)
+  const [used, setUsed] = useState<number | null>(null)
   useEffect(() => {
     void isDataKept().then(setKept)
+    void storageUsed().then(setUsed)
   }, [])
 
   const { updateSettings } = useSettings()
@@ -77,6 +81,7 @@ export function DataSection({ onCleared }: { onCleared: () => void }) {
         </p>
       )}
       {kept !== null && <p className="settings__hint">{t(kept ? 'settings.data.kept' : 'settings.data.notKept')}</p>}
+      {used != null && used > 0 && <p className="settings__hint">{t('settings.data.used').replace('{size}', formatBytes(used, numberLocale(locale)))}</p>}
       <BulkRoutes />
       <button type="button" className="btn btn--link settings__delete" onClick={() => setConfirming(true)}>
         {t('settings.data.delete')}

@@ -337,3 +337,38 @@ Favoriten: 199 Kommende Fahrten oben, 215 Import-Meldung, 220 Altfahrten-Robusth
 
 Favoriten: 240 CSV-Export, 244 1000-Fahrten-Test, 242 Kontrast, 230/231 Suche nach Datum/Verkehrsmittel,
 223 verpasste Planung, 250 Textgröße, 237 Notiz-Symbol.
+
+## Runde 9 (Nachtschicht, 08:48) – nach Performance, Suche, großer Schrift
+251. **Dexie ohne Tiefkopie** – `cache: 'immutable'` prüfen; spart ~0,6 s Start bei 1.000 Fahrten.
+252. **Strecken getrennt laden** – Übersicht holt nur vereinfachte Linien, volle erst im Detail.
+253. **Startbild ohne Karte** – Liste zuerst zeichnen, Karte danach (gefühlt schneller).
+254. **Verpasste Planung: „Nein“ = löschen mit Rückgängig** – nach Johanns Antwort.
+255. **Geplante Fahrten getrennt zählen** – „davon 2 geplant“ im Pass.
+256. **Suche: „von wien“ / „nach graz“** – Richtung als Suchwort.
+257. **Suche: Notiz hervorheben** – Treffer im Notiztext fett.
+258. **Suche: Wochentag** – „samstag“ findet alle Samstagsfahrten.
+259. **Suche: Länge** – „>300 km“ als Filter.
+260. **CSV-Export mit km und Dauer** – für eigene Auswertungen (Import ignoriert Zusatzspalten).
+261. **Export nach Jahr** – nur 2026 exportieren.
+262. **Notiz-Zeichen tippbar** – zeigt Notiz als Tooltip ohne Detail zu öffnen.
+263. **Notizen-Übersicht** – alle Fahrten mit Notiz als Tagebuch.
+264. **Dynamic Type auf iOS** – `font: -apple-system-body` (Frage an Johann).
+265. **Kennzahlen kleiner statt umbrechen** – `clamp()` je nach Breite.
+266. **Reduzierte Transparenz** – `prefers-reduced-transparency` für die schwebende Leiste.
+267. **Hoher Kontrast** – `prefers-contrast: more` dunkelt muted weiter ab.
+268. **Querformat-Telefon** – Detail mit Karte links, Blatt rechts.
+269. **Tablet-Layout** – Liste und Karte nebeneinander.
+270. **Fokus-Ring sichtbar** – alle Knöpfe per Tastatur prüfen.
+271. **Bestätigte Fahrt markieren** – kleines Häkchen im Detail „gefahren“.
+272. **Erinnerung vor Abfahrt** – Notification-API (nur mit Erlaubnis, Labor).
+273. **Verspätung nachtragen** – „+12 min“ bei Ankunft.
+274. **Gleis merken** – Feld für Abfahrtsgleis.
+275. **Wagen/Sitz** – Notizfelder für Wagen und Platz.
+276. **Fahrtfoto** – ein Bild pro Fahrt (lokal, IndexedDB-Blob; Größe beachten).
+277. ✅ **Speicherbedarf anzeigen** – „Deine Daten: 12 MB“ in Einstellungen.
+278. ✅ **Persistenter Speicher** (war schon da: src/lib/persist.ts) – `navigator.storage.persist()` anfragen, damit der Browser nicht löscht.
+279. **Mehrfach-Auswahl in der Liste** – mehrere Fahrten löschen/exportieren.
+280. **Duplikate finden** – gleiche Fahrt doppelt eingetragen → Hinweis.
+
+Favoriten: 278 persistenter Speicher (Datenschutz vor Verlust!), 277 Speicherbedarf, 280 Duplikate,
+267 hoher Kontrast, 258 Wochentag-Suche, 270 Fokus-Ring.
