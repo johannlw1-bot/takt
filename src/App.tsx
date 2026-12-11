@@ -1,8 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { lazy, Suspense, useCallback, useMemo, useState } from 'react'
-import { AddTripPanel, type AddMode } from './components/AddTrip/AddTripPanel'
+import { lazy, Suspense, useMemo, useState } from 'react'
 import { BadgeToast } from './components/BadgeToast/BadgeToast'
-import { CheckInPanel } from './components/CheckIn/CheckInPanel'
 import { Passport } from './components/Passport/Passport'
 import { ProfilePage } from './components/ProfilePage/ProfilePage'
 import { SettingsSheet } from './components/SettingsSheet/SettingsSheet'
@@ -12,9 +10,11 @@ import { TripsHome } from './components/TripsHome/TripsHome'
 import { Welcome } from './components/Welcome/Welcome'
 import { demoStations, demoTrips } from './data/demoTrips'
 import { db, deleteTrip } from './db/db'
+import { useAddFlow } from './hooks/useAddFlow'
 import { useBadgeNotice } from './hooks/useBadgeNotice'
 import { useDetailHistory } from './hooks/useDetailHistory'
 import { useI18n } from './i18n/context'
+import { returnStops } from './lib/returnTrip'
 
 // MapLibre is big: the page shows right away, the map follows.
 const TripMap = lazy(() => import('./components/TripMap/TripMap').then((m) => ({ default: m.TripMap })))
@@ -24,8 +24,6 @@ const CARD_PADDING = { top: 40, bottom: 40, left: 40, right: 40 }
 
 function App() {
   const { t } = useI18n()
-  const [adding, setAdding] = useState<AddMode | null>(null)
-  const [checkingIn, setCheckingIn] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [focus, setFocus] = useState<{ tripId: number; nonce: number } | null>(null)
   const [tab, setTab] = useState<Tab>('trips')
@@ -49,20 +47,19 @@ function App() {
     detail.open(tripId)
   }
   const openSettings = () => setSettingsOpen(true)
-  const checkedIn = useCallback(() => {
-    setCheckingIn(false)
+  const checkedIn = () => {
     detail.close()
     setTab('trips')
-  }, [detail])
+  }
   const saved = (id: number) => {
-    setAdding(null)
-    setCheckingIn(false)
+    add.close()
     detail.close()
     // Back on the start screen (also when added from the passport), turn to the new trip.
     setTab('trips')
     setFocus({ tripId: id, nonce: Date.now() })
     void badgeNotice.checkSaved(id)
   }
+  const add = useAddFlow({ onSaved: saved, onCheckedIn: checkedIn })
 
   return (
     <main className={`app${detailTrip ? ' app--detail' : ''}`}>
@@ -73,9 +70,9 @@ function App() {
           isDemo={isDemo}
           visible={tab === 'trips' && !detailTrip}
           onOpenTrip={openTrip}
-          onRideNow={() => setCheckingIn(true)}
+          onRideNow={add.checkIn}
           onRideSaved={saved}
-          onLogPast={() => setAdding('past')}
+          onLogPast={() => add.logPast()}
           onOpenSettings={openSettings}
           map={
             <Suspense fallback={null}>
@@ -89,7 +86,7 @@ function App() {
             stations={savedStations ?? []}
             visible={!detailTrip}
             onOpenTrip={openTrip}
-            onAddTrip={() => setAdding('past')}
+            onAddTrip={() => add.logPast()}
             onOpenSettings={openSettings}
           />
         )}
@@ -111,6 +108,7 @@ function App() {
                     void deleteTrip(detailTrip.id!)
                   }
             }
+            onReturn={detailTrip.source === 'demo' ? undefined : () => add.logPast(returnStops(detailTrip, stationsById))}
           />
         )}
       </div>
@@ -125,23 +123,7 @@ function App() {
           }}
         />
       )}
-      {adding && (
-        <AddTripPanel
-          mode={adding}
-          onClose={() => setAdding(null)}
-          onSaved={saved}
-        />
-      )}
-      {checkingIn && (
-        <CheckInPanel
-          onClose={() => setCheckingIn(false)}
-          onCheckedIn={checkedIn}
-          onSearch={() => {
-            setCheckingIn(false)
-            setAdding('now')
-          }}
-        />
-      )}
+      {add.panels}
       <Welcome firstRun={isDemo} />
       {settingsOpen && <SettingsSheet onClose={() => setSettingsOpen(false)} onDataCleared={() => setSettingsOpen(false)} />}
     </main>

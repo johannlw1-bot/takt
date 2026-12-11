@@ -15,10 +15,12 @@ interface TripSheetProps {
   trip: Trip
   stations: Map<string, Station>
   peekHeight: number
+  /** Log the way back (missing for demo trips). */
+  onReturn?: () => void
 }
 
 /** The sheet over the detail map: summary on top, then the stops of every leg. */
-export function TripSheet({ trip, stations, peekHeight }: TripSheetProps) {
+export function TripSheet({ trip, stations, peekHeight, onReturn }: TripSheetProps) {
   const { t } = useI18n()
   const [expanded, setExpanded] = useState(false)
   const tz = stations.get(trip.originId)?.tz
@@ -55,6 +57,11 @@ export function TripSheet({ trip, stations, peekHeight }: TripSheetProps) {
           </section>
         )
       })}
+      {onReturn && (
+        <button type="button" className="btn btn--secondary trip-sheet__return" onClick={onReturn}>
+          {t('detail.logReturn')}
+        </button>
+      )}
     </BottomSheet>
   )
 }

@@ -322,6 +322,7 @@ export const de: Record<TranslationKey, string> = {
   'welcome.next': 'Weiter',
   'welcome.skip': 'Überspringen',
   'welcome.start': 'Los geht’s',
+  'detail.logReturn': 'Rückfahrt nachtragen',
   'co2.title': 'CO₂-Bilanz',
   'co2.byCar': 'Mit dem Auto',
   'co2.yours': 'Deine Fahrten',

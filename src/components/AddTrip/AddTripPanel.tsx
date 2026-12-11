@@ -7,6 +7,7 @@ import { enrichTrip } from '../../lib/enrich'
 import { itineraryToTrip } from '../../lib/itinerary'
 import { resolveTripShapes } from '../../providers/shapes/resolveShape'
 import { nowLocal, zonedToUtcIso } from '../../lib/timezone'
+import type { StopCandidate } from '../../providers/types'
 import type { Station, Trip } from '../../types/transit'
 import { TransitousAttribution } from '../Attribution/TransitousAttribution'
 import { useDuplicateGuard } from '../DuplicateGuard/useDuplicateGuard'
@@ -30,13 +31,15 @@ interface AddTripPanelProps {
   mode: AddMode
   onClose: () => void
   onSaved: (tripId: number) => void
+  /** Start with these stops filled in (the way back). */
+  prefill?: { from: StopCandidate; to: StopCandidate }
 }
 
 /** Full-screen flow: search stations → pick a connection (or enter manually) → save to Dexie. */
-export function AddTripPanel({ mode, onClose, onSaved }: AddTripPanelProps) {
+export function AddTripPanel({ mode, onClose, onSaved, prefill }: AddTripPanelProps) {
   const { t } = useI18n()
   const [step, setStep] = useState<Step>('query')
-  const [query, setQuery] = useState<RouteQuery>(() => ({ from: null, to: null, arriveBy: false, ...nowLocal() }))
+  const [query, setQuery] = useState<RouteQuery>(() => ({ from: prefill?.from ?? null, to: prefill?.to ?? null, arriveBy: false, ...nowLocal() }))
   const [selected, setSelected] = useState<number | null>(null)
   const connections = useConnections()
 

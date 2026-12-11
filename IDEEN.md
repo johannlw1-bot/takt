@@ -171,7 +171,7 @@ Jetzt, wo es Check-in und Live-Fahrt gibt: Was macht das Unterwegssein schöner?
 108. **Grenzübertritte** – Zähler und Liste, wann du mit Bahn/Bus Grenzen gequert hast.
 109. **Tunnel-Kilometer** – (schwer) Anteil der Strecke unter der Erde aus OSM.
 110. **Höhenprofil** – bei Bergstrecken (Tauernbahn) Höhenlinie unter dem Fahrtblatt.
-111. **Rückfahrt in einem Tipp** – im Fahrtblatt „Rückfahrt nachtragen“ mit vertauschten Halten.
+111. ✅ **Rückfahrt in einem Tipp** – im Fahrtblatt „Rückfahrt nachtragen“ mit vertauschten Halten.
 112. **Leere Zustände mit Zweck** – jeder leere Bildschirm erklärt in einem Satz, was hier entsteht.
 113. **Onboarding in drei Sätzen** – erster Start: was die App kann, wo Daten liegen (nur am Gerät), Demo laden oder loslegen.
 114. **Tastatur-Kürzel am Desktop** – „n“ neue Fahrt, „/“ Suche.

@@ -309,3 +309,11 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   verhindert ein Aufblitzen, bevor IndexedDB antwortet.
 - **Browser:** Seite 1 und 3 hell + dunkel; nach „Los geht’s“ + Neuladen bleibt es zu.
 - **Screenshots:** `docs/screenshots/nachtschicht/welcome-{1,3}-{light,dark}.png`
+
+### 04:02 – Eigene Idee: Rückfahrt in einem Tipp (IDEEN Nr. 111)
+- **Was:** Am Ende des Fahrtblatts „Rückfahrt nachtragen“: öffnet „Neue Fahrt“ mit vertauschten Halten und der
+  aktuellen Zeit (nicht bei Demo-Fahrten). `src/lib/returnTrip.ts`.
+- **Aufgeräumt:** App.tsx war über 150 Zeilen – Nachtragen und Check-in leben jetzt im Hook `useAddFlow` (133 Zeilen).
+  Regression: Check-in → Live-Fahrt → Aussteigen läuft im Browser weiter durch.
+- **Tests:** `returnTrip.test.ts`. Browser: Villach → Wien → Formular Wien Hauptbahnhof → Villach Hbf – hell + dunkel.
+- **Screenshot:** `docs/screenshots/nachtschicht/return-trip-{light,dark}.png`
