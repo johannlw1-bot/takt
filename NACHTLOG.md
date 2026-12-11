@@ -440,3 +440,11 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   Die Notiz landet im Feld `note` der Fahrt (wie beim Bearbeiten). `components/RideNote/*`.
 - **Browser:** Check-in → Aussteigen → Notiz → in IndexedDB gespeichert, Karte weg – hell + dunkel.
 - **Screenshot:** `docs/screenshots/nachtschicht/ride-note-{light,dark}.png`
+
+### 04:33 – Aufräumen: TripMap unter 150 Zeilen
+- **Was:** `TripMap.tsx` (211 Zeilen, seit Längerem offen) aufgeteilt: Kamera (Rahmen, erste Ansicht vom Globus, neu
+  rahmen bei mehr/weniger Fahrten, Flug zur Fahrt, Label-Seiten) → `useTripCamera.ts`; Kartenerzeugung (Optionen,
+  leise Offline-Fehler, Antippen von Halten und Linien) → `createTripMap.ts`. TripMap jetzt 142 Zeilen. Kein
+  Verhalten geändert.
+- **Regression im Browser:** Übersicht rahmt und beschriftet wie vorher; Tipp auf die Linie bei Graz öffnet Villach →
+  Wien; Detailkarte gleich – hell + dunkel. Bundle-Wächter grün.
