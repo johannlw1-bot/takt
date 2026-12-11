@@ -1,5 +1,6 @@
 import { useI18n } from '../../i18n/context'
 import { formatCo2, formatDistance, formatMinutes, lineLabel, localDateLong, localTime, shortStationName } from '../../lib/format'
+import { operatorName } from '../../lib/operators'
 import { tripFigures } from '../../lib/tripFigures'
 import { useSettings } from '../../settings/context'
 import type { Station, Trip } from '../../types/transit'
@@ -22,7 +23,7 @@ export function TripSummary({ trip, stations }: TripSummaryProps) {
   const tz = origin?.tz
   const times = [localTime(trip.departure, tz), trip.arrival && localTime(trip.arrival, tz)].filter(Boolean).join(' – ')
   const { km, co2Kg: co2, minutes } = tripFigures(trip, stations)
-  const operators = [...new Set(trip.legs.map((l) => l.operator).filter(Boolean))].join(' · ')
+  const operators = [...new Set(trip.legs.flatMap((l) => (l.operator ? [operatorName(l.operator)] : [])))].join(' · ')
 
   return (
     <div className="trip-summary">

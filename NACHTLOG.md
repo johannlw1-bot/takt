@@ -259,3 +259,10 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   Personenverkehr AG Kundenservice“ → „ÖBB“).
 - **Als Nächstes:** 81 Betreiber, 82 Verkehrsmittel raten, dann P2 (Fahrten bearbeiten, Favoriten in der Suche,
   Onboarding, Barrierefreiheit). Ab 10:00 MORGENBERICHT.md und Draft-PR.
+
+### 03:42 – Eigene Idee: Betreibernamen (IDEEN Nr. 81)
+- **Was:** Im Fahrtblatt steht jetzt „ÖBB“ statt „OEBB Personenverkehr AG Kundenservice“. Kleine Tabelle bekannter
+  Betreiber (ÖBB, Wiener Linien, DB, SBB, Trenitalia, WESTbahn, Postbus, Graz Linien, …), sonst werden Rechtsformen
+  und „Kundenservice“ entfernt. Nur Anzeige – gespeicherte Daten bleiben unverändert. `src/lib/operators.ts`.
+- **Tests:** `operators.test.ts`. Browser hell + dunkel.
+- **Screenshot:** `docs/screenshots/nachtschicht/operator-{light,dark}.png`
