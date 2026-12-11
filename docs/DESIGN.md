@@ -40,7 +40,8 @@ user picks *System / Light / Dark* in the settings. The resolved theme is always
 | `--color-danger`      | `#B3402A` | `#E08470` | Destructive links ("Delete")                   |
 
 **Increased contrast** (`prefers-contrast: more`): `--color-text-muted` becomes `#4A4945` / `#C4C2BB`
-(7:1 or more on every surface) and `--color-border` `#8A8882` / `#6A6862`. Nothing else changes.
+(7:1 or more on every surface), `--color-border` `#8A8882` / `#6A6862`, and map names (`--map-label`)
+take the muted text values. Nothing else changes.
 
 ### Transport categories
 

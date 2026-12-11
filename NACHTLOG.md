@@ -977,3 +977,9 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   Bei normaler Schrift unverändert. `src/lib/textScale.ts` + Test. DESIGN.md ergänzt.
 - **Browser:** 150 % → Halt-Beschriftung 18 statt 12 px, Detail gut lesbar – hell + dunkel.
 - **Screenshot:** `docs/screenshots/nachtschicht/large-text-map-{light,dark}.png`
+
+### 09:19 – Eigene Idee: Kartennamen bei „Kontrast erhöhen“ (IDEEN Nr. 306)
+- Ortsnamen der Karte sind bewusst leise (~3:1). Mit `prefers-contrast: more` nehmen sie jetzt die kräftigen
+  Werte des Sekundärtexts an: 7,8:1 hell, 9,3:1 dunkel (nachgerechnet). Kartenstil liest Tokens berechnet, daher
+  reicht der Token. tokens.css + DESIGN.md.
+- **Screenshot:** `docs/screenshots/nachtschicht/high-contrast-map-{light,dark}.png`
