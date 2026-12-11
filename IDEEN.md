@@ -133,7 +133,7 @@ Jetzt, wo es Check-in und Live-Fahrt gibt: Was macht das Unterwegssein schöner?
 
 ### Qualität
 81. ✅ **Liniennamen aufräumen** – „OEBB Personenverkehr AG Kundenservice" → „ÖBB" (kleine Betreiber-Tabelle). Lust 4 · S · niedrig
-82. **Verkehrsmittel raten** – manuelle Fahrt: Bus vorauswählen, wenn beide Halte nur Busse kennen. Lust 4 · S · niedrig
+82. ✅ **Verkehrsmittel raten** – manuelle Fahrt: Bus vorauswählen, wenn beide Halte nur Busse kennen. Lust 4 · S · niedrig
 83. **Japanische Bezirksnamen** – „千代田区" in der Suche durch Stadtnamen ersetzen. Lust 3 · S · niedrig
 84. **Leerer Pass, schöner** – statt Nullen eine Einladung mit Beispiel. Lust 3 · S · niedrig
 85. **Tastatur-Kürzel am Desktop** – „n" = neue Fahrt, „/" = Suche. Lust 2 · S · niedrig

@@ -32,6 +32,8 @@ export interface StopCandidate {
   transitousId?: string
   /** 0–1: how well the source ranked it for the query. */
   relevance: number
+  /** What serves this stop, when the source knows (Transitous does). */
+  modes?: TransportMode[]
 }
 
 export interface StopSearchContext {

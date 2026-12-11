@@ -30,6 +30,7 @@ function combine(a: StopCandidate, b: StopCandidate): StopCandidate {
     kind: KIND_RANK[a.kind] >= KIND_RANK[b.kind] ? a.kind : b.kind,
     sources: [...new Set([...first.sources, ...second.sources])],
     relevance: Math.max(a.relevance, b.relevance),
+    modes: a.modes || b.modes ? [...new Set([...(a.modes ?? []), ...(b.modes ?? [])])] : undefined,
   }
 }
 

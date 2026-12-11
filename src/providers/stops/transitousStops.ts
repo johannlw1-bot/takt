@@ -1,4 +1,5 @@
 import { geocodeStops, reverseGeocodeStops, type GeocodeMatch } from '../../api/transitous'
+import { fromMotisMode } from '../../lib/modes'
 import type { StopCandidate, StopKind, StopSearchProvider } from '../types'
 
 const MAJOR_MODES = ['HIGHSPEED_RAIL', 'LONG_DISTANCE', 'NIGHT_RAIL']
@@ -20,6 +21,7 @@ export function fromGeocodeMatch(m: GeocodeMatch, index: number, count: number):
     country: m.country?.toUpperCase(),
     tz: m.tz,
     kind: transitousKind(m.modes),
+    modes: [...new Set((m.modes ?? []).map(fromMotisMode).filter((x) => x != null))],
     sources: ['transitous'],
     transitousId: m.id,
     // The source's own order is its relevance: first 1, last 0.5.

@@ -277,3 +277,12 @@ Export, alles löschen, Import, Fahrt löschen, offline mit Produktions-Build + 
   „vorher“). Behoben, mit Test.
 - **Tests:** `editTrip.test.ts` (5). Browser: Döbriach → Spittal auf Bus, 07:42–08:15, Notiz – hell + dunkel.
 - **Screenshots:** `docs/screenshots/nachtschicht/edit-{form,saved}-{light,dark}.png`
+
+### 03:48 – Eigene Idee: Verkehrsmittel raten (IDEEN Nr. 82, Bug-Hunt-Fund)
+- **Was:** Das manuelle Formular stand immer auf „Zug“, auch bei zwei Bushaltestellen. Jetzt merkt sich die Suche, was
+  einen Halt bedient (Transitous liefert das mit, beim Zusammenführen mit OSM bleibt es erhalten), und das Formular
+  wählt ein Verkehrsmittel, das beide Halte gemeinsam haben (Zug vor U-Bahn vor Tram vor Bus). Ohne Angaben: zwei
+  einfache Haltestellen = Bus. Wer selbst wählt, behält seine Wahl. `src/lib/guessMode.ts`.
+- **Tests:** `guessMode.test.ts`; Such-Matrix (Fixtures) unverändert grün. Browser mit echter Suche (wenige Anfragen):
+  Villach Markthalle → Congress Center = Bus.
+- **Screenshot:** `docs/screenshots/nachtschicht/guess-bus-{light,dark}.png`
